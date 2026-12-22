@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yu Zha，高级全栈架构师</title>
+<meta name="description" content="Yu Zha，常驻德国的高级全栈架构师，设计并落地 AI 平台、数据与 BI 平台和 Web 应用。">
+<link rel="canonical" href="https://davidzha712.github.io/zh/">
+<link rel="alternate" hreflang="en" href="https://davidzha712.github.io/">
+<link rel="alternate" hreflang="de" href="https://davidzha712.github.io/de/">
+<link rel="alternate" hreflang="zh-Hans" href="https://davidzha712.github.io/zh/">
+<link rel="alternate" hreflang="x-default" href="https://davidzha712.github.io/">
+<meta property="og:type" content="profile"><meta property="og:title" content="Yu Zha，高级全栈架构师"><meta property="og:description" content="Yu Zha，常驻德国的高级全栈架构师，设计并落地 AI 平台、数据与 BI 平台和 Web 应用。"><meta property="og:url" content="https://davidzha712.github.io/zh/"><meta property="og:image" content="https://davidzha712.github.io/og.jpg">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../v/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Archivo;src:url(../v/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{--paper:#dcdcdc;--ink:#0b0b0b;--mid:#565656;--pad:clamp(20px,3vw,48px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.5 Archivo,"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}ul,ol{list-style:none}
+a{color:inherit;text-underline-offset:.2em}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.skip{position:absolute;left:-999px}.skip:focus{left:var(--pad);top:12px;z-index:9;background:var(--ink);color:#fff;padding:10px 14px}
+
+/* hero */
+.hero{position:relative;height:100svh;min-height:620px;max-height:1200px;overflow:hidden}
+.bar{position:absolute;inset:0 0 auto;z-index:4;display:flex;justify-content:space-between;align-items:center;padding:24px var(--pad)}
+.bar nav{display:flex;gap:28px}.lang{gap:16px!important}.lang a{color:#333}.lang [aria-current]{color:var(--ink);text-decoration:underline}.bar>div{display:flex;gap:clamp(20px,4vw,64px)}
+:lang(zh) h2,:lang(zh) .say p,:lang(zh) .role p:first-child{letter-spacing:0;line-height:1.2}:lang(zh) .say p{max-width:15em}
+html:lang(de) h2{hyphens:manual;overflow-wrap:break-word}.bar a{text-decoration:none;font-weight:500;padding:6px 0}.bar a:hover{text-decoration:underline}
+.name{position:absolute;z-index:1;inset:clamp(80px,12svh,130px) 0 auto;text-align:center;white-space:nowrap;
+  font-weight:800;font-stretch:125%;font-size:min(19.4vw,56svh);line-height:.8;letter-spacing:-.045em}
+.name span{display:inline-block}.name span+span{margin-left:.3em}
+.man{--h:min(max(122svh,756px),76vw);position:absolute;z-index:2;left:50%;bottom:calc(var(--h)*-.279);height:var(--h);width:auto;translate:-54% 0;filter:contrast(1.06)}
+.role{position:absolute;z-index:3;left:var(--pad);bottom:var(--pad);width:min(29vw,400px)}
+.role p:first-child{font-weight:650;font-stretch:112%;font-size:clamp(26px,2.7vw,42px);line-height:1.04;letter-spacing:-.02em}
+.role p+p{margin-top:16px;color:#333}
+.facts{position:absolute;z-index:3;right:var(--pad);bottom:var(--pad);width:min(25vw,310px)}
+.facts li{border-top:1px solid #0b0b0b;padding:11px 0 13px;line-height:1.35}
+.facts li:last-child{padding-bottom:0}
+
+/* manifesto */
+.say{background:#000;color:#fff;view-timeline:--say block}
+.say .hold{position:sticky;top:0;min-height:100svh;display:grid;place-items:center;padding:12svh var(--pad)}
+.say p{max-width:21ch;font-weight:500;font-stretch:108%;font-size:clamp(34px,5.6vw,88px);line-height:1.08;letter-spacing:-.03em;text-wrap:balance}
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){
+  .say{height:260svh}
+  .say i{opacity:.2;animation:lit linear both;animation-timeline:--say;animation-range:contain calc(var(--n)*85%) contain calc(var(--n)*85% + 6%)}
+  .man{animation:rise linear both;animation-timeline:scroll();animation-range:0 100svh}
+}}
+.say i{font-style:normal}
+@keyframes lit{to{opacity:1}}
+@keyframes rise{to{transform:translateY(-7svh)}}
+
+/* work */
+.work li{position:relative;height:100svh;min-height:600px;overflow:clip;display:grid;grid-template-columns:repeat(12,1fr);align-items:center;padding:0 var(--pad)}
+.work li>div{grid-column:1/6;grid-row:1;z-index:1;max-width:520px}
+.work img{grid-column:6/13;grid-row:1;justify-self:center;align-self:end;height:88svh;min-height:520px;width:auto;max-width:none}
+.work li:nth-child(2)>div{grid-column:8/13}.work li:nth-child(2) img{grid-column:1/8}
+h2{font-weight:700;font-stretch:115%;font-size:clamp(28px,3.3vw,52px);line-height:1.02;letter-spacing:-.028em;text-wrap:balance}
+.work p{margin-top:18px;color:#333}
+
+/* record */
+.rec{background:#000;color:#fff;padding:clamp(80px,12vw,180px) var(--pad)}
+.rec li{display:grid;grid-template-columns:minmax(120px,1fr) 2fr 2fr;gap:12px 40px;border-top:1px solid #3a3a3a;padding:28px 0}
+.rec h2{margin-bottom:clamp(32px,5vw,72px)}
+.rec h3{font-weight:600;font-size:clamp(20px,1.9vw,28px);line-height:1.2;letter-spacing:-.01em}
+.rec time,.rec .org{color:#a8a8a8}.rec time{font-variant-numeric:tabular-nums}
+.rec section+section{margin-top:clamp(80px,10vw,150px)}
+
+/* writing */
+.notes{padding:clamp(80px,11vw,170px) var(--pad)}
+.notes ul{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(40px,5vw,80px) clamp(20px,3vw,48px);margin:clamp(32px,5vw,72px) 0 48px}
+.notes li a{display:block;text-decoration:none}.notes img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.notes h3{margin-top:18px;font-weight:650;font-size:clamp(20px,1.9vw,28px);line-height:1.2;letter-spacing:-.01em}
+.notes li p{margin-top:8px;color:#333;max-width:52ch}.notes a:hover h3{text-decoration:underline}
+.notes>p{font-size:20px;font-weight:500}
+
+/* contact */
+.end{display:grid;grid-template-columns:1fr auto;align-items:end;min-height:92svh;padding:0 var(--pad);overflow:hidden}
+.end div{padding:var(--pad) 0;align-self:center}
+.end h2{font-size:clamp(44px,7.4vw,124px);max-width:9ch}
+.end ul{margin-top:40px;display:flex;flex-wrap:wrap;gap:12px 32px;font-size:20px;font-weight:500}
+.leg{margin-top:32px}
+.end img{display:block;height:84svh;width:auto;margin-bottom:-14svh}
+
+@media (max-width:820px),(max-aspect-ratio:1/1){
+  .bar nav{gap:18px}.bar{flex-wrap:wrap}
+  .hero{height:auto;max-height:none;overflow:clip;display:flex;flex-direction:column}
+  .name{inset:92px 0 auto;font-size:19.4vw}
+  .man{position:relative;left:auto;translate:none;bottom:auto;align-self:center;height:auto;width:78vw;margin-top:128px;margin-bottom:-52vw}
+  .role,.facts{position:relative;inset:auto;width:auto;background:var(--paper);padding:26px var(--pad)}
+  .facts{padding-top:0;padding-bottom:40px}
+  .work li{height:auto;min-height:0;display:flex;flex-direction:column;align-items:stretch;padding-top:64px}
+  .work img{height:auto;min-height:0;width:auto;max-width:100%;max-height:64svh;align-self:center;margin-top:28px}
+  .rec li{grid-template-columns:1fr}
+  .notes ul{grid-template-columns:1fr}
+  .end{grid-template-columns:1fr}.end img{height:auto;width:70vw;margin:0 auto -30vw}
+}
+@media (max-width:560px){.bar{padding-block:14px}.bar>div{display:contents}.bar .lang{order:1}.bar nav:first-child{order:2;width:100%;justify-content:space-between}.bar nav{gap:14px;font-size:15px}.lang{gap:12px!important}.name{top:112px}.man{margin-top:142px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#work">跳到项目</a>
+<header class="hero">
+  <div class="bar"><a href="#top">Yu Zha</a><div><nav aria-label="主导航"><a href="#work">项目</a><a href="#record">经历</a><a href="#writing">文章</a><a href="#contact">联系</a></nav><nav class="lang" aria-label="语言"><a href="../" lang="en" aria-label="English">EN</a><a href="../de/" lang="de" aria-label="Deutsch">DE</a><a href="../zh/" lang="zh" aria-label="中文" aria-current="page">中文</a></nav></div></div>
+  <h1 class="name" id="top"><span>YU</span> <span>ZHA</span></h1>
+  <img class="man" src="../hero.webp" width="750" height="1396" fetchpriority="high" alt="Yu Zha 身穿黑色皮夹克和白色 T 恤">
+  <div class="role"><p>高级全栈架构师</p><p>AI 平台、数据与 BI、Web 应用。我设计整套系统，亲手建成，并让它稳定运行。</p></div>
+  <ul class="facts"><li>基于 NVIDIA DGX 集群的私有化大模型平台</li><li>覆盖销售、市场和物流的中央数据仓库</li><li>从 API 到界面的完整 Web 应用</li></ul>
+</header>
+<section class="say" aria-label="我的工作方式"><div class="hold"><p id="say">好的架构，周一早上依然在运行。我把大模型部署在企业自己的硬件上，让所有部门看同一套数字，也把每天要用的界面做好。</p></div></section>
+<main>
+<section id="work" aria-label="项目"><ul class="work">
+    <li><div><h2>留在企业内部的 AI 平台</h2><p>在 DGX 集群上运行 Kubernetes、GitOps 和 vLLM。统一的 OpenAI 兼容网关负责路由、预算和故障切换。企业助手支持单点登录、按角色授权，每个部门有自己的知识库。</p></div><img src="../s1.webp" width="732" height="1483" loading="lazy" alt="Yu Zha 身穿宽松黑色 T 恤，双手插袋"></li>
+    <li><div><h2>所有决策，同一套数据模型</h2><p>SQL Server、dbt 和 Airflow，加上实时层。广告、网站分析、销售和物流汇入同一个数据仓库，支撑管理驾驶舱和实时运营看板。</p></div><img src="../s2.webp" width="836" height="1444" loading="lazy" alt="Yu Zha 正在整理黑色机能外套的衣领"></li>
+    <li><div><h2>从前端到后端的 Web 应用</h2><p>前端用 React、Next.js 和 SvelteKit，后端用 FastAPI、PostgreSQL 和 Redis。登录、权限、模型调用和异常处理，从第一张草图就纳入设计。</p></div><img src="../s3.webp" width="640" height="1244" loading="lazy" alt="Yu Zha 身穿牛仔外套，坐在黑色方块上"></li>
+</ul></section>
+<div class="rec" id="record">
+  <section><h2>工作经历</h2><ol>
+    <li><time>2026 年至今</time><h3>企业级 AI 与数据架构</h3><p class="org">柏林一家跨国经营的电商集团</p></li>
+    <li><time>2025</time><h3>面向客户的 AI 与数据平台架构</h3><p class="org">科隆附近的 AI 咨询公司，Google Cloud Premier Partner。项目覆盖 Google Cloud、Azure 和 IBM Cloud</p></li>
+    <li><time>2021 至 2025</time><h3>多模态 AI 系统，从研究到内部产品</h3><p class="org">拥有 140 多年历史的德国建筑集团。分类准确率提升 20%</p></li>
+    <li><time>2016 至 2017</time><h3>数据中心与企业基础设施</h3><p class="org">国际数据集成软件公司，北京</p></li>
+  </ol></section>
+  <section><h2>研究与学历</h2><ol>
+    <li><time>2024</time><h3 lang="en"><a href="https://itc.scix.net/pdfs/w78-2024-paper_112.pdf">Optimizing Email Classification in the Construction Industry through a Multimodal NLP Approach</a></h3><p class="org">第一作者，CIB W78，马拉喀什</p></li>
+    <li><time>2016</time><h3 lang="en"><a href="https://ieeexplore.ieee.org/document/7924722">Multi-person gait recognition system based on Kinect</a></h3><p class="org">IEEE ICCC，成都</p></li>
+    <li><time>2024</time><h3>应用计算机科学硕士</h3><p class="org">波鸿鲁尔大学</p></li>
+    <li><time>2016</time><h3>物联网工程学士</h3><p class="org">北京工业大学</p></li>
+  </ol></section>
+</div>
+<section class="notes" id="writing"><h2>实践笔记</h2><ul>
+  <li><a href="https://www.linkedin.com/feed/update/urn:li:activity:7526927432474509312/"><img src="../n1.webp" width="1200" height="800" loading="lazy" alt=""><h3>公平排队也是平台的一部分</h3><p>共用的大模型网关，不能因为一个重度用户就让其他人都排队等候。</p></a></li>
+  <li><a href="https://www.linkedin.com/feed/update/urn:li:activity:7534540242339463170/"><img src="../n2.webp" width="1200" height="800" loading="lazy" alt=""><h3>审批的是操作，不是文字</h3><p>如果 AI 智能体在审核之后还能改动请求，这次审核就形同虚设。</p></a></li>
+  <li><a href="https://www.linkedin.com/feed/update/urn:li:activity:7533468008804069376/"><img src="../n3.webp" width="1200" height="800" loading="lazy" alt=""><h3>数字要精确，也要完整</h3><p>小数精度和对账查的是两类错误，一份报表必须两关都过。</p></a></li>
+  <li><a href="https://www.linkedin.com/feed/update/urn:li:activity:7526580064302309376/"><img src="../n4.webp" width="1200" height="800" loading="lazy" alt=""><h3>什么时候不需要实时</h3><p>只有当决策等不到下一批数据时，流式处理才值得。</p></a></li>
+</ul><p><a href="https://www.linkedin.com/in/yuzha">在 LinkedIn 查看更多</a></p></section>
+</main>
+<footer class="end" id="contact"><div><h2>聊聊你的系统。</h2><ul><li><a href="mailto:davidzha712@gmail.com">davidzha712@gmail.com</a></li><li><a href="https://www.linkedin.com/in/yuzha">LinkedIn</a></li><li><a href="https://github.com/davidzha712">GitHub</a></li></ul><p class="leg"><a href="../impressum/">网站经营者信息与隐私说明</a></p></div>
+<img src="../end.webp" width="766" height="1372" loading="lazy" alt=""></footer>
+<script type="module">
+const say=document.getElementById('say'),zh=document.documentElement.lang.startsWith('zh'),parts=zh?[...say.textContent]:say.textContent.split(' ');
+say.replaceChildren(...parts.flatMap((w,k)=>{const i=document.createElement('i');i.textContent=w;i.style.setProperty('--n',k/parts.length);return zh?[i]:[i,' ']}));
+</script>
+</body>
+</html>
