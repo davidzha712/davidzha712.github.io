@@ -24,13 +24,13 @@ a{color:inherit;text-underline-offset:.2em}
 .hero{position:relative;height:100svh;min-height:620px;max-height:1200px;overflow:hidden}
 .bar{position:absolute;inset:0 0 auto;z-index:4;display:flex;justify-content:space-between;align-items:center;padding:24px var(--pad)}
 .bar nav{display:flex;gap:28px}.lang{gap:16px!important}.lang a{color:#333}.lang [aria-current]{color:var(--ink);text-decoration:underline}.bar>div{display:flex;gap:clamp(20px,4vw,64px)}
-:lang(zh) h2,:lang(zh) .say p,:lang(zh) .role p:first-child{letter-spacing:0;line-height:1.2}:lang(zh) .say p{max-width:15em}
+:lang(zh) h2,:lang(zh) .say p,:lang(zh) .role p:first-child{letter-spacing:0;line-height:1.2}:lang(zh) .say p{max-width:15em}:lang(zh) .role p:first-child{word-break:keep-all}
 html:lang(de) h2{hyphens:manual;overflow-wrap:break-word}.bar a{text-decoration:none;font-weight:500;padding:6px 0}.bar a:hover{text-decoration:underline}
 .name{position:absolute;z-index:1;inset:clamp(80px,12svh,130px) 0 auto;text-align:center;white-space:nowrap;
   font-weight:800;font-stretch:125%;font-size:min(19.4vw,56svh);line-height:.8;letter-spacing:-.045em}
 .name span{display:inline-block}.name span+span{margin-left:.3em}
 .man{--h:min(max(122svh,756px),76vw);position:absolute;z-index:2;left:50%;bottom:calc(var(--h)*-.279);height:var(--h);width:auto;translate:-54% 0;filter:contrast(1.06)}
-.role{position:absolute;z-index:3;left:var(--pad);bottom:var(--pad);width:min(29vw,400px)}
+.role{position:absolute;z-index:3;left:var(--pad);bottom:var(--pad);width:min(27vw,400px)}
 .role p:first-child{font-weight:650;font-stretch:112%;font-size:clamp(26px,2.7vw,42px);line-height:1.04;letter-spacing:-.02em}
 .role p+p{margin-top:16px;color:#333}
 .facts{position:absolute;z-index:3;right:var(--pad);bottom:var(--pad);width:min(25vw,310px)}
