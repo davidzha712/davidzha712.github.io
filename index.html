@@ -124,7 +124,7 @@ h3{font-weight:600;font-size:clamp(20px,1.55vw,28px);line-height:1.18;letter-spa
     .step:not(:first-of-type)>div{animation:pass linear both;animation-timeline:view()}
     .end .walk{animation:walk linear both;animation-timeline:--end;animation-range:entry 20% contain 0%}
     .hero .man img{animation:sink linear both;animation-timeline:scroll();animation-range:0 100svh}
-    .say i{opacity:.22;animation:lit linear both;animation-timeline:view(block);animation-range:cover calc(26% + var(--n)*24%) cover calc(30% + var(--n)*24%)}
+    .say i{animation:lit linear both;animation-timeline:view(block);animation-range:cover calc(26% + var(--n)*24%) cover calc(30% + var(--n)*24%)}
   }
 }
 .say i{font-style:normal}
@@ -134,7 +134,7 @@ h3{font-weight:600;font-size:clamp(20px,1.55vw,28px);line-height:1.18;letter-spa
 @keyframes man{from{opacity:0;transform:translateY(5%)}}
 @keyframes walk{from{opacity:0;transform:translateX(16vw)}}
 @keyframes sink{to{transform:translateY(9%)}}
-@keyframes lit{to{opacity:1}}
+@keyframes lit{from{opacity:.22}}
 @keyframes pass{0%,28%{opacity:0;transform:translateY(40px)}42%,58%{opacity:1;transform:none}72%,100%{opacity:0;transform:translateY(-40px)}}
 
 @media (max-width:1100px){.notes ul{grid-template-columns:repeat(2,1fr)}}
@@ -146,7 +146,7 @@ h3{font-weight:600;font-size:clamp(20px,1.55vw,28px);line-height:1.18;letter-spa
   .man{right:auto;left:50%;margin-left:-37vw;width:74vw;height:auto;top:11svh;bottom:auto}
   .hero::after{background:linear-gradient(transparent 20%,rgb(0 0 0/.55) 44%,#000 66%)}
   .copy{margin-top:min(50svh,calc(100svh - 410px))}
-  h1{font-size:clamp(38px,11.4vw,84px)}
+  h1{font-size:clamp(38px,11.4vw,84px)}:lang(zh) h1{font-size:min(10.4vw,84px)}
   .btn{flex:1 1 auto;justify-content:center;padding:0 14px;font-size:15px}#work{scroll-margin-top:44svh}
   .facts{grid-template-columns:1fr;gap:12px}.facts li{padding-top:12px}
   .step{align-items:flex-end;padding-bottom:42svh;min-height:180svh}.step>div{max-width:560px}
