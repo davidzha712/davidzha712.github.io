@@ -1,5 +1,9 @@
-"""Builds en (root), de/ and zh/ pages from one template. Run: python3 build.py <template> <outdir>"""
-import html, pathlib, re, sys
+"""Builds the home page, case studies and articles in English (root), German (de/) and Chinese (zh/).
+Run: python3 src/build.py [outdir]. After changing a Chinese heading: python3 src/build.py --font"""
+import html, pathlib, re, sys, urllib.parse, urllib.request
+sys.dont_write_bytecode = True
+from content import PAGES, UI
+SRC = pathlib.Path(__file__).parent
 MAIL = "davidzha712@gmail.com"
 SITE = "https://davidzha712.github.io/"
 ADDRESS = []  # lines, optional
@@ -19,10 +23,11 @@ L = {
   exp="Experience", now="2026 to now", to="to",
   e1="Company-wide AI and data architecture", c1="E-commerce group in Berlin, active in several countries",
   e2="Client architecture for AI and data platforms", c2="AI consultancy near Cologne, Google Cloud Premier Partner. Projects on Google Cloud, Azure and IBM Cloud",
-  e3="Multimodal AI system, from research to internal product", c3="Construction group with a history of more than 140 years. Classification accuracy up by 20%",
+  e3="Multimodal AI system, from research to internal product", c3="Construction group in Germany. 85.6% accuracy for subcategories, against 75.2% for the commercial product",
   e4="Data centre and enterprise infrastructure", c4="International data integration software company, Beijing",
   pub="Research and degrees", p1="First author, CIB W78, Marrakesh", p2="IEEE ICCC, Chengdu", d1="M.Sc. Applied Computer Science", u1="Ruhr University Bochum", d2="B.Sc. Internet of Things Engineering", u2="Beijing University of Technology",
-  n4='Writing', wr='Notes from the work', wrm='More on LinkedIn', t1='Fair queues are part of the platform', x1='One heavy user should never turn a shared LLM gateway into a waiting room for everyone else.', t2='Approve the action, not the wording', x2='If an AI agent can change its request after the review, the review protected nothing.', t3='Exact numbers and complete numbers', x3='Decimal precision and reconciliation catch different errors. A report needs to pass both.', t4='When real time is not worth it', x4='Streaming earns its place only if a decision cannot wait for the next batch.',
+  n4='Writing', wr='Notes from the work', wrm='More on LinkedIn', 
+  n5="Products", cs="Case studies", csp="What the problem was, what I decided and what I left out.", more="Read the case study", pr="Products I build myself", pd="Translated subtitles over any call, film or lecture. Public release for Macs with Apple silicon.", ps="Photos from the phone become a drafted marketplace listing, which a browser extension fills in. You check it before it goes live.", pa="How it is built", pb="Visit sellmate.store", ad="Dolmo caption panel translating a German sentence into Chinese", asm="SellMate AI browser extension next to its product promise",
   end="Let’s talk systems.", leg="Legal notice and privacy"),
 "de": dict(path="de/", name="Deutsch", stop="Animation anhalten", short="DE",
   title="Yu Zha, Senior AI & Data Platform Architect", desc="Yu Zha ist Senior AI & Data Platform Architect in Deutschland. Er entwirft KI-Plattformen, Daten- und BI-Plattformen sowie Webanwendungen und setzt sie durchgängig um.",
@@ -38,10 +43,11 @@ L = {
   exp="Berufserfahrung", now="seit 2026", to="bis",
   e1="Unternehmensweite KI- und Datenarchitektur", c1="E-Commerce-Gruppe in Berlin, in mehreren Ländern aktiv",
   e2="Kundenarchitekturen für KI- und Datenplattformen", c2="KI-Beratung bei Köln, Google Cloud Premier Partner. Projekte auf Google Cloud, Azure und IBM Cloud",
-  e3="Multimodales KI-System, von der Forschung zum internen Produkt", c3="Baugruppe mit über 140 Jahren Geschichte. Klassifikationsgenauigkeit um 20 % gesteigert",
+  e3="Multimodales KI-System, von der Forschung zum internen Produkt", c3="Baugruppe in Deutschland. 85,6 % Genauigkeit bei den Unterklassen, gegenüber 75,2 % beim kommerziellen Produkt",
   e4="Rechenzentrum und Unternehmensinfrastruktur", c4="Internationaler Softwareanbieter für Datenintegration, Peking",
   pub="Forschung und Studium", p1="Erstautor, CIB W78, Marrakesch", p2="IEEE ICCC, Chengdu", d1="M.Sc. Angewandte Informatik", u1="Ruhr-Universität Bochum", d2="B.Sc. Internet of Things Engineering", u2="Beijing University of Technology",
-  n4='Texte', wr='Notizen aus der Praxis', wrm='Mehr auf LinkedIn', t1='Faire Warteschlangen gehören zur Plattform', x1='Ein einzelner Vielnutzer darf ein gemeinsames LLM-Gateway nicht für alle anderen zum Wartezimmer machen.', t2='Die Aktion freigeben, nicht den Text', x2='Kann ein KI-Agent seine Anfrage nach der Prüfung noch ändern, hat die Prüfung nichts geschützt.', t3='Exakte Zahlen und vollständige Zahlen', x3='Dezimalgenauigkeit und Abgleich finden verschiedene Fehler. Ein Bericht muss beides bestehen.', t4='Wann sich Echtzeit nicht lohnt', x4='Streaming lohnt sich nur, wenn eine Entscheidung nicht auf den nächsten Batch warten kann.',
+  n4='Texte', wr='Notizen aus der Praxis', wrm='Mehr auf LinkedIn', 
+  n5="Produkte", cs="Fallstudien", csp="Was das Problem war, wie ich entschieden und was ich weggelassen habe.", more="Fallstudie lesen", pr="Produkte, die ich selbst baue", pd="Übersetzte Untertitel über jedem Anruf, Film oder Vortrag. Öffentliche Version für Macs mit Apple-Chip.", ps="Aus Handyfotos entsteht ein Entwurf für eine Marktplatz-Anzeige, den eine Browser-Erweiterung einträgt. Vor dem Veröffentlichen prüfen Sie ihn.", pa="So ist es gebaut", pb="sellmate.store öffnen", ad="Untertitel-Fenster von Dolmo übersetzt einen deutschen Satz ins Chinesische", asm="Browser-Erweiterung von SellMate AI neben dem Produktversprechen",
   end="Sprechen wir über Systeme.", leg="Impressum und Datenschutz"),
 "zh": dict(path="zh/", name="中文", stop="暂停动效", short="中文",
   title="Yu Zha，高级 AI 与数据平台架构师", desc="Yu Zha，常驻德国的高级 AI 与数据平台架构师，设计并落地 AI 平台、数据与 BI 平台和 Web 应用。",
@@ -57,26 +63,69 @@ L = {
   exp="工作经历", now="2026 年至今", to="至",
   e1="企业级 AI 与数据架构", c1="柏林一家跨国经营的电商集团",
   e2="面向客户的 AI 与数据平台架构", c2="科隆附近的 AI 咨询公司，Google Cloud Premier Partner。项目覆盖 Google Cloud、Azure 和 IBM Cloud",
-  e3="多模态 AI 系统，从研究到内部产品", c3="拥有 140 多年历史的德国建筑集团。分类准确率提升 20%",
+  e3="多模态 AI 系统，从研究到内部产品", c3="德国建筑集团。子类准确率 85.6%，市面商业产品为 75.2%",
   e4="数据中心与企业基础设施", c4="国际数据集成软件公司，北京",
   pub="研究与学历", p1="第一作者，CIB W78，马拉喀什", p2="IEEE ICCC，成都", d1="应用计算机科学硕士", u1="波鸿鲁尔大学", d2="物联网工程学士", u2="北京工业大学",
-  n4='文章', wr='实践笔记', wrm='在 LinkedIn 查看更多', t1='公平排队也是平台的一部分', x1='共用的大模型网关，不能因为一个重度用户就让其他人都排队等候。', t2='审批的是操作，不是文字', x2='如果 AI 智能体在审核之后还能改动请求，这次审核就形同虚设。', t3='数字要精确，也要完整', x3='小数精度和对账查的是两类错误，一份报表必须两关都过。', t4='什么时候不需要实时', x4='只有当决策等不到下一批数据时，流式处理才值得。',
+  n4='文章', wr='实践笔记', wrm='在 LinkedIn 查看更多', 
+  n5="产品", cs="架构案例", csp="当时的问题是什么，我怎么决定，又放弃了什么。", more="阅读案例", pr="我自己做的产品", pd="给通话、电影或课程叠加翻译字幕，已公开发布 Apple 芯片 Mac 版。", ps="用手机拍照，AI 起草二手平台的商品信息，再由浏览器插件填好，发布前由你确认。", pa="看它怎么搭建", pb="访问 sellmate.store", ad="Dolmo 字幕面板把一句德语翻译成中文", asm="SellMate AI 浏览器插件与产品介绍",
   end="聊聊你的系统。", leg="网站经营者信息与隐私说明"),
 }
-def legal(tpl, out):
-    v = dict(site=SITE, mail=MAIL, address="".join("<br>" + html.escape(x) for x in ADDRESS),
-        phone_de=f"<br>Telefon: {html.escape(PHONE)}" if PHONE else "", phone_en=f"<br>Phone: {html.escape(PHONE)}" if PHONE else "")
-    p = out / "impressum/index.html"; p.parent.mkdir(exist_ok=True, parents=True)
-    p.write_text(re.sub(r"\{\{(\w+)\}\}", lambda m: v[m.group(1)], tpl.with_name("legal.html").read_text()))
-def main(tpl, out):
-    t, out = pathlib.Path(tpl).read_text(), pathlib.Path(out)
-    keys = [set(d) for d in L.values()]; assert all(k == keys[0] for k in keys), "translations differ in keys"
-    for code, d in L.items():
-        root = "../" if d["path"] else ""
-        v = {k: html.escape(x) for k, x in d.items()} | dict(lang={"zh": "zh-Hans"}.get(code, code), root=root, mail=MAIL, site=SITE, url=SITE + d["path"],
-            alts="\n".join(f'<link rel="alternate" hreflang="{ {"zh":"zh-Hans"}.get(c,c) }" href="{SITE}{x["path"]}">' for c, x in L.items()) + f'\n<link rel="alternate" hreflang="x-default" href="{SITE}">',
-            switch="".join(f'<a href="{root or "./"}{x["path"]}" lang="{c}" aria-label="{x["name"]}"' + (' aria-current="page"' if c == code else "") + f'>{x["short"]}</a>' for c, x in L.items()))
-        page = re.sub(r"\{\{(\w+)\}\}", lambda m: v[m.group(1)], t)
-        p = out / d["path"] / "index.html"; p.parent.mkdir(exist_ok=True, parents=True); p.write_text(page); print(code, len(page))
-    legal(pathlib.Path(tpl), out)
-main(*sys.argv[1:])
+e = html.escape
+LANG = {"zh": "zh-Hans"}
+fill = lambda name, v: re.sub(r"\{\{(\w+)\}\}", lambda m: v[m.group(1)], (SRC / name).read_text())
+def write(p, text):
+    p.parent.mkdir(exist_ok=True, parents=True); p.write_text(text); return text
+def common(code, sub):
+    """Links that depend on language and depth. sub is "" for the home page or e.g. "work/dolmo/"."""
+    d = L[code]; root = "../" * (d["path"] + sub).count("/")
+    return {k: e(x) for k, x in d.items()} | dict(lang=LANG.get(code, code), root=root, home=(root + d["path"]) or "./", mail=MAIL, site=SITE, url=SITE + d["path"] + sub,
+        alts="\n".join(f'<link rel="alternate" hreflang="{LANG.get(c, c)}" href="{SITE}{x["path"]}{sub}">' for c, x in L.items()) + f'\n<link rel="alternate" hreflang="x-default" href="{SITE}{sub}">',
+        switch="".join(f'<a href="{(root + x["path"] + sub) or "./"}" lang="{c}" aria-label="{x["name"]}"' + (' aria-current="page"' if c == code else "") + f'>{x["short"]}</a>' for c, x in L.items()))
+def legal(out):
+    write(out / "impressum/index.html", fill("legal.html", dict(site=SITE, mail=MAIL, address="".join("<br>" + e(x) for x in ADDRESS),
+        phone_de=f"<br>Telefon: {e(PHONE)}" if PHONE else "", phone_en=f"<br>Phone: {e(PHONE)}" if PHONE else "")))
+def home(code, out):
+    v = common(code, "")
+    v["cases"] = "".join(f'<li><a href="work/{p["slug"]}/"><h3>{e(p[code]["t"])}</h3><p>{e(p[code]["d"])}</p></a></li>' for p in PAGES if p["kind"] == "work")
+    v["cards"] = "".join(f'<li><a class="card" href="notes/{p["slug"]}/"><img src="{v["root"]}{p["img"]}" width="1200" height="800" loading="lazy" alt=""><h3>{e(p[code]["t"])}</h3><p>{e(p[code]["d"])}</p></a></li>' for p in PAGES if p["kind"] == "notes")
+    return write(out / L[code]["path"] / "index.html", fill("template.html", v))
+def page(code, p, out):
+    c, u, sub = p[code], UI[code], f'{p["kind"]}/{p["slug"]}/'
+    same = [x for x in PAGES if x["kind"] == p["kind"]]; n = same[(same.index(p) + 1) % len(same)]
+    v = common(code, sub) | {k: e(x) for k, x in u.items()} | dict(t=e(c["t"]), d=e(c["d"]), hometxt=e(u["home"]), nslug=n["slug"], nt=e(n[code]["t"]))
+    v["home"] = common(code, sub)["home"]
+    facts = c.get("facts") or [p["date"]]
+    v["facts"] = '<ul class="facts">' + "".join(f"<li>{e(x)}</li>" for x in facts) + "</ul>"
+    v["pic"] = f'<img class="pic" src="{v["root"]}{p["img"]}" width="1200" height="800" alt="">' if "img" in p else ""
+    v["wave"] = "" if "img" in p else " wave"
+    v["lanes"] = "".join(f'<li style="--i:{i}"><h3>{e(name)}</h3><ul>' + "".join(f'<li class="hot">{e(x[1:])}</li>' if x[0] == "*" else f"<li>{e(x)}</li>" for x in nodes) + "</ul></li>" for i, (name, nodes) in enumerate(c["lanes"]))
+    v["body"] = "".join(f"<section><h2>{e(h)}</h2><div>" + "".join(f"<p>{e(x)}</p>" for x in ps) + "</div></section>" for h, ps in c["body"])
+    num = lambda x: (f"{x}".replace(".", ",") + " %") if code == "de" else f"{x}%"
+    v["bars"] = "" if "bars" not in p else '<section class="bars"><figure>' + "".join(f'<div><h3>{e(c["barl"][i])}</h3><dl><dt>{e(c["barl"][2])}</dt><dd class="us" style="--v:{a}">{num(a)}</dd><dt>{e(c["barl"][3])}</dt><dd style="--v:{b}">{num(b)}</dd></dl></div>' for i, (a, b) in enumerate(p["bars"])) + f'<figcaption>{e(c["barl"][4])}</figcaption></figure></section>'
+    v["link"] = f'<a class="btn a" href="{p["link"][0]}">{e(p["link"][1][code])}</a>' if "link" in p else ""
+    return write(out / L[code]["path"] / sub / "index.html", fill("page.html", v))
+def main(out=".", font=False):
+    out = pathlib.Path(out)
+    for group in [list(L.values()), *[[p[c] for c in L] for p in PAGES]]:
+        assert len({frozenset(d) for d in group}) == 1, "translations differ in keys"
+    for p in PAGES:
+        assert len({(len(p[c]["lanes"]), tuple(len(x[1]) for x in p[c]["lanes"]), len(p[c]["body"])) for c in L}) == 1, "translations differ in structure: " + p["slug"]
+    zh = ""
+    for code in L:
+        pages = [home(code, out)] + [page(code, p, out) for p in PAGES]
+        if code == "zh": zh = "".join(pages)
+    legal(out)
+    urls = [x["path"] + s for x in L.values() for s in [""] + [f'{p["kind"]}/{p["slug"]}/' for p in PAGES]]
+    write(out / "sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"\n<url><loc>{SITE}{u}</loc></url>" for u in urls) + "\n</urlset>\n")
+    write(out / "robots.txt", f"User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n")
+    # The Chinese heading font only contains the characters the headings use.
+    need = set("".join(re.findall(r'<(?:h[123]|p class="say")[^>]*>(.*?)</(?:h[123]|p)>', zh, re.S))) | set("，。：？")
+    need = "".join(sorted(ch for ch in need if ord(ch) > 0x2E7F)); have = out / "v/noto-sc.txt"
+    if font:
+        ask = lambda u: urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36"}), timeout=30).read()
+        css = ask("https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@700&text=" + urllib.parse.quote(need)).decode()
+        (out / "v/noto-sc.woff2").write_bytes(ask(re.search(r"url\(([^)]+)\)", css)[1])); have.write_text(need)
+    missing = set(need) - set(have.read_text()); assert not missing, f"heading font lacks {missing}, run --font"
+    print(len(urls), "pages")
+if __name__ == "__main__":
+    a = [x for x in sys.argv[1:] if x != "--font"]; main(*a, font="--font" in sys.argv)

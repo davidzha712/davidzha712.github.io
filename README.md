@@ -2,12 +2,14 @@
 
 Personal website of Yu Zha, in English, German and Chinese. Static HTML, CSS and a little JavaScript, no trackers, no cookies, no external requests.
 
-Texts live in `src/build.py`, the layout in `src/template.html`, the legal page in `src/legal.html`. Rebuild all three languages with:
+Home page texts live in `src/build.py`, case studies and articles in `src/content.py`, layouts in `src/template.html` (home), `src/page.html` (case studies and articles) and `src/legal.html`. Rebuild everything with:
 
-    python3 src/build.py src/template.html .
+    python3 src/build.py
 
-`index.html`, `de/index.html`, `zh/index.html` and `impressum/index.html` are generated, so do not edit them by hand.
+To add an article, append an entry with `kind="notes"` to `PAGES` in `src/content.py`, in all three languages. After changing a Chinese heading run `python3 src/build.py --font`, which fetches the matching subset of the heading font.
+
+All `index.html` files, `sitemap.xml` and `robots.txt` are generated, so do not edit them by hand.
 
 `fx.js` draws the particle stage with WebGL2. Without WebGL2 the text still reads normally.
 
-Fonts: Archivo and Instrument Serif, SIL Open Font License 1.1. Background video `wave.mp4`: © MotionSites, used under the terms of their claude-skill repository.
+Fonts: Mona Sans and Noto Sans SC (subset), SIL Open Font License 1.1. Background video `wave.mp4`: © MotionSites, used under the terms of their claude-skill repository.
