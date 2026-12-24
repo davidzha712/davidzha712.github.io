@@ -12,4 +12,6 @@ All `index.html` files, `sitemap.xml` and `robots.txt` are generated, so do not 
 
 `fx.js` draws the particle stage with WebGL2. Without WebGL2 the text still reads normally.
 
+`fest.js` gives the home page a holiday look on international, German and Chinese holidays, based on the visitor's date. Preview one with `?fest=christmas` (ids are in the file), check the dates with `node src/test_fest.mjs`.
+
 Fonts: Mona Sans and Noto Sans SC (subset), SIL Open Font License 1.1. Background video `wave.mp4`: © MotionSites, used under the terms of their claude-skill repository.

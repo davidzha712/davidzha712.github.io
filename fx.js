@@ -81,7 +81,7 @@ void main(){
   float hot=(1.-k2)*k1*step(1e-4,dot(d1,d1))+k2*(1.-k3)*step(1e-4,dot(d2,d2));
   float fade=mix(1.,smoothstep(0.,.12,u)*smoothstep(1.,.9,u),hot);
   float b=(.2+.5*r.y+big+g*.8)*smoothstep(7.4,3.6,z)*mix(.62,1.,k1)*fade*power;
-  c=vec4(mix(vec3(.9,.95,1.),vec3(1.,.36,.13)*1.9,hot),b);
+  c=vec4(mix(vec3(.9,.95,1.),vec3(${(window.festHot||[1,.36,.13]).map(x=>x.toFixed(3))})*1.9,hot),b);
 }`,fs=`#version 300 es
 precision mediump float;in vec4 c;out vec4 o;
 void main(){float d=length(gl_PointCoord-.5);float a=smoothstep(.5,.15,d)*c.a;o=vec4(c.rgb*a,1.);}`;
