@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>html,body{background:#000;color:#fff}</style>
 <title>市场、销售、物流共用一个数据仓库, Yu Zha</title>
-<meta name="description" content="广告、网站分析、销售和物流汇入同一套模型，管理层和运营看的是同一个数字。">
+<meta name="description" content="市场、销售和物流汇入同一套模型，管理层和运营看的是同一个数字。">
 <meta name="theme-color" content="#000000">
 <link rel="canonical" href="https://davidzha712.github.io/zh/work/data-warehouse/">
 <link rel="alternate" hreflang="en" href="https://davidzha712.github.io/work/data-warehouse/">
 <link rel="alternate" hreflang="de" href="https://davidzha712.github.io/de/work/data-warehouse/">
 <link rel="alternate" hreflang="zh-Hans" href="https://davidzha712.github.io/zh/work/data-warehouse/">
 <link rel="alternate" hreflang="x-default" href="https://davidzha712.github.io/work/data-warehouse/">
-<meta property="og:type" content="article"><meta property="og:title" content="市场、销售、物流共用一个数据仓库"><meta property="og:description" content="广告、网站分析、销售和物流汇入同一套模型，管理层和运营看的是同一个数字。"><meta property="og:url" content="https://davidzha712.github.io/zh/work/data-warehouse/"><meta property="og:image" content="https://davidzha712.github.io/og.jpg">
+<meta property="og:type" content="article"><meta property="og:title" content="市场、销售、物流共用一个数据仓库"><meta property="og:description" content="市场、销售和物流汇入同一套模型，管理层和运营看的是同一个数字。"><meta property="og:url" content="https://davidzha712.github.io/zh/work/data-warehouse/"><meta property="og:image" content="https://davidzha712.github.io/og.jpg">
 <link rel="icon" href="../../../icon.svg" type="image/svg+xml">
 <link rel="preload" href="../../../v/mona.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -110,9 +110,9 @@ footer{display:flex;flex-wrap:wrap;gap:8px 28px;padding:28px var(--pad) 36px;bor
   <nav class="pill links" aria-label="主导航"><a href="../../../zh/#cases">项目</a><a href="../../../zh/#products">产品</a><a href="../../../zh/#writing">文章</a><a href="../../../zh/#record">经历</a><a href="../../../zh/#contact">联系</a></nav>
   <nav class="pill" aria-label="语言"><a href="../../../work/data-warehouse/" lang="en" aria-label="English">EN</a><a href="../../../de/work/data-warehouse/" lang="de" aria-label="Deutsch">DE</a><a href="../../../zh/work/data-warehouse/" lang="zh" aria-label="中文" aria-current="page">中文</a></nav></header>
 <main>
-<div class="top wave"><h1>市场、销售、物流共用一个数据仓库</h1><p class="lede">广告、网站分析、销售和物流汇入同一套模型，管理层和运营看的是同一个数字。</p><ul class="facts"><li>数据架构与 BI</li><li>2026 年至今</li><li>柏林，电商集团</li></ul></div>
+<div class="top wave"><h1>市场、销售、物流共用一个数据仓库</h1><p class="lede">市场、销售和物流汇入同一套模型，管理层和运营看的是同一个数字。</p><ul class="facts"><li>数据架构与 BI</li><li>2026 年至今</li><li>柏林，电商集团</li></ul></div>
 
-<section class="dia"><h2>整体结构</h2><ol class="flow"><li style="--i:0"><h3>数据源</h3><ul><li>Google Ads、Meta、Microsoft Ads</li><li>GA4（经 BigQuery）</li><li>比价平台</li><li>销售与物流</li></ul></li><li style="--i:1"><h3>载入</h3><ul><li>Airflow</li><li>实时层</li></ul></li><li style="--i:2"><h3>SQL Server</h3><ul><li>Bronze：原样保存</li><li>Silver：清洗</li><li class="hot">Gold：统一口径</li></ul></li><li style="--i:3"><h3>使用</h3><ul><li>Metabase</li><li>Grafana</li><li>供人和 AI 查询的数据目录</li></ul></li></ol></section><article class="txt"><section><h2>要解决的问题</h2><div><p>每个数据源讲的都是自己的版本。广告平台、网站分析、比价平台和商城，字段名和颗粒度各不相同。目标是建一个地方，让每个数字只有一种定义。</p></div></section><section><h2>先用批处理，实时只用在会改变决策的地方</h2><div><p>做包裹异常分析时，我决定不建实时管道。数据量不大，约定的更新时效也给 dbt 批处理留足了余量。</p><p>流式处理会带来迟到数据、去重和有状态关联，这些都要有人长期维护。真正需要实时的看板才走实时层。</p></div></section><section><h2>用每日数据估算配额，不用平均值</h2><div><p>评估 GA4 的导出配额时，最省事的做法是用月总量除以天数。这样估出来很安全，却漏掉了那些超限的日子。</p><p>我们改用长期的每日数据。平均值描述的是普通的一天，配额要看的是最糟的那一天。</p></div></section><section><h2>让 AI 助手去查定义，而不是猜</h2><div><p>数据目录提供 MCP 接口。助手需要了解某张表或某个字段时，直接查询定义，不根据名字推测。</p><p>这比让模型猜要慢一些，但业务含义始终只有一个出处。</p></div></section><section><h2>现状</h2><div><p>数据仓库支撑着 Metabase 里的管理看板和 Grafana 里的实时运营大屏。业务数字属于内部数据。</p><p>如果某个运营动作真的变得紧急，或者反复跑批的成本超过流式处理，我会重新评估这个决定。</p></div></section></article><div class="act"><div class="btns"><a class="btn b" href="mailto:davidzha712@gmail.com">想聊聊这个话题？给我写信。</a></div></div>
+<section class="dia"><h2>整体结构</h2><ol class="flow"><li style="--i:0"><h3>数据源</h3><ul><li>市场</li><li>销售</li><li>物流</li></ul></li><li style="--i:1"><h3>载入</h3><ul><li>默认批处理</li><li>需要时才实时</li></ul></li><li style="--i:2"><h3>数据仓库</h3><ul><li>原样保存</li><li>清洗</li><li class="hot">统一口径</li></ul></li><li style="--i:3"><h3>使用</h3><ul><li>看板</li><li>数据目录</li></ul></li></ol></section><article class="txt"><section><h2>要解决的问题</h2><div><p>每个数据源讲的都是自己的版本，字段名和颗粒度各不相同。目标是建一个地方，让每个数字只有一种定义。</p></div></section><section><h2>先用批处理，实时只用在会改变决策的地方</h2><div><p>流式处理会带来迟到数据、去重和有状态关联，这些都要有人长期维护。只有真正需要实时的看板才走实时。</p><p>我会先问：如果数字要等到下一批才到，哪件事就做不成了？</p></div></section><section><h2>定义靠查，不靠猜</h2><div><p>人和 AI 助手都从同一个数据目录里查某张表、某个字段的含义。这比根据名字推测要慢，但业务含义始终只有一个出处。</p></div></section><section><h2>现状</h2><div><p>数据仓库支撑着管理看板和实时运营大屏。具体搭建方式和业务数字属于公司内部信息。</p></div></section></article><div class="act"><div class="btns"><a class="btn b" href="mailto:davidzha712@gmail.com">想聊聊这个话题？给我写信。</a></div></div>
 </main>
 <a class="next" href="../email-classification/"><span>下一篇</span><h2>连附件一起读懂的建筑行业邮件分类</h2></a>
 <footer><a href="../../../zh/">首页</a><a href="../../../impressum/">网站经营者信息与隐私说明</a></footer>

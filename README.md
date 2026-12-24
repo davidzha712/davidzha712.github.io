@@ -6,7 +6,7 @@ Home page texts live in `src/build.py`, case studies and articles in `src/conten
 
     python3 src/build.py
 
-`src/posts/` holds articles synced from LinkedIn. A server job is planned that commits them to `site`; once it runs, pull before you edit. To add one by hand, append an entry with `kind="notes"` to `PAGES` in `src/content.py`, in all three languages. After changing a Chinese heading run `python3 src/build.py --font`, which fetches the matching subset of the heading font.
+`src/posts/` holds articles synced from LinkedIn. A server job commits them to `site`, so pull before you edit. To add one by hand, append an entry with `kind="notes"` to `PAGES` in `src/content.py`, in all three languages. After changing a Chinese heading run `python3 src/build.py --font`, which fetches the matching subset of the heading font.
 
 All `index.html` files, `sitemap.xml` and `robots.txt` are generated, so do not edit them by hand.
 
