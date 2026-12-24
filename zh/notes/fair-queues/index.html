@@ -60,6 +60,13 @@ h1{font-size:clamp(2.35rem,1rem + 5vw,5.8rem);max-width:15em;line-height:1.02}
 .txt h2{font-size:clamp(1.55rem,1.1rem + 1.5vw,2.7rem)}
 .txt div{max-width:38em;color:#d8d8d8;font-size:clamp(1.09rem,1rem + .25vw,1.25rem);text-wrap:pretty}
 .txt p+p{margin-top:1.05em}
+/* a synced article has no section headings: one readable column */
+.txt.plain div{max-width:40em;margin-inline:auto;font-size:clamp(1.13rem,1rem + .35vw,1.35rem)}.txt.plain section{display:block}.txt.plain p:first-child{color:#fff;font-size:1.18em;line-height:1.45}
+.flow.bare h3{display:none}.flow.bare>li+li::before,.flow.bare>li+li::after{top:50%}
+.list{border-bottom:1px solid var(--line);margin-bottom:clamp(56px,7vw,120px)}
+.list a{display:grid;grid-template-columns:8em minmax(0,7fr) minmax(0,5fr);gap:8px clamp(20px,3vw,60px);align-items:baseline;padding:clamp(20px,2vw,34px) var(--pad);border-top:1px solid var(--line);text-decoration:none;transition:background .3s,color .3s}
+.list time{color:#b4b4b4;font-size:.96rem;font-variant-numeric:tabular-nums;transition:color .3s}.list h2{font-size:clamp(1.3rem,1rem + 1.2vw,2.1rem)}.list p{color:#c9c9c9;transition:color .3s}
+.list a:hover,.list a:focus-visible{background:#ececea;color:#000}.list a:hover :is(p,time),.list a:focus-visible :is(p,time){color:#33332f}
 /* measured result */
 .bars{padding:clamp(48px,5vw,90px) var(--pad);background:#ececea;color:#0b0b0b}
 .bars figure{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px clamp(24px,5vw,100px)}
@@ -92,7 +99,8 @@ footer{display:flex;flex-wrap:wrap;gap:8px 28px;padding:28px var(--pad) 36px;bor
   .flow{grid-auto-flow:row;grid-auto-columns:auto;gap:32px}
   .flow h3{min-height:0;padding-bottom:10px}.flow ul{grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
   .flow>li+li::before{left:24px;top:-32px;width:1px;height:32px}.flow>li+li::after{left:21px;top:-32px;margin:0;animation-name:down}
-  .txt section{grid-template-columns:minmax(0,1fr)}
+  .txt section,.list a{grid-template-columns:minmax(0,1fr)}
+  .flow.bare>li+li::before,.flow.bare>li+li::after{top:-32px}
 }
 @media (max-width:620px){.bars figure{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -104,12 +112,9 @@ footer{display:flex;flex-wrap:wrap;gap:8px 28px;padding:28px var(--pad) 36px;bor
 <main>
 <div class="top"><h1>公平排队也是平台的一部分</h1><p class="lede">共用的大模型网关，不能因为一个重度用户就让其他人都排队等候。</p><ul class="facts"><li>2026-11-13</li></ul></div>
 <img class="pic" src="../../../n1.webp" width="1200" height="800" alt="">
-<section class="dia"><h2>整体结构</h2><ol class="flow"><li style="--i:0"><h3>准入</h3><ul><li>虚拟密钥</li></ul></li><li style="--i:1"><h3>用量</h3><ul><li>预算与限流</li></ul></li><li style="--i:2"><h3>竞争</h3><ul><li>共享队列</li><li class="hot">按用户调度</li></ul></li><li style="--i:3"><h3>结果</h3><ul><li>下一个请求</li></ul></li></ol></section>
-
-<article class="txt"><section><h2>限额不等于秩序</h2><div><p>搭一个共用的 OpenAI 兼容接口很容易。只有当一个重度用户堵不住其他人时，它才算平台。</p><p>我们的网关有虚拟密钥、预算和限流，但它们都没有回答“下一个轮到谁”。两个用户都没超限额，仍然可能在等同一块 GPU。</p></div></section><section><h2>调度器记住了什么</h2><div><p>我们按 Virtual Token Counter 的思路，加了按用户的公平调度：已经得到多少服务，会影响下一次选谁。积压再多，也不会只因为先到就一直占先。</p><p>实测中，用得少的人会排到重度用户前面。</p></div></section><section><h2>公平仍然是一个选择</h2><div><p>按 token 计算是人定的规则。一个交互式提问和一个批处理任务，消耗可能相同，却应该区别对待。我会让批处理单独走一条通道，而不是用一条规则表达所有优先级。</p></div></section><section><h2>什么时候不需要</h2><div><p>只有一个用户的接口，完全用不上这些。一旦多人共用有限的算力，排队顺序就是平台承诺的一部分。</p></div></section></article>
-<div class="act"><div class="btns"><a class="btn a" href="https://www.linkedin.com/feed/update/urn:li:activity:7526927432474509312/">在 LinkedIn 讨论</a><a class="btn b" href="mailto:davidzha712@gmail.com">想聊聊这个话题？给我写信。</a></div></div>
+<section class="dia"><h2>整体结构</h2><ol class="flow"><li style="--i:0"><h3>准入</h3><ul><li>虚拟密钥</li></ul></li><li style="--i:1"><h3>用量</h3><ul><li>预算与限流</li></ul></li><li style="--i:2"><h3>竞争</h3><ul><li>共享队列</li><li class="hot">按用户调度</li></ul></li><li style="--i:3"><h3>结果</h3><ul><li>下一个请求</li></ul></li></ol></section><article class="txt"><section><h2>限额不等于秩序</h2><div><p>搭一个共用的 OpenAI 兼容接口很容易。只有当一个重度用户堵不住其他人时，它才算平台。</p><p>我们的网关有虚拟密钥、预算和限流，但它们都没有回答“下一个轮到谁”。两个用户都没超限额，仍然可能在等同一块 GPU。</p></div></section><section><h2>调度器记住了什么</h2><div><p>我们按 Virtual Token Counter 的思路，加了按用户的公平调度：已经得到多少服务，会影响下一次选谁。积压再多，也不会只因为先到就一直占先。</p><p>实测中，用得少的人会排到重度用户前面。</p></div></section><section><h2>公平仍然是一个选择</h2><div><p>按 token 计算是人定的规则。一个交互式提问和一个批处理任务，消耗可能相同，却应该区别对待。我会让批处理单独走一条通道，而不是用一条规则表达所有优先级。</p></div></section><section><h2>什么时候不需要</h2><div><p>只有一个用户的接口，完全用不上这些。一旦多人共用有限的算力，排队顺序就是平台承诺的一部分。</p></div></section></article><div class="act"><div class="btns"><a class="btn a" href="https://www.linkedin.com/feed/update/urn:li:activity:7526927432474509312/">在 LinkedIn 讨论</a><a class="btn b" href="../">全部文章</a><a class="btn b" href="mailto:davidzha712@gmail.com">想聊聊这个话题？给我写信。</a></div></div>
 </main>
-<a class="next" href="../approve-the-action/"><span>下一篇</span><h2>审批的是操作，不是文字</h2></a>
+<a class="next" href="../when-real-time/"><span>下一篇</span><h2>什么时候不需要实时</h2></a>
 <footer><a href="../../../zh/">首页</a><a href="../../../impressum/">网站经营者信息与隐私说明</a></footer>
 </body>
 </html>

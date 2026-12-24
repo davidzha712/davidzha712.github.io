@@ -60,6 +60,13 @@ h1{font-size:clamp(2.35rem,1rem + 5vw,5.8rem);max-width:15em;line-height:1.02}
 .txt h2{font-size:clamp(1.55rem,1.1rem + 1.5vw,2.7rem)}
 .txt div{max-width:38em;color:#d8d8d8;font-size:clamp(1.09rem,1rem + .25vw,1.25rem);text-wrap:pretty}
 .txt p+p{margin-top:1.05em}
+/* a synced article has no section headings: one readable column */
+.txt.plain div{max-width:40em;margin-inline:auto;font-size:clamp(1.13rem,1rem + .35vw,1.35rem)}.txt.plain section{display:block}.txt.plain p:first-child{color:#fff;font-size:1.18em;line-height:1.45}
+.flow.bare h3{display:none}.flow.bare>li+li::before,.flow.bare>li+li::after{top:50%}
+.list{border-bottom:1px solid var(--line);margin-bottom:clamp(56px,7vw,120px)}
+.list a{display:grid;grid-template-columns:8em minmax(0,7fr) minmax(0,5fr);gap:8px clamp(20px,3vw,60px);align-items:baseline;padding:clamp(20px,2vw,34px) var(--pad);border-top:1px solid var(--line);text-decoration:none;transition:background .3s,color .3s}
+.list time{color:#b4b4b4;font-size:.96rem;font-variant-numeric:tabular-nums;transition:color .3s}.list h2{font-size:clamp(1.3rem,1rem + 1.2vw,2.1rem)}.list p{color:#c9c9c9;transition:color .3s}
+.list a:hover,.list a:focus-visible{background:#ececea;color:#000}.list a:hover :is(p,time),.list a:focus-visible :is(p,time){color:#33332f}
 /* measured result */
 .bars{padding:clamp(48px,5vw,90px) var(--pad);background:#ececea;color:#0b0b0b}
 .bars figure{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px clamp(24px,5vw,100px)}
@@ -92,7 +99,8 @@ footer{display:flex;flex-wrap:wrap;gap:8px 28px;padding:28px var(--pad) 36px;bor
   .flow{grid-auto-flow:row;grid-auto-columns:auto;gap:32px}
   .flow h3{min-height:0;padding-bottom:10px}.flow ul{grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
   .flow>li+li::before{left:24px;top:-32px;width:1px;height:32px}.flow>li+li::after{left:21px;top:-32px;margin:0;animation-name:down}
-  .txt section{grid-template-columns:minmax(0,1fr)}
+  .txt section,.list a{grid-template-columns:minmax(0,1fr)}
+  .flow.bare>li+li::before,.flow.bare>li+li::after{top:-32px}
 }
 @media (max-width:620px){.bars figure{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -104,12 +112,9 @@ footer{display:flex;flex-wrap:wrap;gap:8px 28px;padding:28px var(--pad) 36px;bor
 <main>
 <div class="top"><h1>Exakte Zahlen und vollständige Zahlen</h1><p class="lede">Dezimalgenauigkeit und Abgleich finden verschiedene Fehler. Ein Bericht muss beides bestehen.</p><ul class="facts"><li>2026-12-01</li></ul></div>
 <img class="pic" src="../../../n3.webp" width="1200" height="800" alt="">
-<section class="dia"><h2>So hängt es zusammen</h2><ol class="flow"><li style="--i:0"><h3>Quelle</h3><ul><li>Werbekosten</li></ul></li><li style="--i:1"><h3>Pipeline</h3><ul><li>Rechnen mit Dezimalzahlen</li><li>Berichtstabelle</li></ul></li><li style="--i:2"><h3>Zwei Prüfungen</h3><ul><li>Genauigkeit erhalten?</li><li class="hot">Stimmt mit der Quelle?</li></ul></li><li style="--i:3"><h3>Freigabe</h3><ul><li>Beides bestanden</li></ul></li></ol></section>
-
-<article class="txt"><section><h2>Zwei Fehler, die gleich aussehen</h2><div><p>Die Kosten im Marketingbericht stimmen nicht mit der Plattform überein. Dafür gibt es zwei sehr verschiedene Gründe: Die Berechnung hat Genauigkeit verloren, oder es fehlen Zeilen.</p><p>Exaktes Rechnen mit fehlenden Zeilen bleibt unvollständig. Vollständige Zeilen, mit binären Gleitkommazahlen gerechnet, können trotzdem abweichen.</p></div></section><section><h2>Beides getrennt prüfen</h2><div><p>Die erste Prüfung fragt, ob ein Betrag vom Laden über Transformation und API bis zum Dashboard seine Genauigkeit behält. Die zweite vergleicht das Ergebnis mit der Quelle, bei gleichem Umfang, gleicher Währung, Detailstufe und Periode.</p><p>Ein Bericht wird nur freigegeben, wenn beide bestehen.</p></div></section><section><h2>Dezimalzahlen oder ganze Cent</h2><div><p>Ganze Cent funktionieren gut, wenn Währung und Skalierung durchgehend feststehen. Dezimalzahlen ziehe ich vor, wenn Bruchteile von Cent oder gemischte Skalierungen vorkommen.</p><p>Eine Toleranz ist in Ordnung, wenn sie festgehalten ist. Sie darf keine fehlenden oder doppelten Daten verdecken.</p></div></section><section><h2>Was die Prüfungen nicht beweisen</h2><div><p>Bestanden heißt, dass die Tabelle der vereinbarten Definition entspricht. Es heißt nicht, dass jede fachliche Frage richtig beantwortet ist.</p></div></section></article>
-<div class="act"><div class="btns"><a class="btn a" href="https://www.linkedin.com/feed/update/urn:li:activity:7533468008804069376/">Auf LinkedIn diskutieren</a><a class="btn b" href="mailto:davidzha712@gmail.com">Fragen dazu? Schreiben Sie mir.</a></div></div>
+<section class="dia"><h2>So hängt es zusammen</h2><ol class="flow"><li style="--i:0"><h3>Quelle</h3><ul><li>Werbekosten</li></ul></li><li style="--i:1"><h3>Pipeline</h3><ul><li>Rechnen mit Dezimalzahlen</li><li>Berichtstabelle</li></ul></li><li style="--i:2"><h3>Zwei Prüfungen</h3><ul><li>Genauigkeit erhalten?</li><li class="hot">Stimmt mit der Quelle?</li></ul></li><li style="--i:3"><h3>Freigabe</h3><ul><li>Beides bestanden</li></ul></li></ol></section><article class="txt"><section><h2>Zwei Fehler, die gleich aussehen</h2><div><p>Die Kosten im Marketingbericht stimmen nicht mit der Plattform überein. Dafür gibt es zwei sehr verschiedene Gründe: Die Berechnung hat Genauigkeit verloren, oder es fehlen Zeilen.</p><p>Exaktes Rechnen mit fehlenden Zeilen bleibt unvollständig. Vollständige Zeilen, mit binären Gleitkommazahlen gerechnet, können trotzdem abweichen.</p></div></section><section><h2>Beides getrennt prüfen</h2><div><p>Die erste Prüfung fragt, ob ein Betrag vom Laden über Transformation und API bis zum Dashboard seine Genauigkeit behält. Die zweite vergleicht das Ergebnis mit der Quelle, bei gleichem Umfang, gleicher Währung, Detailstufe und Periode.</p><p>Ein Bericht wird nur freigegeben, wenn beide bestehen.</p></div></section><section><h2>Dezimalzahlen oder ganze Cent</h2><div><p>Ganze Cent funktionieren gut, wenn Währung und Skalierung durchgehend feststehen. Dezimalzahlen ziehe ich vor, wenn Bruchteile von Cent oder gemischte Skalierungen vorkommen.</p><p>Eine Toleranz ist in Ordnung, wenn sie festgehalten ist. Sie darf keine fehlenden oder doppelten Daten verdecken.</p></div></section><section><h2>Was die Prüfungen nicht beweisen</h2><div><p>Bestanden heißt, dass die Tabelle der vereinbarten Definition entspricht. Es heißt nicht, dass jede fachliche Frage richtig beantwortet ist.</p></div></section></article><div class="act"><div class="btns"><a class="btn a" href="https://www.linkedin.com/feed/update/urn:li:activity:7533468008804069376/">Auf LinkedIn diskutieren</a><a class="btn b" href="../">Alle Texte</a><a class="btn b" href="mailto:davidzha712@gmail.com">Fragen dazu? Schreiben Sie mir.</a></div></div>
 </main>
-<a class="next" href="../when-real-time/"><span>Weiter</span><h2>Wann sich Echtzeit nicht lohnt</h2></a>
+<a class="next" href="../fair-queues/"><span>Weiter</span><h2>Faire Warteschlangen gehören zur Plattform</h2></a>
 <footer><a href="../../../de/">Startseite</a><a href="../../../impressum/">Impressum und Datenschutz</a></footer>
 </body>
 </html>

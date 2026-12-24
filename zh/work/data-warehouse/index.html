@@ -60,6 +60,13 @@ h1{font-size:clamp(2.35rem,1rem + 5vw,5.8rem);max-width:15em;line-height:1.02}
 .txt h2{font-size:clamp(1.55rem,1.1rem + 1.5vw,2.7rem)}
 .txt div{max-width:38em;color:#d8d8d8;font-size:clamp(1.09rem,1rem + .25vw,1.25rem);text-wrap:pretty}
 .txt p+p{margin-top:1.05em}
+/* a synced article has no section headings: one readable column */
+.txt.plain div{max-width:40em;margin-inline:auto;font-size:clamp(1.13rem,1rem + .35vw,1.35rem)}.txt.plain section{display:block}.txt.plain p:first-child{color:#fff;font-size:1.18em;line-height:1.45}
+.flow.bare h3{display:none}.flow.bare>li+li::before,.flow.bare>li+li::after{top:50%}
+.list{border-bottom:1px solid var(--line);margin-bottom:clamp(56px,7vw,120px)}
+.list a{display:grid;grid-template-columns:8em minmax(0,7fr) minmax(0,5fr);gap:8px clamp(20px,3vw,60px);align-items:baseline;padding:clamp(20px,2vw,34px) var(--pad);border-top:1px solid var(--line);text-decoration:none;transition:background .3s,color .3s}
+.list time{color:#b4b4b4;font-size:.96rem;font-variant-numeric:tabular-nums;transition:color .3s}.list h2{font-size:clamp(1.3rem,1rem + 1.2vw,2.1rem)}.list p{color:#c9c9c9;transition:color .3s}
+.list a:hover,.list a:focus-visible{background:#ececea;color:#000}.list a:hover :is(p,time),.list a:focus-visible :is(p,time){color:#33332f}
 /* measured result */
 .bars{padding:clamp(48px,5vw,90px) var(--pad);background:#ececea;color:#0b0b0b}
 .bars figure{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px clamp(24px,5vw,100px)}
@@ -92,7 +99,8 @@ footer{display:flex;flex-wrap:wrap;gap:8px 28px;padding:28px var(--pad) 36px;bor
   .flow{grid-auto-flow:row;grid-auto-columns:auto;gap:32px}
   .flow h3{min-height:0;padding-bottom:10px}.flow ul{grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
   .flow>li+li::before{left:24px;top:-32px;width:1px;height:32px}.flow>li+li::after{left:21px;top:-32px;margin:0;animation-name:down}
-  .txt section{grid-template-columns:minmax(0,1fr)}
+  .txt section,.list a{grid-template-columns:minmax(0,1fr)}
+  .flow.bare>li+li::before,.flow.bare>li+li::after{top:-32px}
 }
 @media (max-width:620px){.bars figure{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -104,10 +112,7 @@ footer{display:flex;flex-wrap:wrap;gap:8px 28px;padding:28px var(--pad) 36px;bor
 <main>
 <div class="top wave"><h1>市场、销售、物流共用一个数据仓库</h1><p class="lede">广告、网站分析、销售和物流汇入同一套模型，管理层和运营看的是同一个数字。</p><ul class="facts"><li>数据架构与 BI</li><li>2026 年至今</li><li>柏林，电商集团</li></ul></div>
 
-<section class="dia"><h2>整体结构</h2><ol class="flow"><li style="--i:0"><h3>数据源</h3><ul><li>Google Ads、Meta、Microsoft Ads</li><li>GA4（经 BigQuery）</li><li>比价平台</li><li>销售与物流</li></ul></li><li style="--i:1"><h3>载入</h3><ul><li>Airflow</li><li>实时层</li></ul></li><li style="--i:2"><h3>SQL Server</h3><ul><li>Bronze：原样保存</li><li>Silver：清洗</li><li class="hot">Gold：统一口径</li></ul></li><li style="--i:3"><h3>使用</h3><ul><li>Metabase</li><li>Grafana</li><li>供人和 AI 查询的数据目录</li></ul></li></ol></section>
-
-<article class="txt"><section><h2>要解决的问题</h2><div><p>每个数据源讲的都是自己的版本。广告平台、网站分析、比价平台和商城，字段名和颗粒度各不相同。目标是建一个地方，让每个数字只有一种定义。</p></div></section><section><h2>先用批处理，实时只用在会改变决策的地方</h2><div><p>做包裹异常分析时，我决定不建实时管道。数据量不大，约定的更新时效也给 dbt 批处理留足了余量。</p><p>流式处理会带来迟到数据、去重和有状态关联，这些都要有人长期维护。真正需要实时的看板才走实时层。</p></div></section><section><h2>用每日数据估算配额，不用平均值</h2><div><p>评估 GA4 的导出配额时，最省事的做法是用月总量除以天数。这样估出来很安全，却漏掉了那些超限的日子。</p><p>我们改用长期的每日数据。平均值描述的是普通的一天，配额要看的是最糟的那一天。</p></div></section><section><h2>让 AI 助手去查定义，而不是猜</h2><div><p>数据目录提供 MCP 接口。助手需要了解某张表或某个字段时，直接查询定义，不根据名字推测。</p><p>这比让模型猜要慢一些，但业务含义始终只有一个出处。</p></div></section><section><h2>现状</h2><div><p>数据仓库支撑着 Metabase 里的管理看板和 Grafana 里的实时运营大屏。业务数字属于内部数据。</p><p>如果某个运营动作真的变得紧急，或者反复跑批的成本超过流式处理，我会重新评估这个决定。</p></div></section></article>
-<div class="act"><div class="btns"><a class="btn b" href="mailto:davidzha712@gmail.com">想聊聊这个话题？给我写信。</a></div></div>
+<section class="dia"><h2>整体结构</h2><ol class="flow"><li style="--i:0"><h3>数据源</h3><ul><li>Google Ads、Meta、Microsoft Ads</li><li>GA4（经 BigQuery）</li><li>比价平台</li><li>销售与物流</li></ul></li><li style="--i:1"><h3>载入</h3><ul><li>Airflow</li><li>实时层</li></ul></li><li style="--i:2"><h3>SQL Server</h3><ul><li>Bronze：原样保存</li><li>Silver：清洗</li><li class="hot">Gold：统一口径</li></ul></li><li style="--i:3"><h3>使用</h3><ul><li>Metabase</li><li>Grafana</li><li>供人和 AI 查询的数据目录</li></ul></li></ol></section><article class="txt"><section><h2>要解决的问题</h2><div><p>每个数据源讲的都是自己的版本。广告平台、网站分析、比价平台和商城，字段名和颗粒度各不相同。目标是建一个地方，让每个数字只有一种定义。</p></div></section><section><h2>先用批处理，实时只用在会改变决策的地方</h2><div><p>做包裹异常分析时，我决定不建实时管道。数据量不大，约定的更新时效也给 dbt 批处理留足了余量。</p><p>流式处理会带来迟到数据、去重和有状态关联，这些都要有人长期维护。真正需要实时的看板才走实时层。</p></div></section><section><h2>用每日数据估算配额，不用平均值</h2><div><p>评估 GA4 的导出配额时，最省事的做法是用月总量除以天数。这样估出来很安全，却漏掉了那些超限的日子。</p><p>我们改用长期的每日数据。平均值描述的是普通的一天，配额要看的是最糟的那一天。</p></div></section><section><h2>让 AI 助手去查定义，而不是猜</h2><div><p>数据目录提供 MCP 接口。助手需要了解某张表或某个字段时，直接查询定义，不根据名字推测。</p><p>这比让模型猜要慢一些，但业务含义始终只有一个出处。</p></div></section><section><h2>现状</h2><div><p>数据仓库支撑着 Metabase 里的管理看板和 Grafana 里的实时运营大屏。业务数字属于内部数据。</p><p>如果某个运营动作真的变得紧急，或者反复跑批的成本超过流式处理，我会重新评估这个决定。</p></div></section></article><div class="act"><div class="btns"><a class="btn b" href="mailto:davidzha712@gmail.com">想聊聊这个话题？给我写信。</a></div></div>
 </main>
 <a class="next" href="../email-classification/"><span>下一篇</span><h2>连附件一起读懂的建筑行业邮件分类</h2></a>
 <footer><a href="../../../zh/">首页</a><a href="../../../impressum/">网站经营者信息与隐私说明</a></footer>

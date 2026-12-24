@@ -60,6 +60,13 @@ h1{font-size:clamp(2.35rem,1rem + 5vw,5.8rem);max-width:15em;line-height:1.02}
 .txt h2{font-size:clamp(1.55rem,1.1rem + 1.5vw,2.7rem)}
 .txt div{max-width:38em;color:#d8d8d8;font-size:clamp(1.09rem,1rem + .25vw,1.25rem);text-wrap:pretty}
 .txt p+p{margin-top:1.05em}
+/* a synced article has no section headings: one readable column */
+.txt.plain div{max-width:40em;margin-inline:auto;font-size:clamp(1.13rem,1rem + .35vw,1.35rem)}.txt.plain section{display:block}.txt.plain p:first-child{color:#fff;font-size:1.18em;line-height:1.45}
+.flow.bare h3{display:none}.flow.bare>li+li::before,.flow.bare>li+li::after{top:50%}
+.list{border-bottom:1px solid var(--line);margin-bottom:clamp(56px,7vw,120px)}
+.list a{display:grid;grid-template-columns:8em minmax(0,7fr) minmax(0,5fr);gap:8px clamp(20px,3vw,60px);align-items:baseline;padding:clamp(20px,2vw,34px) var(--pad);border-top:1px solid var(--line);text-decoration:none;transition:background .3s,color .3s}
+.list time{color:#b4b4b4;font-size:.96rem;font-variant-numeric:tabular-nums;transition:color .3s}.list h2{font-size:clamp(1.3rem,1rem + 1.2vw,2.1rem)}.list p{color:#c9c9c9;transition:color .3s}
+.list a:hover,.list a:focus-visible{background:#ececea;color:#000}.list a:hover :is(p,time),.list a:focus-visible :is(p,time){color:#33332f}
 /* measured result */
 .bars{padding:clamp(48px,5vw,90px) var(--pad);background:#ececea;color:#0b0b0b}
 .bars figure{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px clamp(24px,5vw,100px)}
@@ -92,7 +99,8 @@ footer{display:flex;flex-wrap:wrap;gap:8px 28px;padding:28px var(--pad) 36px;bor
   .flow{grid-auto-flow:row;grid-auto-columns:auto;gap:32px}
   .flow h3{min-height:0;padding-bottom:10px}.flow ul{grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
   .flow>li+li::before{left:24px;top:-32px;width:1px;height:32px}.flow>li+li::after{left:21px;top:-32px;margin:0;animation-name:down}
-  .txt section{grid-template-columns:minmax(0,1fr)}
+  .txt section,.list a{grid-template-columns:minmax(0,1fr)}
+  .flow.bare>li+li::before,.flow.bare>li+li::after{top:-32px}
 }
 @media (max-width:620px){.bars figure{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -104,10 +112,7 @@ footer{display:flex;flex-wrap:wrap;gap:8px 28px;padding:28px var(--pad) 36px;bor
 <main>
 <div class="top wave"><h1>一套核心，多端可用的实时翻译</h1><p class="lede">Dolmo 把翻译字幕叠加在通话、电影或课程上，桌面端和 Android 共用同一套核心。</p><ul class="facts"><li>自有产品，基于开源项目</li><li>2026 年至今</li><li>已公开发布 macOS 版</li></ul></div>
 
-<section class="dia"><h2>整体结构</h2><ol class="flow"><li style="--i:0"><h3>声音</h3><ul><li>系统声音</li><li>麦克风（可选）</li></ul></li><li style="--i:1"><h3>队列</h3><ul><li class="hot">每路声音一条限长队列</li></ul></li><li style="--i:2"><h3>Rust 共享核心</h3><ul><li>会话控制与恢复</li><li>语音识别</li><li>翻译</li><li>字幕状态</li></ul></li><li style="--i:3"><h3>设备</h3><ul><li>macOS、Windows（Tauri）</li><li>Android（JNI）</li></ul></li><li style="--i:4"><h3>显示</h3><ul><li>悬浮字幕</li><li>刘海字幕</li><li>导出</li></ul></li></ol></section>
-
-<article class="txt"><section><h2>要解决的问题</h2><div><p>语音不断涌入，识别结果也会不断自我修正。对话里的翻译晚了就没用，一直跳动又没法读。同样的体验，电脑和手机上都要有。</p></div></section><section><h2>一套核心，而不是两套实现</h2><div><p>所有决定字幕行为的逻辑，都放在两个共享的 Rust 模块里。桌面端直接使用，Android 通过 JNI 调用。仓库里有一道检查，会拒绝这些逻辑的复制品。</p><p>代价是边界要守得更严：录音、窗口和凭据存储仍由各平台的原生代码负责。</p></div></section><section><h2>草稿可以改，定稿不能动</h2><div><p>对方还在说话时，字幕只是预览，可以随时替换。一句话定稿后就进入历史，迟到的预览永远不能覆盖它。</p></div></section><section><h2>每条队列都有上限</h2><div><p>系统声音和麦克风从不混在一起，各有一条固定长度的队列。网络变慢时，既不会占满内存，也不会拖慢另一路声音。</p></div></section><section><h2>现状</h2><div><p>公开版本支持 Apple 芯片的 Mac，Windows 和 Android 版正在开发。</p><p>Dolmo 是 yuxino 的开源项目 Mimi（MIT 许可）的分支，我从 2026 年 10 月起在它的基础上继续开发。</p></div></section></article>
-<div class="act"><div class="btns"><a class="btn a" href="https://github.com/davidzha712/dolmo-releases/releases/latest">下载 macOS 版</a><a class="btn b" href="mailto:davidzha712@gmail.com">想聊聊这个话题？给我写信。</a></div></div>
+<section class="dia"><h2>整体结构</h2><ol class="flow"><li style="--i:0"><h3>声音</h3><ul><li>系统声音</li><li>麦克风（可选）</li></ul></li><li style="--i:1"><h3>队列</h3><ul><li class="hot">每路声音一条限长队列</li></ul></li><li style="--i:2"><h3>Rust 共享核心</h3><ul><li>会话控制与恢复</li><li>语音识别</li><li>翻译</li><li>字幕状态</li></ul></li><li style="--i:3"><h3>设备</h3><ul><li>macOS、Windows（Tauri）</li><li>Android（JNI）</li></ul></li><li style="--i:4"><h3>显示</h3><ul><li>悬浮字幕</li><li>刘海字幕</li><li>导出</li></ul></li></ol></section><article class="txt"><section><h2>要解决的问题</h2><div><p>语音不断涌入，识别结果也会不断自我修正。对话里的翻译晚了就没用，一直跳动又没法读。同样的体验，电脑和手机上都要有。</p></div></section><section><h2>一套核心，而不是两套实现</h2><div><p>所有决定字幕行为的逻辑，都放在两个共享的 Rust 模块里。桌面端直接使用，Android 通过 JNI 调用。仓库里有一道检查，会拒绝这些逻辑的复制品。</p><p>代价是边界要守得更严：录音、窗口和凭据存储仍由各平台的原生代码负责。</p></div></section><section><h2>草稿可以改，定稿不能动</h2><div><p>对方还在说话时，字幕只是预览，可以随时替换。一句话定稿后就进入历史，迟到的预览永远不能覆盖它。</p></div></section><section><h2>每条队列都有上限</h2><div><p>系统声音和麦克风从不混在一起，各有一条固定长度的队列。网络变慢时，既不会占满内存，也不会拖慢另一路声音。</p></div></section><section><h2>现状</h2><div><p>公开版本支持 Apple 芯片的 Mac，Windows 和 Android 版正在开发。</p><p>Dolmo 是 yuxino 的开源项目 Mimi（MIT 许可）的分支，我从 2026 年 10 月起在它的基础上继续开发。</p></div></section></article><div class="act"><div class="btns"><a class="btn a" href="https://github.com/davidzha712/dolmo-releases/releases/latest">下载 macOS 版</a><a class="btn b" href="mailto:davidzha712@gmail.com">想聊聊这个话题？给我写信。</a></div></div>
 </main>
 <a class="next" href="../llm-platform/"><span>下一篇</span><h2>跑在自有硬件上的企业大模型平台</h2></a>
 <footer><a href="../../../zh/">首页</a><a href="../../../impressum/">网站经营者信息与隐私说明</a></footer>

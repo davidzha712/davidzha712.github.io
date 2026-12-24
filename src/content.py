@@ -3,6 +3,8 @@
 Every claim comes from the CV, the CIB W78 paper, the Dolmo repository or an already published LinkedIn post.
 Employers stay anonymous. No internal figures, names or addresses."""
 
+import json, pathlib
+
 PAPER = "https://itc.scix.net/pdfs/w78-2024-paper_112.pdf"
 LI = "https://www.linkedin.com/feed/update/urn:li:activity:"
 
@@ -63,7 +65,7 @@ dict(slug="email-classification", kind="work", link=(PAPER, dict(en="Read the pa
 bars=[(83.5, 79.8), (85.6, 75.2)],
 en=dict(t="Sorting construction email, attachments included", d="A model that reads the message, the photos, the scans and the drawings, and runs on the company’s own servers.",
   facts=["Research, model and internal product", "2021 to 2025", "Construction group, Germany"],
-  barl=["Main category", "Subcategory", "Our model", "Commercial product", "Accuracy on the same dataset, 600 tokens per email. Source: CIB W78 2024, table 1."],
+  barl=["Main category", "Subcategory", "Our model", "Commercial product", "Accuracy on the same dataset. Our model read 600 tokens per email; the vendor only disclosed weighted accuracy. Source: CIB W78 2024, table 1."],
   lanes=[("Email", ["Message text", "Photos", "Scans", "Drawings and PDFs"]), ("Reading", ["Text cleaning", "BLIP describes images", "LayoutLM reads scans"]), ("Understanding", ["Overlapping windows", "BERT", "BiLSTM"]), ("Deciding", ["Main category", "*Then subcategory", "Top three suggestions"])],
   body=[("The problem", ["A construction company receives contracts, site photos, scans and technical drawings by email all day. Sorting them by hand takes time, and urgent messages get lost. The dataset for the paper has more than 40,000 real records, very unevenly spread across the categories."]),
    ("A local model instead of a hosted LLM", ["Hosted language models would have meant sending confidential project mail to a third party, and running a model of that size locally was not practical at the time. BERT with a BiLSTM layer is small enough to stay in the house.", "The price is labelled training data, and retraining when the emails change."]),
@@ -72,7 +74,7 @@ en=dict(t="Sorting construction email, attachments included", d="A model that re
    ("The result", ["With 600 tokens per email, the model beat the commercial product on both levels. With 1,600 tokens, accuracy for the main category rose to 92.3%.", "The right main category is among the top three suggestions in 97.7% of cases at 600 tokens, so people can pick from a short list. The model became part of an internal application. I was first author of the paper, written with colleagues from the university and the company."])]),
 de=dict(t="E-Mails vom Bau sortieren, samt Anhängen", d="Ein Modell, das Nachricht, Fotos, Scans und Zeichnungen liest und auf eigenen Servern läuft.",
   facts=["Forschung, Modell und internes Produkt", "2021 bis 2025", "Baugruppe, Deutschland"],
-  barl=["Hauptklasse", "Unterklasse", "Unser Modell", "Kommerzielles Produkt", "Genauigkeit auf demselben Datensatz, 600 Tokens je E-Mail. Quelle: CIB W78 2024, Tabelle 1."],
+  barl=["Hauptklasse", "Unterklasse", "Unser Modell", "Kommerzielles Produkt", "Genauigkeit auf demselben Datensatz. Unser Modell las 600 Tokens je E-Mail, der Anbieter nannte nur gewichtete Genauigkeiten. Quelle: CIB W78 2024, Tabelle 1."],
   lanes=[("E-Mail", ["Nachrichtentext", "Fotos", "Scans", "Zeichnungen und PDFs"]), ("Lesen", ["Text bereinigen", "BLIP beschreibt Bilder", "LayoutLM liest Scans"]), ("Verstehen", ["Überlappende Fenster", "BERT", "BiLSTM"]), ("Entscheiden", ["Hauptklasse", "*Dann Unterklasse", "Drei beste Vorschläge"])],
   body=[("Die Ausgangslage", ["Ein Bauunternehmen erhält den ganzen Tag Verträge, Baustellenfotos, Scans und technische Zeichnungen per E-Mail. Das Sortieren von Hand kostet Zeit, und Dringendes geht unter. Der Datensatz des Papers umfasst mehr als 40.000 echte Einträge, sehr ungleich auf die Klassen verteilt."]),
    ("Ein lokales Modell statt eines gehosteten LLM", ["Gehostete Sprachmodelle hätten bedeutet, vertrauliche Projektpost an Dritte zu senden. Ein Modell dieser Größe lokal zu betreiben, war damals nicht praktikabel. BERT mit einer BiLSTM-Schicht ist klein genug, um im Haus zu bleiben.", "Der Preis sind gelabelte Trainingsdaten und ein neues Training, wenn sich die E-Mails verändern."]),
@@ -81,7 +83,7 @@ de=dict(t="E-Mails vom Bau sortieren, samt Anhängen", d="Ein Modell, das Nachri
    ("Das Ergebnis", ["Mit 600 Tokens je E-Mail lag das Modell auf beiden Ebenen vor dem kommerziellen Produkt. Mit 1.600 Tokens stieg die Genauigkeit der Hauptklasse auf 92,3 %.", "Bei 600 Tokens ist die richtige Hauptklasse in 97,7 % der Fälle unter den drei besten Vorschlägen. Menschen wählen also aus einer kurzen Liste. Das Modell wurde Teil einer internen Anwendung. Ich war Erstautor des Papers, gemeinsam mit Kollegen aus Universität und Unternehmen."])]),
 zh=dict(t="连附件一起读懂的建筑行业邮件分类", d="模型会读正文、照片、扫描件和图纸，并且跑在公司自己的服务器上。",
   facts=["研究、模型与内部产品", "2021 至 2025 年", "德国，建筑集团"],
-  barl=["主类", "子类", "我们的模型", "市面商业产品", "同一数据集上的准确率，每封邮件 600 token。出处：CIB W78 2024，表 1。"],
+  barl=["主类", "子类", "我们的模型", "市面商业产品", "同一数据集上的准确率。我们的模型每封邮件读取 600 token，厂商只公布了加权准确率。出处：CIB W78 2024，表 1。"],
   lanes=[("邮件", ["正文", "照片", "扫描件", "图纸与 PDF"]), ("读取", ["清洗文本", "BLIP 描述图片", "LayoutLM 读扫描件"]), ("理解", ["重叠分段", "BERT", "BiLSTM"]), ("判断", ["先定主类", "*再定子类", "给出前三个建议"])],
   body=[("要解决的问题", ["建筑公司每天都会收到合同、工地照片、扫描件和技术图纸。人工分类很花时间，紧急邮件也容易被淹没。论文的数据集有 4 万多条真实记录，各类别的数量非常不均衡。"]),
    ("用本地模型，不用云端大模型", ["用云端大模型，就要把保密的项目邮件交给第三方；当时在本地跑同等规模的模型又不现实。BERT 加一层 BiLSTM 足够小，可以留在公司内部。", "代价是需要人工标注的训练数据，邮件内容变化后还要重新训练。"]),
@@ -118,7 +120,7 @@ zh=dict(t="一套核心，多端可用的实时翻译", d="Dolmo 把翻译字幕
 dict(slug="fair-queues", kind="notes", img="n1.webp", date="2026-11-13", link=(LI + "7526927432474509312/", dict(en="Discuss on LinkedIn", de="Auf LinkedIn diskutieren", zh="在 LinkedIn 讨论")),
 en=dict(t="Fair queues are part of the platform", d="One heavy user should never turn a shared LLM gateway into a waiting room for everyone else.",
   lanes=[("Access", ["Virtual key"]), ("Consumption", ["Budget and rate limit"]), ("Contention", ["Shared queue", "*Scheduler per user"]), ("Result", ["Next request"])],
-  body=[("Limits do not create order", ["A shared, OpenAI-compatible endpoint is easy to set up. It becomes a platform only when one heavy user cannot hold up everyone else.", "Our gateway had virtual keys, budgets and rate limits from the start. None of them answers the question of who goes next. Two users can both be within their limits and still wait for the same GPU."]),
+  body=[("Limits do not create order", ["A shared, OpenAI-compatible endpoint is easy to set up. It becomes a platform only when one heavy user cannot hold up everyone else.", "Our gateway had virtual keys, budgets and rate limits. None of them answers the question of who goes next. Two users can both be within their limits and still wait for the same GPU."]),
    ("What the scheduler remembers", ["We added fair scheduling per user, following the Virtual Token Counter idea. The service a user has already received influences the next choice. A large backlog no longer wins just because it arrived first.", "In our check, light users moved ahead of heavy ones."]),
    ("Fair is still a decision", ["Counting tokens is a policy, not a law of nature. An interactive question and a batch job can cost the same and still deserve different treatment. I would keep batch work in its own lane instead of forcing one rule to express every priority."]),
    ("When to skip it", ["An endpoint with one user does not need any of this. As soon as several people share limited capacity, the order of the queue is part of what the platform promises."])]),
@@ -193,9 +195,19 @@ zh=dict(t="什么时候不需要实时", d="只有当决策等不到下一批数
    ("什么情况下我会改变主意", ["业务动作真的变紧急、约定的时效超出批处理的能力，或者反复跑批的成本更高时，我会重新评估。", "在那之前，实时只是架构里的一个选项，不是起点。"])])),
 ]
 
+# Articles synced from LinkedIn, one JSON file per post with the same fields as above.
+LINK = {"en": "Discuss on LinkedIn", "de": "Auf LinkedIn diskutieren", "zh": "在 LinkedIn 讨论"}
+for f in sorted((pathlib.Path(__file__).parent / "posts").glob("*.json")):
+    p = json.loads(f.read_text(encoding="utf-8"))
+    assert p["url"].startswith(LI) and p["slug"] == f.stem, f
+    PAGES.append(p | dict(kind="notes", link=(p["url"], LINK)))
+assert len({p["slug"] for p in PAGES}) == len(PAGES), "duplicate slug"
+# Case studies in the order above, then articles, newest first.
+PAGES = [p for p in PAGES if p["kind"] == "work"] + sorted((p for p in PAGES if p["kind"] == "notes"), key=lambda p: p["date"], reverse=True)
+
 # Fixed labels on the case and article pages.
 UI = {
-"en": dict(home="Home", work="Case study", notes="Notes", dia="Architecture", flow="How it fits together", next="Next", mailq="Questions about this? Write to me.", why="All case studies"),
-"de": dict(home="Startseite", work="Fallstudie", notes="Notizen", dia="Architektur", flow="So hängt es zusammen", next="Weiter", mailq="Fragen dazu? Schreiben Sie mir.", why="Alle Fallstudien"),
-"zh": dict(home="首页", work="架构案例", notes="实践笔记", dia="架构", flow="整体结构", next="下一篇", mailq="想聊聊这个话题？给我写信。", why="全部案例"),
+"en": dict(home="Home", work="Case study", notes="Notes", dia="Architecture", flow="How it fits together", next="Next", mailq="Questions about this? Write to me.", all="All articles", alld="Short notes on AI platforms, data and software, with the diagram for each one."),
+"de": dict(home="Startseite", work="Fallstudie", notes="Notizen", dia="Architektur", flow="So hängt es zusammen", next="Weiter", mailq="Fragen dazu? Schreiben Sie mir.", all="Alle Texte", alld="Kurze Notizen zu KI-Plattformen, Daten und Software, jeweils mit Diagramm."),
+"zh": dict(home="首页", work="架构案例", notes="实践笔记", dia="架构", flow="整体结构", next="下一篇", mailq="想聊聊这个话题？给我写信。", all="全部文章", alld="关于 AI 平台、数据和软件的短文，每篇配一张结构图。"),
 }

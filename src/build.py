@@ -27,7 +27,7 @@ L = {
   e4="Data centre and enterprise infrastructure", c4="International data integration software company, Beijing",
   pub="Research and degrees", p1="First author, CIB W78, Marrakesh", p2="IEEE ICCC, Chengdu", d1="M.Sc. Applied Computer Science", u1="Ruhr University Bochum", d2="B.Sc. Internet of Things Engineering", u2="Beijing University of Technology",
   n4='Writing', wr='Notes from the work', wrm='More on LinkedIn', 
-  n5="Products", cs="Case studies", csp="What the problem was, what I decided and what I left out.", more="Read the case study", pr="Products I build myself", pd="Translated subtitles over any call, film or lecture. Public release for Macs with Apple silicon.", ps="Photos from the phone become a drafted marketplace listing, which a browser extension fills in. You check it before it goes live.", pa="How it is built", pb="Visit sellmate.store", ad="Dolmo caption panel translating a German sentence into Chinese", asm="SellMate AI browser extension next to its product promise",
+  n5="Products", cs="Case studies", csp="What the problem was, what I decided and what I left out.", more="Read the case study", pr="Products I build myself", pd="Translated subtitles over any call, film or lecture. Based on the open-source project Mimi, with a public release for Macs with Apple silicon.", ps="Photos from the phone become a drafted marketplace listing, which a browser extension fills in. You check it before it goes live.", pa="How it is built", pb="Visit sellmate.store", ad="Dolmo caption panel translating a German sentence into Chinese", asm="SellMate AI browser extension next to its product promise",
   end="Let’s talk systems.", leg="Legal notice and privacy"),
 "de": dict(path="de/", name="Deutsch", stop="Animation anhalten", short="DE",
   title="Yu Zha, Senior AI & Data Platform Architect", desc="Yu Zha ist Senior AI & Data Platform Architect in Deutschland. Er entwirft KI-Plattformen, Daten- und BI-Plattformen sowie Webanwendungen und setzt sie durchgängig um.",
@@ -47,7 +47,7 @@ L = {
   e4="Rechenzentrum und Unternehmensinfrastruktur", c4="Internationaler Softwareanbieter für Datenintegration, Peking",
   pub="Forschung und Studium", p1="Erstautor, CIB W78, Marrakesch", p2="IEEE ICCC, Chengdu", d1="M.Sc. Angewandte Informatik", u1="Ruhr-Universität Bochum", d2="B.Sc. Internet of Things Engineering", u2="Beijing University of Technology",
   n4='Texte', wr='Notizen aus der Praxis', wrm='Mehr auf LinkedIn', 
-  n5="Produkte", cs="Fallstudien", csp="Was das Problem war, wie ich entschieden und was ich weggelassen habe.", more="Fallstudie lesen", pr="Produkte, die ich selbst baue", pd="Übersetzte Untertitel über jedem Anruf, Film oder Vortrag. Öffentliche Version für Macs mit Apple-Chip.", ps="Aus Handyfotos entsteht ein Entwurf für eine Marktplatz-Anzeige, den eine Browser-Erweiterung einträgt. Vor dem Veröffentlichen prüfen Sie ihn.", pa="So ist es gebaut", pb="sellmate.store öffnen", ad="Untertitel-Fenster von Dolmo übersetzt einen deutschen Satz ins Chinesische", asm="Browser-Erweiterung von SellMate AI neben dem Produktversprechen",
+  n5="Produkte", cs="Fallstudien", csp="Was das Problem war, wie ich entschieden und was ich weggelassen habe.", more="Fallstudie lesen", pr="Produkte, die ich selbst baue", pd="Übersetzte Untertitel über jedem Anruf, Film oder Vortrag. Auf Basis des Open-Source-Projekts Mimi, mit öffentlicher Version für Macs mit Apple-Chip.", ps="Aus Handyfotos entsteht ein Entwurf für eine Marktplatz-Anzeige, den eine Browser-Erweiterung einträgt. Vor dem Veröffentlichen prüfen Sie ihn.", pa="So ist es gebaut", pb="sellmate.store öffnen", ad="Untertitel-Fenster von Dolmo übersetzt einen deutschen Satz ins Chinesische", asm="Browser-Erweiterung von SellMate AI neben dem Produktversprechen",
   end="Sprechen wir über Systeme.", leg="Impressum und Datenschutz"),
 "zh": dict(path="zh/", name="中文", stop="暂停动效", short="中文",
   title="Yu Zha，高级 AI 与数据平台架构师", desc="Yu Zha，常驻德国的高级 AI 与数据平台架构师，设计并落地 AI 平台、数据与 BI 平台和 Web 应用。",
@@ -67,7 +67,7 @@ L = {
   e4="数据中心与企业基础设施", c4="国际数据集成软件公司，北京",
   pub="研究与学历", p1="第一作者，CIB W78，马拉喀什", p2="IEEE ICCC，成都", d1="应用计算机科学硕士", u1="波鸿鲁尔大学", d2="物联网工程学士", u2="北京工业大学",
   n4='文章', wr='实践笔记', wrm='在 LinkedIn 查看更多', 
-  n5="产品", cs="架构案例", csp="当时的问题是什么，我怎么决定，又放弃了什么。", more="阅读案例", pr="我自己做的产品", pd="给通话、电影或课程叠加翻译字幕，已公开发布 Apple 芯片 Mac 版。", ps="用手机拍照，AI 起草二手平台的商品信息，再由浏览器插件填好，发布前由你确认。", pa="看它怎么搭建", pb="访问 sellmate.store", ad="Dolmo 字幕面板把一句德语翻译成中文", asm="SellMate AI 浏览器插件与产品介绍",
+  n5="产品", cs="架构案例", csp="当时的问题是什么，我怎么决定，又放弃了什么。", more="阅读案例", pr="我自己做的产品", pd="给通话、电影或课程叠加翻译字幕。基于开源项目 Mimi，已公开发布 Apple 芯片 Mac 版。", ps="用手机拍照，AI 起草交易平台的商品信息，再由浏览器插件填好，发布前由你确认。", pa="看它怎么搭建", pb="访问 sellmate.store", ad="Dolmo 字幕面板把一句德语翻译成中文", asm="SellMate AI 浏览器插件与产品介绍",
   end="聊聊你的系统。", leg="网站经营者信息与隐私说明"),
 }
 e = html.escape
@@ -87,22 +87,34 @@ def legal(out):
 def home(code, out):
     v = common(code, "")
     v["cases"] = "".join(f'<li><a href="work/{p["slug"]}/"><h3>{e(p[code]["t"])}</h3><p>{e(p[code]["d"])}</p></a></li>' for p in PAGES if p["kind"] == "work")
-    v["cards"] = "".join(f'<li><a class="card" href="notes/{p["slug"]}/"><img src="{v["root"]}{p["img"]}" width="1200" height="800" loading="lazy" alt=""><h3>{e(p[code]["t"])}</h3><p>{e(p[code]["d"])}</p></a></li>' for p in PAGES if p["kind"] == "notes")
+    notes = [p for p in PAGES if p["kind"] == "notes"]
+    v["cards"] = "".join(f'<li><a class="card" href="notes/{p["slug"]}/"><img src="{v["root"]}{p["img"]}" width="1200" height="800" loading="lazy" alt=""><h3>{e(p[code]["t"])}</h3><p>{e(p[code]["d"])}</p></a></li>' for p in notes if "img" in p)
+    v["latest"] = rows(code, [p for p in notes if "img" not in p][:3], "notes/", "h3"); v["all"] = e(UI[code]["all"])
     return write(out / L[code]["path"] / "index.html", fill("template.html", v))
+def rows(code, pages, base, tag):
+    return "".join(f'<li><a href="{base}{p["slug"]}/"><time datetime="{p["date"]}">{p["date"]}</time><{tag}>{e(p[code]["t"])}</{tag}><p>{e(p[code]["d"])}</p></a></li>' for p in pages)
+def index(code, out):
+    u, sub = UI[code], "notes/"
+    v = common(code, sub) | dict(t=e(u["all"]), d=e(u["alld"]), hometxt=e(u["home"]), facts="", pic="", wave=" wave", after="",
+        main='<ol class="list">' + rows(code, [p for p in PAGES if p["kind"] == "notes"], "", "h2") + "</ol>")
+    return write(out / L[code]["path"] / sub / "index.html", fill("page.html", v))
 def page(code, p, out):
-    c, u, sub = p[code], UI[code], f'{p["kind"]}/{p["slug"]}/'
+    c, u, sub = p[code], {k: e(x) for k, x in UI[code].items()}, f'{p["kind"]}/{p["slug"]}/'
     same = [x for x in PAGES if x["kind"] == p["kind"]]; n = same[(same.index(p) + 1) % len(same)]
-    v = common(code, sub) | {k: e(x) for k, x in u.items()} | dict(t=e(c["t"]), d=e(c["d"]), hometxt=e(u["home"]), nslug=n["slug"], nt=e(n[code]["t"]))
-    v["home"] = common(code, sub)["home"]
-    facts = c.get("facts") or [p["date"]]
-    v["facts"] = '<ul class="facts">' + "".join(f"<li>{e(x)}</li>" for x in facts) + "</ul>"
+    v = common(code, sub) | dict(t=e(c["t"]), d=e(c["d"]), hometxt=u["home"], wave="" if "img" in p else " wave")
+    v["facts"] = '<ul class="facts">' + "".join(f"<li>{e(x)}</li>" for x in c.get("facts") or [p["date"]]) + "</ul>"
     v["pic"] = f'<img class="pic" src="{v["root"]}{p["img"]}" width="1200" height="800" alt="">' if "img" in p else ""
-    v["wave"] = "" if "img" in p else " wave"
-    v["lanes"] = "".join(f'<li style="--i:{i}"><h3>{e(name)}</h3><ul>' + "".join(f'<li class="hot">{e(x[1:])}</li>' if x[0] == "*" else f"<li>{e(x)}</li>" for x in nodes) + "</ul></li>" for i, (name, nodes) in enumerate(c["lanes"]))
-    v["body"] = "".join(f"<section><h2>{e(h)}</h2><div>" + "".join(f"<p>{e(x)}</p>" for x in ps) + "</div></section>" for h, ps in c["body"])
+    lanes = "".join(f'<li style="--i:{i}">' + (f"<h3>{e(name)}</h3>" if name else "") + "<ul>" + "".join(f'<li class="hot">{e(x[1:])}</li>' if x[0] == "*" else f"<li>{e(x)}</li>" for x in nodes) + "</ul></li>" for i, (name, nodes) in enumerate(c["lanes"]))
+    bare = "" if c["lanes"] and c["lanes"][0][0] else " bare"
+    dia = f'<section class="dia"><h2>{u["flow"]}</h2><ol class="flow{bare}">{lanes}</ol></section>' if lanes else ""
     num = lambda x: (f"{x}".replace(".", ",") + " %") if code == "de" else f"{x}%"
-    v["bars"] = "" if "bars" not in p else '<section class="bars"><figure>' + "".join(f'<div><h3>{e(c["barl"][i])}</h3><dl><dt>{e(c["barl"][2])}</dt><dd class="us" style="--v:{a}">{num(a)}</dd><dt>{e(c["barl"][3])}</dt><dd style="--v:{b}">{num(b)}</dd></dl></div>' for i, (a, b) in enumerate(p["bars"])) + f'<figcaption>{e(c["barl"][4])}</figcaption></figure></section>'
-    v["link"] = f'<a class="btn a" href="{p["link"][0]}">{e(p["link"][1][code])}</a>' if "link" in p else ""
+    bars = "" if "bars" not in p else '<section class="bars"><figure>' + "".join(f'<div><h3>{e(c["barl"][i])}</h3><dl><dt>{e(c["barl"][2])}</dt><dd class="us" style="--v:{a}">{num(a)}</dd><dt>{e(c["barl"][3])}</dt><dd style="--v:{b}">{num(b)}</dd></dl></div>' for i, (a, b) in enumerate(p["bars"])) + f'<figcaption>{e(c["barl"][4])}</figcaption></figure></section>'
+    body = "".join("<section>" + (f"<h2>{e(h)}</h2>" if h else "") + "<div>" + "".join(f"<p>{e(x)}</p>" for x in ps) + "</div></section>" for h, ps in c["body"])
+    plain = "" if c["body"][0][0] else " plain"
+    link = f'<a class="btn a" href="{e(p["link"][0])}">{e(p["link"][1][code])}</a>' if "link" in p else ""
+    allb = f'<a class="btn b" href="../">{u["all"]}</a>' if p["kind"] == "notes" else ""
+    v["main"] = f'{dia}{bars}<article class="txt{plain}">{body}</article><div class="act"><div class="btns">{link}{allb}<a class="btn b" href="mailto:{MAIL}">{u["mailq"]}</a></div></div>'
+    v["after"] = f'<a class="next" href="../{n["slug"]}/"><span>{u["next"]}</span><h2>{e(n[code]["t"])}</h2></a>'
     return write(out / L[code]["path"] / sub / "index.html", fill("page.html", v))
 def main(out=".", font=False):
     out = pathlib.Path(out)
@@ -112,10 +124,10 @@ def main(out=".", font=False):
         assert len({(len(p[c]["lanes"]), tuple(len(x[1]) for x in p[c]["lanes"]), len(p[c]["body"])) for c in L}) == 1, "translations differ in structure: " + p["slug"]
     zh = ""
     for code in L:
-        pages = [home(code, out)] + [page(code, p, out) for p in PAGES]
+        pages = [home(code, out), index(code, out)] + [page(code, p, out) for p in PAGES]
         if code == "zh": zh = "".join(pages)
     legal(out)
-    urls = [x["path"] + s for x in L.values() for s in [""] + [f'{p["kind"]}/{p["slug"]}/' for p in PAGES]]
+    urls = [x["path"] + s for x in L.values() for s in ["", "notes/"] + [f'{p["kind"]}/{p["slug"]}/' for p in PAGES]]
     write(out / "sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"\n<url><loc>{SITE}{u}</loc></url>" for u in urls) + "\n</urlset>\n")
     write(out / "robots.txt", f"User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n")
     # The Chinese heading font only contains the characters the headings use.

@@ -60,6 +60,13 @@ h1{font-size:clamp(2.35rem,1rem + 5vw,5.8rem);max-width:15em;line-height:1.02}
 .txt h2{font-size:clamp(1.55rem,1.1rem + 1.5vw,2.7rem)}
 .txt div{max-width:38em;color:#d8d8d8;font-size:clamp(1.09rem,1rem + .25vw,1.25rem);text-wrap:pretty}
 .txt p+p{margin-top:1.05em}
+/* a synced article has no section headings: one readable column */
+.txt.plain div{max-width:40em;margin-inline:auto;font-size:clamp(1.13rem,1rem + .35vw,1.35rem)}.txt.plain section{display:block}.txt.plain p:first-child{color:#fff;font-size:1.18em;line-height:1.45}
+.flow.bare h3{display:none}.flow.bare>li+li::before,.flow.bare>li+li::after{top:50%}
+.list{border-bottom:1px solid var(--line);margin-bottom:clamp(56px,7vw,120px)}
+.list a{display:grid;grid-template-columns:8em minmax(0,7fr) minmax(0,5fr);gap:8px clamp(20px,3vw,60px);align-items:baseline;padding:clamp(20px,2vw,34px) var(--pad);border-top:1px solid var(--line);text-decoration:none;transition:background .3s,color .3s}
+.list time{color:#b4b4b4;font-size:.96rem;font-variant-numeric:tabular-nums;transition:color .3s}.list h2{font-size:clamp(1.3rem,1rem + 1.2vw,2.1rem)}.list p{color:#c9c9c9;transition:color .3s}
+.list a:hover,.list a:focus-visible{background:#ececea;color:#000}.list a:hover :is(p,time),.list a:focus-visible :is(p,time){color:#33332f}
 /* measured result */
 .bars{padding:clamp(48px,5vw,90px) var(--pad);background:#ececea;color:#0b0b0b}
 .bars figure{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px clamp(24px,5vw,100px)}
@@ -92,7 +99,8 @@ footer{display:flex;flex-wrap:wrap;gap:8px 28px;padding:28px var(--pad) 36px;bor
   .flow{grid-auto-flow:row;grid-auto-columns:auto;gap:32px}
   .flow h3{min-height:0;padding-bottom:10px}.flow ul{grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
   .flow>li+li::before{left:24px;top:-32px;width:1px;height:32px}.flow>li+li::after{left:21px;top:-32px;margin:0;animation-name:down}
-  .txt section{grid-template-columns:minmax(0,1fr)}
+  .txt section,.list a{grid-template-columns:minmax(0,1fr)}
+  .flow.bare>li+li::before,.flow.bare>li+li::after{top:-32px}
 }
 @media (max-width:620px){.bars figure{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -104,12 +112,9 @@ footer{display:flex;flex-wrap:wrap;gap:8px 28px;padding:28px var(--pad) 36px;bor
 <main>
 <div class="top"><h1>数字要精确，也要完整</h1><p class="lede">小数精度和对账查的是两类错误，一份报表必须两关都过。</p><ul class="facts"><li>2026-12-01</li></ul></div>
 <img class="pic" src="../../../n3.webp" width="1200" height="800" alt="">
-<section class="dia"><h2>整体结构</h2><ol class="flow"><li style="--i:0"><h3>来源</h3><ul><li>广告花费</li></ul></li><li style="--i:1"><h3>管道</h3><ul><li>十进制计算</li><li>报表数据表</li></ul></li><li style="--i:2"><h3>两项检查</h3><ul><li>精度有没有丢？</li><li class="hot">和来源对得上吗？</li></ul></li><li style="--i:3"><h3>发布</h3><ul><li>两关都过</li></ul></li></ol></section>
-
-<article class="txt"><section><h2>两种看起来一样的错误</h2><div><p>营销报表里的花费和平台对不上，原因可能完全不同：一种是计算时丢了精度，另一种是少了数据行。</p><p>数据行缺失，算得再准也不完整。数据行齐全，用二进制浮点数计算，仍然可能产生偏差。</p></div></section><section><h2>两件事分开检查</h2><div><p>第一项检查看金额从载入、转换、API 到看板，精度是否一直保留。第二项把结果和来源对账，范围、币种、颗粒度和时间段都要一致。</p><p>两项都通过，报表才能发布。</p></div></section><section><h2>用小数还是用整数分</h2><div><p>币种和小数位全程固定时，用整数“分”很合适。出现不足一分的金额或小数位不统一时，我更倾向用十进制小数。</p><p>可以设容差，但要写明，而且不能用它掩盖缺失或重复的数据。</p></div></section><section><h2>检查证明不了什么</h2><div><p>通过检查，只说明数据表符合约定，不代表所有业务问题都有了正确答案。</p></div></section></article>
-<div class="act"><div class="btns"><a class="btn a" href="https://www.linkedin.com/feed/update/urn:li:activity:7533468008804069376/">在 LinkedIn 讨论</a><a class="btn b" href="mailto:davidzha712@gmail.com">想聊聊这个话题？给我写信。</a></div></div>
+<section class="dia"><h2>整体结构</h2><ol class="flow"><li style="--i:0"><h3>来源</h3><ul><li>广告花费</li></ul></li><li style="--i:1"><h3>管道</h3><ul><li>十进制计算</li><li>报表数据表</li></ul></li><li style="--i:2"><h3>两项检查</h3><ul><li>精度有没有丢？</li><li class="hot">和来源对得上吗？</li></ul></li><li style="--i:3"><h3>发布</h3><ul><li>两关都过</li></ul></li></ol></section><article class="txt"><section><h2>两种看起来一样的错误</h2><div><p>营销报表里的花费和平台对不上，原因可能完全不同：一种是计算时丢了精度，另一种是少了数据行。</p><p>数据行缺失，算得再准也不完整。数据行齐全，用二进制浮点数计算，仍然可能产生偏差。</p></div></section><section><h2>两件事分开检查</h2><div><p>第一项检查看金额从载入、转换、API 到看板，精度是否一直保留。第二项把结果和来源对账，范围、币种、颗粒度和时间段都要一致。</p><p>两项都通过，报表才能发布。</p></div></section><section><h2>用小数还是用整数分</h2><div><p>币种和小数位全程固定时，用整数“分”很合适。出现不足一分的金额或小数位不统一时，我更倾向用十进制小数。</p><p>可以设容差，但要写明，而且不能用它掩盖缺失或重复的数据。</p></div></section><section><h2>检查证明不了什么</h2><div><p>通过检查，只说明数据表符合约定，不代表所有业务问题都有了正确答案。</p></div></section></article><div class="act"><div class="btns"><a class="btn a" href="https://www.linkedin.com/feed/update/urn:li:activity:7533468008804069376/">在 LinkedIn 讨论</a><a class="btn b" href="../">全部文章</a><a class="btn b" href="mailto:davidzha712@gmail.com">想聊聊这个话题？给我写信。</a></div></div>
 </main>
-<a class="next" href="../when-real-time/"><span>下一篇</span><h2>什么时候不需要实时</h2></a>
+<a class="next" href="../fair-queues/"><span>下一篇</span><h2>公平排队也是平台的一部分</h2></a>
 <footer><a href="../../../zh/">首页</a><a href="../../../impressum/">网站经营者信息与隐私说明</a></footer>
 </body>
 </html>
