@@ -1,0 +1,176 @@
+{
+ "slug": "a-delivery-contract-for-scheduled-agents-8864",
+ "url": "https://www.linkedin.com/feed/update/urn:li:activity:7529496802186788864/",
+ "date": "2026-11-20",
+ "en": {
+  "t": "A Delivery Contract for Scheduled Agents",
+  "d": "Treat missing external confirmation as unknown, not success.",
+  "lanes": [
+   [
+    "",
+    [
+     "Scheduled Run"
+    ]
+   ],
+   [
+    "",
+    [
+     "Processing Result"
+    ]
+   ],
+   [
+    "",
+    [
+     "Output Artifact"
+    ]
+   ],
+   [
+    "",
+    [
+     "Delivery Attempt"
+    ]
+   ],
+   [
+    "",
+    [
+     "External Confirmation",
+     "Unknown State"
+    ]
+   ],
+   [
+    "",
+    [
+     "Success State"
+    ]
+   ]
+  ],
+  "body": [
+   [
+    "",
+    [
+     "While auditing scheduled jobs in a self-hosted agent platform, I found several components reporting success while delivering nothing.",
+     "One mail classifier had failed 23 times in a row; after the fix, it cleared 75 queued messages.",
+     "That is the acceptance boundary I would challenge in an agent system. A scheduler exit, a completed model call, and a generated artifact are intermediate states. The useful outcome is the one the user or downstream system can verify.",
+     "For a technical lead reviewing this kind of platform, I would ask for a delivery contract rather than a green job badge:",
+     "run_id → triggered_at → processed_count → output_artifact → delivery_attempted_at → externally_verified_at",
+     "Each transition should record a timestamp, count, and terminal error. The alert should compare the expected schedule with the last externally verified outcome and the remaining queue—not merely the last process exit. If confirmation is unavailable, the state should remain unknown instead of being promoted to success.",
+     "This costs more instrumentation and requires a verifier outside the acting component. For low-impact, replayable work, artifact creation may be enough. For mail, publishing, or any workflow where an action can disappear after processing, I would make end-to-end confirmation part of the definition of done."
+    ]
+   ]
+  ]
+ },
+ "de": {
+  "t": "Ein Auslieferungsvertrag für geplante Agenten",
+  "d": "Behandeln Sie eine fehlende externe Bestätigung als unbekannt, nicht als Erfolg.",
+  "lanes": [
+   [
+    "",
+    [
+     "Geplanter Lauf"
+    ]
+   ],
+   [
+    "",
+    [
+     "Verarbeitungsergebnis"
+    ]
+   ],
+   [
+    "",
+    [
+     "Ausgabeartefakt"
+    ]
+   ],
+   [
+    "",
+    [
+     "Auslieferungsversuch"
+    ]
+   ],
+   [
+    "",
+    [
+     "Externe Bestätigung",
+     "Unbekannter Zustand"
+    ]
+   ],
+   [
+    "",
+    [
+     "Erfolgszustand"
+    ]
+   ]
+  ],
+  "body": [
+   [
+    "",
+    [
+     "Bei der Überprüfung geplanter Jobs auf einer selbst gehosteten Agentenplattform stellte ich fest, dass mehrere Komponenten Erfolg meldeten, obwohl sie nichts auslieferten.",
+     "Ein E-Mail-Klassifikator war 23 Mal in Folge fehlgeschlagen; nach der Korrektur verarbeitete er 75 Nachrichten aus der Warteschlange.",
+     "Das ist die Abnahmegrenze, die ich bei einem Agentensystem infrage stellen würde. Die Beendigung eines Schedulers, ein abgeschlossener Modellaufruf und ein erzeugtes Artefakt sind Zwischenzustände. Das nützliche Ergebnis ist jenes, das der Benutzer oder das nachgelagerte System überprüfen kann.",
+     "Wer als technische Leitung eine solche Plattform prüft, sollte einen Auslieferungsvertrag verlangen statt einer grünen Job-Statusanzeige:",
+     "run_id → triggered_at → processed_count → output_artifact → delivery_attempted_at → externally_verified_at",
+     "Für jeden Übergang sollten ein Zeitstempel, eine Anzahl und ein abschließender Fehler erfasst werden. Die Warnmeldung sollte den erwarteten Zeitplan mit dem letzten extern überprüften Ergebnis und der verbleibenden Warteschlange vergleichen, nicht lediglich mit der letzten Prozessbeendigung. Wenn keine Bestätigung verfügbar ist, sollte der Zustand unbekannt bleiben, statt auf Erfolg gesetzt zu werden.",
+     "Dies erfordert mehr Instrumentierung und eine Prüfkomponente außerhalb der handelnden Komponente. Für Arbeiten mit geringen Auswirkungen, die wiederholt werden können, kann die Erstellung eines Artefakts ausreichen. Für E-Mails, Veröffentlichungen oder jeden Arbeitsablauf, bei dem eine Aktion nach der Verarbeitung verschwinden kann, würde ich die durchgängige Bestätigung zu einem Bestandteil der Definition of Done machen."
+    ]
+   ]
+  ]
+ },
+ "zh": {
+  "t": "定时智能体的交付契约",
+  "d": "将缺少外部确认视为未知，而非成功。",
+  "lanes": [
+   [
+    "",
+    [
+     "定时运行"
+    ]
+   ],
+   [
+    "",
+    [
+     "处理结果"
+    ]
+   ],
+   [
+    "",
+    [
+     "输出产物"
+    ]
+   ],
+   [
+    "",
+    [
+     "交付尝试"
+    ]
+   ],
+   [
+    "",
+    [
+     "外部确认",
+     "未知状态"
+    ]
+   ],
+   [
+    "",
+    [
+     "成功状态"
+    ]
+   ]
+  ],
+  "body": [
+   [
+    "",
+    [
+     "在审计一个自托管智能体平台中的定时作业时，我发现有几个组件报告成功，却没有交付任何内容。",
+     "其中一个邮件分类器连续失败了23次；修复后，它处理完了75条队列中的消息。",
+     "这正是我会在智能体系统中质疑的验收边界。调度器退出、模型调用完成以及产物生成都只是中间状态。真正有用的结果，是用户或下游系统能够验证的结果。",
+     "如果你是负责审查这类平台的技术负责人，我建议你要求一份交付契约，而不是一个绿色的作业徽章：",
+     "run_id → triggered_at → processed_count → output_artifact → delivery_attempted_at → externally_verified_at",
+     "每次状态转换都应记录时间戳、数量和终态错误。告警应将预期调度计划与最近一次经外部验证的结果以及队列剩余量进行比较，而不应仅仅查看最近一次进程退出。如果无法获得确认，状态应保持为未知，而不是被提升为成功。",
+     "这需要投入更多检测手段，并要求由执行组件之外的验证器进行验证。对于影响较小且可重放的工作，创建产物可能就已足够。对于邮件、发布，或任何操作可能在处理后消失的工作流，我会将端到端确认纳入完成定义。"
+    ]
+   ]
+  ]
+ }
+}

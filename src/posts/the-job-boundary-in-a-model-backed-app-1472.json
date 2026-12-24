@@ -1,0 +1,179 @@
+{
+ "slug": "the-job-boundary-in-a-model-backed-app-1472",
+ "url": "https://www.linkedin.com/feed/update/urn:li:activity:7530936476705001472/",
+ "date": "2026-11-24",
+ "en": {
+  "t": "The Job Boundary in a Model-Backed App",
+  "d": "Acceptance starts the job; persisted state tells the user how it ended.",
+  "lanes": [
+   [
+    "",
+    [
+     "User Intent"
+    ]
+   ],
+   [
+    "",
+    [
+     "Job API"
+    ]
+   ],
+   [
+    "",
+    [
+     "Queue"
+    ]
+   ],
+   [
+    "",
+    [
+     "Model Worker"
+    ]
+   ],
+   [
+    "",
+    [
+     "Status Store"
+    ]
+   ],
+   [
+    "",
+    [
+     "UI State"
+    ]
+   ]
+  ],
+  "body": [
+   [
+    "",
+    [
+     "When a React/Next.js interface submits a model-backed job, “accepted” and “finished” need separate states.",
+     "In application work, I contributed frontend interfaces and browser-extension/API integration to AI-assisted workflows, using TypeScript, React and Next.js alongside model-backed job processing.",
+     "My preferred boundary is a job contract: the UI validates and submits user intent; the API returns a job identity and status location; workers own model execution; the interface renders queued, running, failed or completed from persisted state.",
+     "HTTP gives this boundary useful semantics. A 202 response means accepted, not complete. If the UI translates 202 into success, a queue admission becomes a user-visible result and a later failure becomes harder to explain or reconcile.",
+     "The review object I would use is small:",
+     "submit → {job_id, state, status_url}",
+     "status → {state, result_ref, error_code}",
+     "For short, bounded work, I would keep the request synchronous or stream the result, avoiding a queue, status storage and retry semantics. If model latency, retries or platform timeouts can outlive the request, I would accept the asynchronous cost and require idempotency before automatic retry.",
+     "My check is: after a refresh, timeout or duplicate submission, can the interface recover the truthful state? If not, the model call is still leaking through the application boundary."
+    ]
+   ]
+  ]
+ },
+ "de": {
+  "t": "Die Job-Grenze in einer modellgestützten App",
+  "d": "Die Annahme startet den Job; der persistierte Zustand zeigt dem Benutzer, wie er endete.",
+  "lanes": [
+   [
+    "",
+    [
+     "Benutzerabsicht"
+    ]
+   ],
+   [
+    "",
+    [
+     "Job-API"
+    ]
+   ],
+   [
+    "",
+    [
+     "Warteschlange"
+    ]
+   ],
+   [
+    "",
+    [
+     "Modell-Worker"
+    ]
+   ],
+   [
+    "",
+    [
+     "Statusspeicher"
+    ]
+   ],
+   [
+    "",
+    [
+     "UI-Zustand"
+    ]
+   ]
+  ],
+  "body": [
+   [
+    "",
+    [
+     "Wenn eine React/Next.js-Oberfläche einen modellgestützten Job übermittelt, müssen „angenommen“ und „abgeschlossen“ getrennte Zustände sein.",
+     "Bei der Anwendungsentwicklung wirkte ich an Frontend-Oberflächen und der Browser-Extension- und API-Integration für KI-gestützte Arbeitsabläufe mit und verwendete dabei TypeScript, React und Next.js zusammen mit modellgestützter Job-Verarbeitung.",
+     "Meine bevorzugte Grenze ist ein Job-Vertrag: Die UI validiert und übermittelt die Benutzerabsicht; die API gibt eine Job-ID und eine Statusadresse zurück; Worker verantworten die Modellausführung; die Oberfläche stellt anhand des persistierten Zustands queued, running, failed oder completed dar.",
+     "HTTP verleiht dieser Grenze eine nützliche Semantik. Eine 202-Antwort bedeutet angenommen, nicht abgeschlossen. Wenn die UI 202 als Erfolg interpretiert, wird die Aufnahme in eine Warteschlange zu einem für den Benutzer sichtbaren Ergebnis, und ein späterer Fehler lässt sich schwerer erklären oder abgleichen.",
+     "Das Prüfobjekt, das ich verwenden würde, ist klein:",
+     "submit → {job_id, state, status_url}",
+     "status → {state, result_ref, error_code}",
+     "Bei kurzen, klar begrenzten Aufgaben würde ich die Anfrage synchron halten oder das Ergebnis streamen und dadurch eine Warteschlange, Statusspeicherung und Wiederholungssemantik vermeiden. Wenn die Modelllatenz, Wiederholungsversuche oder Plattform-Timeouts länger als die Anfrage bestehen können, würde ich die Kosten der asynchronen Verarbeitung in Kauf nehmen und vor automatischen Wiederholungsversuchen Idempotenz voraussetzen.",
+     "Meine Prüffrage lautet: Kann die Oberfläche nach einer Aktualisierung, einem Timeout oder einer doppelten Übermittlung den tatsächlichen Zustand wiederherstellen? Wenn nicht, dringt der Modellaufruf noch immer durch die Anwendungsgrenze."
+    ]
+   ]
+  ]
+ },
+ "zh": {
+  "t": "模型驱动应用中的任务边界",
+  "d": "接受请求即启动任务；持久化状态向用户表明任务如何结束。",
+  "lanes": [
+   [
+    "",
+    [
+     "用户意图"
+    ]
+   ],
+   [
+    "",
+    [
+     "任务 API"
+    ]
+   ],
+   [
+    "",
+    [
+     "队列"
+    ]
+   ],
+   [
+    "",
+    [
+     "模型工作进程"
+    ]
+   ],
+   [
+    "",
+    [
+     "状态存储"
+    ]
+   ],
+   [
+    "",
+    [
+     "UI 状态"
+    ]
+   ]
+  ],
+  "body": [
+   [
+    "",
+    [
+     "当 React/Next.js 界面提交由模型驱动的任务时，“已接受”和“已完成”需要是两个独立的状态。",
+     "在应用开发中，我参与了 AI 辅助工作流的前端界面以及浏览器扩展/API 集成，使用 TypeScript、React 和 Next.js，并结合由模型驱动的任务处理。",
+     "我倾向于采用任务契约作为边界：UI 验证并提交用户意图；API 返回任务标识和状态位置；工作进程负责模型执行；界面根据持久化状态呈现排队中、运行中、失败或已完成。",
+     "HTTP 为这一边界提供了有用的语义。202 响应表示已接受，而非已完成。如果 UI 将 202 转译为成功，那么任务获准入队就会变成用户可见的结果，而之后发生的失败会更难解释或协调。",
+     "我会采用的审查对象很小：",
+     "submit → {job_id, state, status_url}",
+     "status → {state, result_ref, error_code}",
+     "对于耗时短且范围明确的工作，我会让请求保持同步或以流式方式返回结果，从而避免引入队列、状态存储和重试语义。如果模型延迟、重试或平台超时可能超过请求的生命周期，我会接受异步处理的成本，并要求在自动重试之前保证幂等性。",
+     "我的检查标准是：在刷新、超时或重复提交之后，界面能否恢复真实状态？如果不能，模型调用仍在穿透应用边界。"
+    ]
+   ]
+  ]
+ }
+}

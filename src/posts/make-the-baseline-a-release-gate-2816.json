@@ -1,0 +1,155 @@
+{
+ "slug": "make-the-baseline-a-release-gate-2816",
+ "url": "https://www.linkedin.com/feed/update/urn:li:activity:7526240410583842816/",
+ "date": "2026-11-11",
+ "en": {
+  "t": "Make the Baseline a Release Gate",
+  "d": "A decision layer must earn complexity against the same hold-only control.",
+  "lanes": [
+   [
+    "",
+    [
+     "Multi-agent Research",
+     "Core Position"
+    ]
+   ],
+   [
+    "",
+    [
+     "Agent Trades",
+     "Hold Baseline"
+    ]
+   ],
+   [
+    "",
+    [
+     "Paper Replay"
+    ]
+   ],
+   [
+    "",
+    [
+     "Outcome Comparison"
+    ]
+   ],
+   [
+    "",
+    [
+     "Deployment Gate"
+    ]
+   ]
+  ],
+  "body": [
+   [
+    "",
+    [
+     "A multi-agent system should lose its right to act when its simplest baseline wins the same replay.",
+     "I ran a 43-day paper-trading replay with a read-only broker API: no real money and no execution authority. The agent-driven path returned +1.23%. Holding only the core position returned +5.93%.",
+     "That result does not tell me agents are useless. It tells me that a persuasive research trace, role separation, and frequent decisions are not the evaluation target. The target is incremental value over a baseline under the same replay conditions. In this run, the extra decision layer did not earn its complexity.",
+     "I would therefore make the hold-only path a first-class control, not a footnote. Every proposed trade should be replayed against “do nothing,” with the final comparison attached to the decision record. If the agent path cannot justify its operational surface against that control, it should remain advisory.",
+     "The boundary matters. A 43-day replay is one observation, not evidence of durable underperformance, and paper trading cannot establish live execution quality. I would change this judgment after broader, predeclared replays showed repeatable improvement over the same baseline. Until then, abstention should remain an explicit system option."
+    ]
+   ]
+  ]
+ },
+ "de": {
+  "t": "Machen Sie die Basislinie zum Release-Gate",
+  "d": "Eine Entscheidungsschicht muss ihre Komplexität gegenüber derselben Nur-Halten-Kontrollvariante rechtfertigen.",
+  "lanes": [
+   [
+    "",
+    [
+     "Multi-Agenten-Forschung",
+     "Kernposition"
+    ]
+   ],
+   [
+    "",
+    [
+     "Agenten-Trades",
+     "Halte-Basislinie"
+    ]
+   ],
+   [
+    "",
+    [
+     "Paper-Trading-Replay"
+    ]
+   ],
+   [
+    "",
+    [
+     "Ergebnisvergleich"
+    ]
+   ],
+   [
+    "",
+    [
+     "Deployment-Gate"
+    ]
+   ]
+  ],
+  "body": [
+   [
+    "",
+    [
+     "Ein Multi-Agenten-System sollte seine Handlungsbefugnis verlieren, wenn seine einfachste Basislinie im selben Replay gewinnt.",
+     "Ich habe mit einer schreibgeschützten Broker-API einen 43-tägigen Paper-Trading-Replay durchgeführt: kein echtes Geld und keine Ausführungsbefugnis. Der agentengesteuerte Pfad erzielte +1,23 %. Das ausschließliche Halten der Kernposition erzielte +5,93 %.",
+     "Dieses Ergebnis sagt mir nicht, dass Agenten nutzlos sind. Es sagt mir, dass ein überzeugendes Forschungsprotokoll, Rollentrennung und häufige Entscheidungen nicht das Bewertungsziel sind. Das Ziel ist der Zusatznutzen gegenüber einer Basislinie unter denselben Replay-Bedingungen. In diesem Durchlauf rechtfertigte die zusätzliche Entscheidungsschicht ihre Komplexität nicht.",
+     "Ich würde daher den Nur-Halten-Pfad zu einer vollwertigen Kontrollvariante machen und nicht zu einer Fußnote. Jeder vorgeschlagene Trade sollte gegen „nichts tun“ im Replay getestet werden, wobei der abschließende Vergleich dem Entscheidungsprotokoll beigefügt wird. Wenn der Agentenpfad seinen Betriebsaufwand gegenüber dieser Kontrollvariante nicht rechtfertigen kann, sollte er auf eine beratende Rolle beschränkt bleiben.",
+     "Die Grenzen dieser Aussage sind wichtig. Ein 43-tägiger Replay ist eine einzelne Beobachtung und kein Beleg für eine dauerhafte Unterperformance, und Paper-Trading kann die Qualität der Live-Ausführung nicht nachweisen. Ich würde dieses Urteil ändern, wenn umfassendere, vorab festgelegte Replays eine wiederholbare Verbesserung gegenüber derselben Basislinie zeigten. Bis dahin sollte der Handlungsverzicht eine ausdrückliche Systemoption bleiben."
+    ]
+   ]
+  ]
+ },
+ "zh": {
+  "t": "将基线设为发布门禁",
+  "d": "决策层必须以相对于同一仅持有对照的增益，证明其复杂性是值得的。",
+  "lanes": [
+   [
+    "",
+    [
+     "多智能体研究",
+     "核心仓位"
+    ]
+   ],
+   [
+    "",
+    [
+     "智能体交易",
+     "持有基线"
+    ]
+   ],
+   [
+    "",
+    [
+     "模拟盘回放"
+    ]
+   ],
+   [
+    "",
+    [
+     "结果比较"
+    ]
+   ],
+   [
+    "",
+    [
+     "部署门禁"
+    ]
+   ]
+  ],
+  "body": [
+   [
+    "",
+    [
+     "如果最简单的基线在同一次回放中胜出，多智能体系统就应失去执行操作的权利。",
+     "我使用只读券商 API 进行了一次为期 43 天的模拟交易回放：不涉及真实资金，也没有执行权限。智能体驱动路径的回报率为 +1.23%。仅持有核心仓位的回报率为 +5.93%。",
+     "这一结果并不能说明智能体毫无用处。它说明，有说服力的研究轨迹、角色分工和频繁决策都不是评估目标。目标是在相同回放条件下，相对于基线创造增量价值。在这次运行中，额外的决策层未能证明其复杂性是值得的。",
+     "因此，我会将仅持有路径设为一等对照，而不是放在脚注里。每一笔拟议交易都应与“什么都不做”进行回放比较，并将最终比较结果附在决策记录中。如果智能体路径无法以相对于该对照的增益来证明其运维负担是值得的，它就应继续仅提供建议。",
+     "适用边界很重要。43 天的回放只是一次观察，不能作为长期表现不佳的证据，而模拟交易也无法确定实盘执行质量。如果范围更广、预先声明的回放显示，相对于同一基线能够获得可重复的提升，我会改变这一判断。在此之前，不采取行动应继续作为一个明确的系统选项。"
+    ]
+   ]
+  ]
+ }
+}

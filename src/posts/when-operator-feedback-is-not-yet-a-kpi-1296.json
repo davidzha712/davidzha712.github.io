@@ -1,0 +1,146 @@
+{
+ "slug": "when-operator-feedback-is-not-yet-a-kpi-1296",
+ "url": "https://www.linkedin.com/feed/update/urn:li:activity:7530586441618231296/",
+ "date": "2026-11-23",
+ "en": {
+  "t": "When Operator Feedback Is Not Yet a KPI",
+  "d": "Self-selected flags diagnose; controlled labels can support a KPI.",
+  "lanes": [
+   [
+    "",
+    [
+     "All Refusals"
+    ]
+   ],
+   [
+    "",
+    [
+     "Self-Selected Flags",
+     "Controlled Review Sample"
+    ]
+   ],
+   [
+    "",
+    [
+     "Raw Diagnostic Signal",
+     "Adjudicated Labels"
+    ]
+   ],
+   [
+    "",
+    [
+     "KPI Candidate"
+    ]
+   ]
+  ],
+  "body": [
+   [
+    "",
+    [
+     "On a production cobot pick-and-place cell, operators can flag a refusal as wrong—but only a small, non-random fraction of refusals receive that label.",
+     "For a technical lead reviewing its BI, my decision was to keep the signal as raw data—not turn it into a KPI.",
+     "In in-house AI engineering for an e-commerce & retail group, I selected the cell hardware, programmed and deployed it, ran its operations, and built its KPI pipeline and andon monitoring. The tempting metric was “wrong refusals” divided by all refusals. But that ratio would mix cell behavior with the operator’s decision to click. Silence is not a negative label.",
+     "My rule is simple: optional feedback is diagnostic evidence until its selection mechanism is measured.",
+     "I would preserve this schema:",
+     "refusal_id | occurred_at | context | feedback_prompted | feedback_received | operator_label | adjudicated_label",
+     "The first path keeps self-selected flags useful for investigation. A separate, controlled review sample—drawn from all refusals and adjudicated independently of the click—could support an error-rate KPI with a known denominator. Until that exists, I would report feedback coverage and flagged cases separately, not collapse them into an accuracy claim.",
+     "The useful engineering decision here was leaving an attractive dashboard number unbuilt. Reliable BI sometimes starts by naming what the available labels cannot estimate."
+    ]
+   ]
+  ]
+ },
+ "de": {
+  "t": "Wenn Bedienerfeedback noch kein KPI ist",
+  "d": "Selbstselektierte Markierungen dienen der Diagnose; kontrolliert erhobene Labels können einen KPI stützen.",
+  "lanes": [
+   [
+    "",
+    [
+     "Alle Verweigerungen"
+    ]
+   ],
+   [
+    "",
+    [
+     "Selbstselektierte Markierungen",
+     "Kontrollierte Prüfstichprobe"
+    ]
+   ],
+   [
+    "",
+    [
+     "Rohes Diagnosesignal",
+     "Abschließend geprüfte Labels"
+    ]
+   ],
+   [
+    "",
+    [
+     "KPI-Kandidat"
+    ]
+   ]
+  ],
+  "body": [
+   [
+    "",
+    [
+     "In einer produktiven Cobot-Pick-and-Place-Zelle können Bediener eine Verweigerung als falsch markieren, aber nur ein kleiner, nicht zufällig ausgewählter Anteil der Verweigerungen erhält dieses Label.",
+     "Für technische Leitungen, die die zugehörige BI prüfen: Ich habe entschieden, das Signal als Rohdaten zu behalten und keinen KPI daraus zu machen.",
+     "Beim unternehmensinternen AI Engineering für eine E-Commerce- und Einzelhandelsgruppe wählte ich die Hardware der Zelle aus, programmierte sie und nahm sie in Betrieb, verantwortete ihren Betrieb und entwickelte ihre KPI-Pipeline sowie die Andon-Überwachung. Die verlockende Kennzahl war die Zahl der „falschen Verweigerungen“ geteilt durch alle Verweigerungen. Dieses Verhältnis würde jedoch das Verhalten der Zelle mit der Entscheidung des Bedieners vermischen, zu klicken. Schweigen ist kein negatives Label.",
+     "Meine Regel ist einfach: Optionales Feedback ist ein diagnostischer Beleg, bis sein Auswahlmechanismus gemessen wurde.",
+     "Ich würde dieses Schema beibehalten:",
+     "refusal_id | occurred_at | context | feedback_prompted | feedback_received | operator_label | adjudicated_label",
+     "Der erste Pfad sorgt dafür, dass selbstselektierte Markierungen für Untersuchungen nützlich bleiben. Eine separate, kontrollierte Prüfstichprobe, die aus allen Verweigerungen gezogen und unabhängig vom Klick abschließend bewertet wird, könnte einen Fehlerraten-KPI mit bekanntem Nenner stützen. Bis es eine solche Stichprobe gibt, würde ich die Feedback-Abdeckung und die markierten Fälle getrennt ausweisen und sie nicht zu einer Aussage über die Genauigkeit zusammenfassen.",
+     "Die nützliche technische Entscheidung bestand hier darin, eine attraktive Dashboard-Kennzahl nicht umzusetzen. Verlässliche BI beginnt bisweilen damit, ausdrücklich zu benennen, was sich mit den verfügbaren Labels nicht schätzen lässt."
+    ]
+   ]
+  ]
+ },
+ "zh": {
+  "t": "当操作员反馈尚不能作为 KPI 时",
+  "d": "自选标记可用于诊断；受控标签可为 KPI 提供支持。",
+  "lanes": [
+   [
+    "",
+    [
+     "所有拒绝"
+    ]
+   ],
+   [
+    "",
+    [
+     "自选标记",
+     "受控审核样本"
+    ]
+   ],
+   [
+    "",
+    [
+     "原始诊断信号",
+     "裁定标签"
+    ]
+   ],
+   [
+    "",
+    [
+     "候选 KPI"
+    ]
+   ]
+  ],
+  "body": [
+   [
+    "",
+    [
+     "在生产环境的协作机器人取放工作单元中，操作员可以将某次拒绝标记为错误，但只有一小部分非随机的拒绝会获得该标签。",
+     "写给审查这类 BI 的技术负责人：我的决定是把这个信号保留为原始数据，不把它做成 KPI。",
+     "在为一家电商与零售集团开展内部 AI 工程工作时，我选定了工作单元的硬件，对其进行编程和部署，负责其运行，并构建了其 KPI 管道和 andon 监控。一个颇具诱惑力的指标是用“错误拒绝”除以所有拒绝。但该比率会将工作单元的行为与操作员是否决定点击混在一起。未反馈并不代表负面标签。",
+     "我的规则很简单：在其选择机制得到衡量之前，可选反馈只是诊断证据。",
+     "我会保留以下模式：",
+     "refusal_id | occurred_at | context | feedback_prompted | feedback_received | operator_label | adjudicated_label",
+     "第一条路径保留了自选标记对调查的价值。另行建立一个受控审核样本，从所有拒绝中抽取，并独立于点击行为进行裁定，就可以为具有已知分母的错误率 KPI 提供支持。在此之前，我会分别报告反馈覆盖率和被标记案例，而不会将二者合并成准确率结论。",
+     "这里有价值的工程决策，是没有构建一个看似诱人的仪表板数字。可靠的 BI 有时始于明确现有标签无法估计什么。"
+    ]
+   ]
+  ]
+ }
+}

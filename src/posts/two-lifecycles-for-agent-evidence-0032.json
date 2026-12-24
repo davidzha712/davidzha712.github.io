@@ -1,0 +1,170 @@
+{
+ "slug": "two-lifecycles-for-agent-evidence-0032",
+ "url": "https://www.linkedin.com/feed/update/urn:li:activity:7541428027314860032/",
+ "date": "2026-12-23",
+ "en": {
+  "t": "Two Lifecycles for Agent Evidence",
+  "d": "Keep crash recovery and evaluation evidence in separate, linked artifacts.",
+  "lanes": [
+   [
+    "",
+    [
+     "Agent Harness"
+    ]
+   ],
+   [
+    "",
+    [
+     "Live Event Log"
+    ]
+   ],
+   [
+    "",
+    [
+     "Deterministic Consolidation"
+    ]
+   ],
+   [
+    "",
+    [
+     "Durable Trajectory"
+    ]
+   ],
+   [
+    "",
+    [
+     "Output Bundle",
+     "Evaluation"
+    ]
+   ]
+  ],
+  "body": [
+   [
+    "",
+    [
+     "Which artifact can an interrupted agent run leave behind, and which artifact should an evaluator score?",
+     "ATIF v2.0 turns that into a concrete architecture interview for technical leads hiring agent-application engineers.",
+     "Google and Harbor’s format lets a harness append one event per line to `.atif-e.jsonl`. A deterministic pass folds streamed chunks into a finished `.atif.jsonl` trajectory. Large outputs can stay outside the record, with a preview and full bytes addressed by hash in a bundle.",
+     "My judgment: live telemetry and evaluation evidence should share identifiers, but they should not share a lifecycle.",
+     "The interview object is a two-lifecycle map:",
+     "live event log → crash recovery and streaming inspection",
+     "consolidated trajectory → replay, evaluation, and analysis",
+     "output reference → integrity check and later hydration",
+     "schema version + evaluator version → reproducible score context",
+     "Keeping only the finalized artifact risks losing evidence from interrupted runs. Treating every live span as the evaluation record pushes stream assembly and token accounting into each downstream consumer.",
+     "For one harness with one backend, direct OpenTelemetry or vendor traces may be cheaper. ATIF is stronger when several harnesses or evaluation tools need the same durable shape; the price is conformance, consolidation, and migration work."
+    ]
+   ]
+  ]
+ },
+ "de": {
+  "t": "Zwei Lebenszyklen für Agentennachweise",
+  "d": "Halten Sie Nachweise für die Wiederherstellung nach Abstürzen und für die Evaluation in separaten, miteinander verknüpften Artefakten.",
+  "lanes": [
+   [
+    "",
+    [
+     "Agent-Harness"
+    ]
+   ],
+   [
+    "",
+    [
+     "Live-Event-Log"
+    ]
+   ],
+   [
+    "",
+    [
+     "Deterministische Konsolidierung"
+    ]
+   ],
+   [
+    "",
+    [
+     "Dauerhafte Trajektorie"
+    ]
+   ],
+   [
+    "",
+    [
+     "Output-Bundle",
+     "Evaluation"
+    ]
+   ]
+  ],
+  "body": [
+   [
+    "",
+    [
+     "Welches Artefakt kann ein unterbrochener Agentenlauf hinterlassen, und welches Artefakt sollte ein Evaluator bewerten?",
+     "ATIF v2.0 macht daraus eine konkrete Architekturfrage für Bewerbungsgespräche mit technischen Leitern, die Engineers für Agentenanwendungen einstellen.",
+     "Das Format von Google und Harbor ermöglicht es einem Harness, pro Zeile ein Ereignis an `.atif-e.jsonl` anzuhängen. Ein deterministischer Durchlauf führt gestreamte Chunks zu einer abgeschlossenen `.atif.jsonl`-Trajektorie zusammen. Große Ausgaben können außerhalb des Datensatzes verbleiben, mit einer Vorschau und den vollständigen Bytes, die in einem Bundle über ihren Hash adressiert werden.",
+     "Meine Einschätzung: Live-Telemetrie und Evaluationsnachweise sollten gemeinsame Kennungen verwenden, aber nicht denselben Lebenszyklus haben.",
+     "Gegenstand des Bewerbungsgesprächs ist eine Übersicht mit zwei Lebenszyklen:",
+     "Live-Event-Log → Wiederherstellung nach Abstürzen und laufende Prüfung des Streams",
+     "konsolidierte Trajektorie → Wiedergabe, Evaluation und Analyse",
+     "Output-Referenz → Integritätsprüfung und späteres Laden",
+     "Schemaversion + Evaluatorversion → reproduzierbarer Bewertungskontext",
+     "Wenn nur das finalisierte Artefakt aufbewahrt wird, besteht die Gefahr, dass Nachweise aus unterbrochenen Läufen verloren gehen. Wird jeder Live-Span als Evaluationsdatensatz behandelt, müssen alle nachgelagerten Verbraucher die Stream-Zusammenführung und Token-Abrechnung übernehmen.",
+     "Für einen einzelnen Harness mit einem einzelnen Backend können direktes OpenTelemetry oder herstellerspezifische Traces kostengünstiger sein. ATIF ist leistungsfähiger, wenn mehrere Harnesses oder Evaluationswerkzeuge dieselbe dauerhafte Struktur benötigen. Der Preis dafür sind Aufwände für Konformität, Konsolidierung und Migration."
+    ]
+   ]
+  ]
+ },
+ "zh": {
+  "t": "Agent 证据的两种生命周期",
+  "d": "将崩溃恢复与评估证据保存在相互独立但有关联的产物中。",
+  "lanes": [
+   [
+    "",
+    [
+     "Agent 运行框架"
+    ]
+   ],
+   [
+    "",
+    [
+     "实时事件日志"
+    ]
+   ],
+   [
+    "",
+    [
+     "确定性整合"
+    ]
+   ],
+   [
+    "",
+    [
+     "持久轨迹"
+    ]
+   ],
+   [
+    "",
+    [
+     "输出包",
+     "评估"
+    ]
+   ]
+  ],
+  "body": [
+   [
+    "",
+    [
+     "一次中断的 Agent 运行可以留下哪种产物，评估器又应对哪种产物进行评分？",
+     "ATIF v2.0 将这个问题转化为一项具体的架构面试题，供招聘 Agent 应用工程师的技术负责人使用。",
+     "Google 和 Harbor 的格式允许运行框架向 `.atif-e.jsonl` 逐行追加事件。一次确定性处理会将流式数据块归并为完成的 `.atif.jsonl` 轨迹。大型输出可以保留在记录之外，在输出包中提供预览，并通过哈希定位完整字节内容。",
+     "我的判断是：实时遥测数据和评估证据应共用标识符，但不应共用生命周期。",
+     "这道面试题的核心是一个双生命周期映射：",
+     "实时事件日志 → 崩溃恢复和流式检查",
+     "整合后的轨迹 → 重放、评估和分析",
+     "输出引用 → 完整性检查和后续加载",
+     "模式版本 + 评估器版本 → 可复现的评分上下文",
+     "仅保留最终产物可能会丢失中断运行产生的证据。将每个实时 span 都视为评估记录，则会把流组装和 token 计数工作推给每个下游使用方。",
+     "对于采用单个后端的单个运行框架，直接使用 OpenTelemetry 或供应商提供的 trace 可能成本更低。当多个运行框架或评估工具需要相同的持久化结构时，ATIF 更具优势；其代价是规范符合、整合和迁移工作。"
+    ]
+   ]
+  ]
+ }
+}

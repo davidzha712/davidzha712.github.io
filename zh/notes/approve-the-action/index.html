@@ -114,7 +114,7 @@ footer{display:flex;flex-wrap:wrap;gap:8px 28px;padding:28px var(--pad) 36px;bor
 <img class="pic" src="../../../n2.webp" width="1200" height="800" alt="">
 <section class="dia"><h2>整体结构</h2><ol class="flow"><li style="--i:0"><h3>提出</h3><ul><li>模型提案</li><li>规则检查</li></ul></li><li style="--i:1"><h3>固定</h3><ul><li class="hot">已保存的提案</li></ul></li><li style="--i:2"><h3>决定</h3><ul><li>审核人</li></ul></li><li style="--i:3"><h3>执行</h3><ul><li>执行器</li><li>结果记录</li></ul></li></ol></section><article class="txt"><section><h2>“批准”按钮背后的漏洞</h2><div><p>AI 工作流先起草改动、再去执行时，人批准的通常是屏幕上的一段摘要，真正执行的却是一组参数。</p><p>如果模型在批准之后又重新生成了参数，人批准的是一件事，系统做的是另一件事。</p></div></section><section><h2>先保存提案，再请人批准</h2><div><p>我会把审核和执行分开。提案先保存下来，之后不再改动。审核人针对这条记录做决定，执行器用的也是同一条。</p><p>一条很小的记录就够了：提案、操作类型、参数哈希、适用规则、审核决定、执行时间和结果。</p></div></section><section><h2>什么时候可以自动执行</h2><div><p>可以撤销、范围很小、又有规则覆盖的操作，可以不经过人。这时要靠权限、可安全重试和恢复机制来保证正确。</p><p>影响更大的操作，我会保存提案、暂停、拿到明确的决定，再从那里继续。</p></div></section><section><h2>我的上线标准</h2><div><p>在生产环境里任选一个结果，能不能追溯到当时那份提案和那次决定？如果不能，说明只有审核界面，没有真正的边界。</p></div></section></article><div class="act"><div class="btns"><a class="btn a" href="https://www.linkedin.com/feed/update/urn:li:activity:7534540242339463170/">在 LinkedIn 讨论</a><a class="btn b" href="../">全部文章</a><a class="btn b" href="mailto:davidzha712@gmail.com">想聊聊这个话题？给我写信。</a></div></div>
 </main>
-<a class="next" href="../exact-and-complete/"><span>下一篇</span><h2>数字要精确，也要完整</h2></a>
+<a class="next" href="../from-source-meaning-to-bi-publication-5728/"><span>下一篇</span><h2>从源端语义到 BI 发布</h2></a>
 <footer><a href="../../../zh/">首页</a><a href="../../../impressum/">网站经营者信息与隐私说明</a></footer>
 </body>
 </html>

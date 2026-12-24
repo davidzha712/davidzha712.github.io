@@ -1,0 +1,146 @@
+{
+ "slug": "choosing-a-multi-agent-work-boundary-9152",
+ "url": "https://www.linkedin.com/feed/update/urn:li:activity:7541083352599089152/",
+ "date": "2026-12-22",
+ "en": {
+  "t": "Choosing a Multi-Agent Work Boundary",
+  "d": "Separate task correctness and coordination evidence from PR throughput.",
+  "lanes": [
+   [
+    "",
+    [
+     "Task Coupling"
+    ]
+   ],
+   [
+    "",
+    [
+     "Separable Work",
+     "Shared Resources"
+    ]
+   ],
+   [
+    "",
+    [
+     "High Ownership",
+     "Coordination Evidence"
+    ]
+   ],
+   [
+    "",
+    [
+     "Task Outcome"
+    ]
+   ]
+  ],
+  "body": [
+   [
+    "",
+    [
+     "When an agent team scales from 10 workers toward 80, PR count can rise while coordination degrades.",
+     "A technical lead evaluating agent architecture needs evidence that agents shared the right work—not merely that they avoided one another.",
+     "Anthropic’s multi-agent study tracked two signals separately: merged PR fraction and code sharing across agents’ files. Earlier models touched shared files but often left conflicting PRs unmerged. Some later models closed more PRs while maintaining high file ownership and little sharing. Sonnet 5 combined higher sharing with higher PR throughput, yet Anthropic says the end product remained consistently poor.",
+     "My judgment: throughput, coordination, and task outcome belong in separate columns.",
+     "I would review this record:",
+     "task_outcome | merged_PR_fraction | code_sharing | conflict_abandonment | ownership_map",
+     "High ownership fits work that can be split behind stable interfaces. For cross-cutting changes, low sharing may mean the architecture avoided the hard dependency rather than solved it. Forcing every agent into shared files creates the opposite failure mode: conflict and abandoned work.",
+     "For a tightly coupled task, I would start with one agent and acceptance tests. More agents are justified when decomposition is real and the evaluation shows both useful coordination and a correct integrated result."
+    ]
+   ]
+  ]
+ },
+ "de": {
+  "t": "Eine Arbeitsgrenze für ein Multi-Agent-System wählen",
+  "d": "Trennen Sie Aufgabenkorrektheit und Koordinationsnachweise vom PR-Durchsatz.",
+  "lanes": [
+   [
+    "",
+    [
+     "Aufgabenkopplung"
+    ]
+   ],
+   [
+    "",
+    [
+     "Trennbare Arbeit",
+     "Gemeinsam genutzte Ressourcen"
+    ]
+   ],
+   [
+    "",
+    [
+     "Hohe Zuständigkeit",
+     "Koordinationsnachweise"
+    ]
+   ],
+   [
+    "",
+    [
+     "Aufgabenergebnis"
+    ]
+   ]
+  ],
+  "body": [
+   [
+    "",
+    [
+     "Wenn ein Agententeam von 10 Workern auf 80 skaliert, kann die Anzahl der PRs steigen, während sich die Koordination verschlechtert.",
+     "Ein technischer Leiter, der eine Agentenarchitektur bewertet, braucht Nachweise dafür, dass die Agenten die richtige Arbeit miteinander geteilt haben, und nicht lediglich dafür, dass sie einander ausgewichen sind.",
+     "Anthropics Multi-Agent-Studie erfasste zwei Signale getrennt: den Anteil zusammengeführter PRs und die gemeinsame Codebearbeitung über die Dateien der Agenten hinweg. Frühere Modelle bearbeiteten gemeinsam genutzte Dateien, ließen jedoch häufig miteinander in Konflikt stehende PRs unzusammengeführt. Einige spätere Modelle schlossen mehr PRs ab, während sie eine hohe Dateizuständigkeit und wenig gemeinsame Bearbeitung beibehielten. Sonnet 5 kombinierte mehr gemeinsame Bearbeitung mit einem höheren PR-Durchsatz, dennoch blieb das Endprodukt laut Anthropic durchgehend mangelhaft.",
+     "Meine Einschätzung: Durchsatz, Koordination und Aufgabenergebnis gehören in getrennte Spalten.",
+     "Ich würde diesen Datensatz prüfen:",
+     "task_outcome | merged_PR_fraction | code_sharing | conflict_abandonment | ownership_map",
+     "Eine hohe Zuständigkeit eignet sich für Arbeit, die sich hinter stabilen Schnittstellen aufteilen lässt. Bei übergreifenden Änderungen kann wenig gemeinsame Bearbeitung bedeuten, dass die Architektur die schwierige Abhängigkeit umgangen hat, statt sie zu lösen. Wenn jeder Agent zur Arbeit an gemeinsam genutzten Dateien gezwungen wird, entsteht der entgegengesetzte Fehlermodus: Konflikte und aufgegebene Arbeit.",
+     "Bei einer eng gekoppelten Aufgabe würde ich mit einem Agenten und Akzeptanztests beginnen. Mehr Agenten sind gerechtfertigt, wenn die Zerlegung tatsächlich möglich ist und die Bewertung sowohl eine nützliche Koordination als auch ein korrektes integriertes Ergebnis zeigt."
+    ]
+   ]
+  ]
+ },
+ "zh": {
+  "t": "选择多智能体工作边界",
+  "d": "将任务正确性和协作证据与 PR 吞吐量分开衡量。",
+  "lanes": [
+   [
+    "",
+    [
+     "任务耦合度"
+    ]
+   ],
+   [
+    "",
+    [
+     "可拆分工作",
+     "共享资源"
+    ]
+   ],
+   [
+    "",
+    [
+     "高所有权",
+     "协作证据"
+    ]
+   ],
+   [
+    "",
+    [
+     "任务结果"
+    ]
+   ]
+  ],
+  "body": [
+   [
+    "",
+    [
+     "当智能体团队从 10 个工作智能体扩展到接近 80 个时，PR 数量可能增加，而协作却会恶化。",
+     "评估智能体架构的技术负责人需要证据来证明智能体共享了适当的工作，而不只是彼此互不干扰。",
+     "Anthropic 的多智能体研究分别跟踪了两个指标：合并的 PR 比例和智能体文件之间的代码共享情况。早期模型会修改共享文件，但往往会留下因冲突而未合并的 PR。后来的一些模型关闭了更多 PR，同时保持较高的文件所有权和很少的共享。Sonnet 5 同时实现了更多共享和更高的 PR 吞吐量，但 Anthropic 表示，最终产品仍然一直很差。",
+     "我的判断是：吞吐量、协作和任务结果应分别列示。",
+     "我会审查以下记录：",
+     "task_outcome | merged_PR_fraction | code_sharing | conflict_abandonment | ownership_map",
+     "高所有权适合可在稳定接口之后拆分的工作。对于横跨多个部分的变更，共享程度低可能意味着该架构绕开了棘手的依赖关系，而不是解决了它。强迫每个智能体都修改共享文件会造成相反的失败模式：冲突和被放弃的工作。",
+     "对于高度耦合的任务，我会从一个智能体和验收测试开始。只有在确实能够拆分，而且评估结果同时表明存在有效协作并得到正确的集成结果时，增加智能体才有充分理由。"
+    ]
+   ]
+  ]
+ }
+}

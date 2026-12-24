@@ -1,0 +1,185 @@
+{
+ "slug": "keep-the-evidence-contract-above-retrieval-3392",
+ "url": "https://www.linkedin.com/feed/update/urn:li:activity:7531303577223483392/",
+ "date": "2026-11-25",
+ "en": {
+  "t": "Keep the Evidence Contract Above Retrieval",
+  "d": "Managed retrieval still needs an application-owned, replayable evidence contract.",
+  "lanes": [
+   [
+    "",
+    [
+     "Cloud Storage Files"
+    ]
+   ],
+   [
+    "",
+    [
+     "Managed Ingestion"
+    ]
+   ],
+   [
+    "",
+    [
+     "SearchDocuments"
+    ]
+   ],
+   [
+    "",
+    [
+     "Evidence Contract"
+    ]
+   ],
+   [
+    "",
+    [
+     "Model Answer"
+    ]
+   ],
+   [
+    "",
+    [
+     "Cited UI"
+    ]
+   ]
+  ],
+  "body": [
+   [
+    "",
+    [
+     "Google’s Agent Retrieval can turn Cloud Storage files into passages with page numbers or timestamps.",
+     "For a technical lead building a user-facing agent, less ingestion code should not mean losing the application’s evidence contract.",
+     "Google’s walkthrough says Managed Ingestion parses, segments, and embeds files. SearchDocuments searches in one API call, with filters, document scoping, and metadata in results.",
+     "I would put a typed boundary between that service and the model:",
+     "request → {query, document_scope, filters}",
+     "evidence → {passage, document_id, location, metadata}",
+     "answer → {text, evidence_refs, status}",
+     "The provider owns parsing and retrieval. The application owns eligibility, traceable references, UI rendering, and the unsupported state.",
+     "If that boundary is flattened into a prompt, a fluent answer may carry a citation the API and UI cannot trace. Retrieval, synthesis, and rendering failures then blur.",
+     "When managed parsing fits the document types and metadata rules, I would accept the smaller pipeline and test fixed questions against expected locations. If custom transformation or version control is central, I would keep a self-managed path despite its workers, retries, and observability burden.",
+     "My release check: can one answer be replayed from stored request and evidence objects, with every displayed citation resolving to the returned location?"
+    ]
+   ]
+  ]
+ },
+ "de": {
+  "t": "Den Evidenzvertrag oberhalb des Retrievals halten",
+  "d": "Auch verwaltetes Retrieval benötigt einen anwendungseigenen, reproduzierbaren Evidenzvertrag.",
+  "lanes": [
+   [
+    "",
+    [
+     "Cloud Storage-Dateien"
+    ]
+   ],
+   [
+    "",
+    [
+     "Managed Ingestion"
+    ]
+   ],
+   [
+    "",
+    [
+     "SearchDocuments"
+    ]
+   ],
+   [
+    "",
+    [
+     "Evidenzvertrag"
+    ]
+   ],
+   [
+    "",
+    [
+     "Modellantwort"
+    ]
+   ],
+   [
+    "",
+    [
+     "UI mit Quellenangaben"
+    ]
+   ]
+  ],
+  "body": [
+   [
+    "",
+    [
+     "Googles Agent Retrieval kann Cloud Storage-Dateien in Passagen mit Seitenzahlen oder Zeitstempeln umwandeln.",
+     "Für einen technischen Leiter, der einen nutzerorientierten Agenten entwickelt, sollte weniger Ingestion-Code nicht bedeuten, dass der Evidenzvertrag der Anwendung verloren geht.",
+     "Laut Googles Anleitung analysiert, segmentiert und bettet Managed Ingestion Dateien ein. SearchDocuments durchsucht sie mit einem einzigen API-Aufruf, einschließlich Filtern, Dokumenteingrenzung und Metadaten in den Ergebnissen.",
+     "Ich würde eine typisierte Grenze zwischen diesem Dienst und dem Modell einziehen:",
+     "Anfrage → {query, document_scope, filters}",
+     "Evidenz → {passage, document_id, location, metadata}",
+     "Antwort → {text, evidence_refs, status}",
+     "Der Anbieter ist für Analyse und Retrieval zuständig. Die Anwendung ist für Zulässigkeit, nachvollziehbare Referenzen, UI-Darstellung und den Zustand ohne ausreichende Belege zuständig.",
+     "Wenn diese Grenze in einen Prompt eingeebnet wird, kann eine flüssige Antwort eine Quellenangabe enthalten, die sich über API und UI nicht nachvollziehen lässt. Fehler bei Retrieval, Synthese und Darstellung verschwimmen dann.",
+     "Wenn die verwaltete Analyse zu den Dokumenttypen und Metadatenregeln passt, würde ich die kleinere Pipeline akzeptieren und feste Fragen gegen erwartete Fundstellen testen. Wenn individuelle Transformation oder Versionskontrolle zentral ist, würde ich trotz des Aufwands für Worker, Wiederholungsversuche und Beobachtbarkeit einen selbstverwalteten Pfad beibehalten.",
+     "Meine Freigabeprüfung: Lässt sich eine Antwort anhand gespeicherter Anfrage- und Evidenzobjekte reproduzieren, wobei jede angezeigte Quellenangabe auf die zurückgegebene Fundstelle verweist?"
+    ]
+   ]
+  ]
+ },
+ "zh": {
+  "t": "将证据契约置于检索之上",
+  "d": "托管式检索仍然需要由应用所有且可重放的证据契约。",
+  "lanes": [
+   [
+    "",
+    [
+     "Cloud Storage 文件"
+    ]
+   ],
+   [
+    "",
+    [
+     "Managed Ingestion"
+    ]
+   ],
+   [
+    "",
+    [
+     "SearchDocuments"
+    ]
+   ],
+   [
+    "",
+    [
+     "证据契约"
+    ]
+   ],
+   [
+    "",
+    [
+     "模型答案"
+    ]
+   ],
+   [
+    "",
+    [
+     "带引用的 UI"
+    ]
+   ]
+  ],
+  "body": [
+   [
+    "",
+    [
+     "Google 的 Agent Retrieval 可以将 Cloud Storage 文件转换为带有页码或时间戳的文本片段。",
+     "对于构建面向用户的智能体的技术负责人而言，减少摄取代码不应意味着失去应用自身的证据契约。",
+     "Google 的演示说明，Managed Ingestion 会解析、分段文件并生成嵌入。SearchDocuments 通过一次 API 调用完成搜索，支持过滤器、文档范围限定，并在结果中返回元数据。",
+     "我会在该服务与模型之间设置一个类型化边界：",
+     "request → {query, document_scope, filters}",
+     "evidence → {passage, document_id, location, metadata}",
+     "answer → {text, evidence_refs, status}",
+     "提供商负责解析和检索。应用负责判断是否符合条件、维护可追溯的引用、进行 UI 渲染，以及处理无法支持的状态。",
+     "如果将这一边界扁平化为一个提示词，流畅的答案可能会带有 API 和 UI 都无法追溯的引用。这样一来，检索、综合和渲染的故障就会混在一起。",
+     "当托管式解析适合相关文档类型和元数据规则时，我会接受规模更小的流水线，并使用固定问题测试其结果是否符合预期位置。如果自定义转换或版本控制至关重要，我会保留自托管路径，尽管它会带来工作进程、重试和可观测性方面的负担。",
+     "我的发布检查项是：能否根据存储的 request 和 evidence 对象重放一个答案，并且每条显示的引用都能解析到返回的位置？"
+    ]
+   ]
+  ]
+ }
+}

@@ -1,0 +1,137 @@
+{
+ "slug": "route-reads-by-freshness-requirement-6673",
+ "url": "https://www.linkedin.com/feed/update/urn:li:activity:7533115655152156673/",
+ "date": "2026-11-30",
+ "en": {
+  "t": "Route Reads by Freshness Requirement",
+  "d": "Route each read to the system whose freshness contract matches the workflow.",
+  "lanes": [
+   [
+    "",
+    [
+     "Application Reads",
+     "BI and Agent Queries"
+    ]
+   ],
+   [
+    "",
+    [
+     "Freshness Contract"
+    ]
+   ],
+   [
+    "",
+    [
+     "Primary Compute",
+     "Read Replica",
+     "Warehouse Pipeline"
+    ]
+   ]
+  ],
+  "body": [
+   [
+    "",
+    [
+     "If you lead a product team serving app, BI, and agent queries from one Postgres database, route reads by consistency need—not by client name.",
+     "Databricks’ Lakebase read replicas make that boundary explicit.",
+     "The architecture uses independent read-only compute over the primary’s storage instead of copying the database. This can keep dashboard or agent scans from competing with the app for compute. The replicas are asynchronous and eventually consistent, so Databricks keeps writes and reads that must observe a completed write on the primary.",
+     "I would define a routing contract before changing connection strings:",
+     "just-written user state → primary",
+     "bounded-staleness read → replica, with a lag threshold",
+     "historical BI transformation → warehouse pipeline, when reproducibility matters more than freshness",
+     "Shared storage removes a copy; it does not define acceptable staleness. A support agent reading an order immediately after an update has a different correctness requirement from a dashboard scanning a reporting window.",
+     "For light reads, I would keep them on the primary, avoiding another endpoint, autoscaling policy, and monitoring path. When read contention becomes measurable, a replica is attractive—but I would release that route only after testing read-after-write behavior and alerting on replication delay.",
+     "The deciding question is: what stale answer can this workflow safely show?"
+    ]
+   ]
+  ]
+ },
+ "de": {
+  "t": "Lesezugriffe nach Aktualitätsanforderung weiterleiten",
+  "d": "Leiten Sie jeden Lesezugriff an das System weiter, dessen Aktualitätsvereinbarung zum Workflow passt.",
+  "lanes": [
+   [
+    "",
+    [
+     "Anwendungslesezugriffe",
+     "BI- und Agentenabfragen"
+    ]
+   ],
+   [
+    "",
+    [
+     "Aktualitätsvereinbarung"
+    ]
+   ],
+   [
+    "",
+    [
+     "Primäre Recheninstanz",
+     "Read Replica",
+     "Warehouse-Pipeline"
+    ]
+   ]
+  ],
+  "body": [
+   [
+    "",
+    [
+     "Wenn Sie ein Produktteam leiten, das Anwendungs-, BI- und Agentenabfragen aus einer einzigen Postgres-Datenbank bedient, leiten Sie Lesezugriffe anhand der erforderlichen Konsistenz weiter, nicht anhand des Clientnamens.",
+     "Die Lakebase Read Replicas von Databricks machen diese Grenze ausdrücklich sichtbar.",
+     "Die Architektur verwendet unabhängige schreibgeschützte Recheninstanzen auf dem Speicher der Primärinstanz, anstatt die Datenbank zu kopieren. Dadurch lässt sich verhindern, dass Dashboard- oder Agentenscans mit der Anwendung um Rechenleistung konkurrieren. Die Replikate arbeiten asynchron und sind letztlich konsistent, daher belässt Databricks Schreibvorgänge und Lesevorgänge, die einen abgeschlossenen Schreibvorgang berücksichtigen müssen, auf der Primärinstanz.",
+     "Ich würde eine Routingvereinbarung definieren, bevor ich Connection-Strings ändere:",
+     "unmittelbar zuvor geschriebener Benutzerzustand → Primärinstanz",
+     "Lesezugriff mit begrenzter zulässiger Veraltung → Replikat, mit einem Schwellenwert für die Replikationsverzögerung",
+     "historische BI-Transformation → Warehouse-Pipeline, wenn Reproduzierbarkeit wichtiger ist als Aktualität",
+     "Gemeinsam genutzter Speicher beseitigt eine Kopie, legt aber keine akzeptable Veraltung fest. Ein Supportmitarbeiter, der unmittelbar nach einer Aktualisierung eine Bestellung abruft, hat eine andere Korrektheitsanforderung als ein Dashboard, das ein Berichtszeitfenster durchsucht.",
+     "Wenig belastende Lesezugriffe würde ich auf der Primärinstanz belassen und damit einen weiteren Endpunkt, eine weitere Autoscaling-Richtlinie und einen weiteren Überwachungspfad vermeiden. Wenn die Ressourcenkonkurrenz durch Lesezugriffe messbar wird, ist ein Replikat attraktiv, aber ich würde diese Route erst freigeben, nachdem ich das Read-after-Write-Verhalten getestet und Warnmeldungen für Replikationsverzögerungen eingerichtet habe.",
+     "Die entscheidende Frage lautet: Welche veraltete Antwort kann dieser Workflow gefahrlos anzeigen?"
+    ]
+   ]
+  ]
+ },
+ "zh": {
+  "t": "按新鲜度要求路由读取",
+  "d": "将每个读取请求路由到新鲜度契约与工作流相匹配的系统。",
+  "lanes": [
+   [
+    "",
+    [
+     "应用读取",
+     "BI 和 Agent 查询"
+    ]
+   ],
+   [
+    "",
+    [
+     "新鲜度契约"
+    ]
+   ],
+   [
+    "",
+    [
+     "主计算资源",
+     "只读副本",
+     "数仓流水线"
+    ]
+   ]
+  ],
+  "body": [
+   [
+    "",
+    [
+     "如果你负责的产品团队使用一个 Postgres 数据库为应用、BI 和 Agent 查询提供服务，应按一致性需求路由读取，而不是按客户端名称。",
+     "Databricks 的 Lakebase 只读副本明确划定了这一边界。",
+     "该架构使用基于主节点存储的独立只读计算资源，而不是复制数据库。这样可以避免仪表板或 Agent 的扫描任务与应用争用计算资源。副本采用异步复制并且是最终一致的，因此 Databricks 将写入以及必须观察到已完成写入的读取保留在主节点上。",
+     "在更改连接字符串之前，我会先定义路由契约：",
+     "刚写入的用户状态 → 主节点",
+     "允许有限陈旧度的读取 → 副本，并设置延迟阈值",
+     "历史 BI 数据转换 → 数仓流水线，适用于可复现性比新鲜度更重要的情况",
+     "共享存储省去了一份数据副本，但并未定义可接受的陈旧度。客服人员 在订单更新后立即读取订单，与仪表板扫描一个报表时间窗口，有着不同的正确性要求。",
+     "对于轻量读取，我会将其保留在主节点上，避免增加一个端点、一套自动扩缩策略和一条监控路径。当读取争用达到可测量程度时，只读副本就很有吸引力，但我只会在测试写后读行为并对复制延迟设置告警后才上线这条路由。",
+     "决定性问题是：这个工作流可以安全地展示陈旧到什么程度的答案？"
+    ]
+   ]
+  ]
+ }
+}

@@ -1,0 +1,173 @@
+{
+ "slug": "run-scoped-authority-for-coding-agents-0112",
+ "url": "https://www.linkedin.com/feed/update/urn:li:activity:7525493035942490112/",
+ "date": "2026-11-09",
+ "en": {
+  "t": "Run-Scoped Authority for Coding Agents",
+  "d": "Short-lived authority needs a merge gate that reflects actual blast radius.",
+  "lanes": [
+   [
+    "",
+    [
+     "Policy in Git"
+    ]
+   ],
+   [
+    "",
+    [
+     "Run-Scoped Credentials"
+    ]
+   ],
+   [
+    "",
+    [
+     "Agent Run"
+    ]
+   ],
+   [
+    "",
+    [
+     "Touched Paths",
+     "Audit Record"
+    ]
+   ],
+   [
+    "",
+    [
+     "PR Level"
+    ]
+   ],
+   [
+    "",
+    [
+     "Merge Gate"
+    ]
+   ]
+  ],
+  "body": [
+   [
+    "",
+    [
+     "Give an AI coding agent authority for one run, then remove it.",
+     "Airlock documents a control layer built around that idea: policy lives in Git; each run receives a one-hour GitHub token and MCP sessions limited by its role, then hands them back when the run ends. Pull requests get a level from the paths they touch, so some changes can merge on green checks while riskier ones wait for approval of the exact commit. The system records issued and refused access.",
+     "I agree with the boundary. Permissions and merge rules belong in an enforceable control plane. A prompt can express intent; it cannot narrow an over-scoped token.",
+     "My reservation is the path-based risk model. It works when repository paths map cleanly to blast radius. Shared CI configuration, dependency policy, or release automation can make that mapping too blunt. I would use touched paths as a first filter, then add checks tied to the affected capability: deployment, secrets, schemas, or releases.",
+     "For a repository with clear ownership boundaries, this is pragmatic. In a monorepo with cross-cutting configuration, I would keep human approval broader until the policy earns trust.",
+     "Evidence that would change my judgment is longitudinal audit data: whether assigned levels matched review decisions, where policies caused escapes or unnecessary blocks, and whether handed-back credentials became unusable as intended."
+    ]
+   ]
+  ]
+ },
+ "de": {
+  "t": "Laufbezogene Berechtigungen für Coding-Agents",
+  "d": "Kurzlebige Berechtigungen benötigen ein Merge-Gate, das den tatsächlichen Auswirkungsbereich widerspiegelt.",
+  "lanes": [
+   [
+    "",
+    [
+     "Richtlinie in Git"
+    ]
+   ],
+   [
+    "",
+    [
+     "Laufbezogene Zugangsdaten"
+    ]
+   ],
+   [
+    "",
+    [
+     "Agent-Lauf"
+    ]
+   ],
+   [
+    "",
+    [
+     "Geänderte Pfade",
+     "Auditprotokoll"
+    ]
+   ],
+   [
+    "",
+    [
+     "PR-Stufe"
+    ]
+   ],
+   [
+    "",
+    [
+     "Merge-Gate"
+    ]
+   ]
+  ],
+  "body": [
+   [
+    "",
+    [
+     "Geben Sie einem AI-Coding-Agent für einen Lauf Berechtigungen und entziehen Sie sie anschließend.",
+     "Airlock dokumentiert eine Steuerungsebene, die auf dieser Idee beruht: Die Richtlinie liegt in Git; jeder Lauf erhält ein für eine Stunde gültiges GitHub-Token und durch seine Rolle beschränkte MCP-Sitzungen und gibt sie nach Ende des Laufs zurück. Pull Requests erhalten anhand der von ihnen geänderten Pfade eine Stufe, sodass manche Änderungen bei erfolgreichen Checks gemergt werden können, während Änderungen mit höherem Risiko auf die Freigabe des exakten Commits warten. Das System zeichnet erteilte und verweigerte Zugriffe auf.",
+     "Ich halte diese Abgrenzung für richtig. Berechtigungen und Merge-Regeln gehören in eine durchsetzbare Steuerungsebene. Ein Prompt kann eine Absicht ausdrücken; er kann den Geltungsbereich eines zu weit gefassten Tokens nicht einschränken.",
+     "Mein Vorbehalt gilt dem pfadbasierten Risikomodell. Es funktioniert, wenn sich Repository-Pfade eindeutig einem Auswirkungsbereich zuordnen lassen. Gemeinsam genutzte CI-Konfiguration, Abhängigkeitsrichtlinien oder Release-Automatisierung können diese Zuordnung zu grob machen. Ich würde geänderte Pfade als ersten Filter verwenden und dann Prüfungen ergänzen, die an die betroffene Fähigkeit gekoppelt sind: Deployment, Secrets, Schemas oder Releases.",
+     "Für ein Repository mit klaren Zuständigkeitsgrenzen ist dies pragmatisch. In einem Monorepo mit übergreifender Konfiguration würde ich die menschliche Freigabe umfassender beibehalten, bis sich die Richtlinie als vertrauenswürdig erwiesen hat.",
+     "Meine Einschätzung würde sich durch Langzeitdaten aus Audits ändern: ob die zugewiesenen Stufen mit den Prüfentscheidungen übereinstimmten, wo Richtlinien Änderungen durchrutschen ließen oder unnötige Blockierungen verursachten und ob zurückgegebene Zugangsdaten wie vorgesehen unbrauchbar wurden."
+    ]
+   ]
+  ]
+ },
+ "zh": {
+  "t": "编码 Agent 的单次运行权限",
+  "d": "短期权限需要与实际影响范围相匹配的合并门禁。",
+  "lanes": [
+   [
+    "",
+    [
+     "Git 中的策略"
+    ]
+   ],
+   [
+    "",
+    [
+     "单次运行凭据"
+    ]
+   ],
+   [
+    "",
+    [
+     "Agent 运行"
+    ]
+   ],
+   [
+    "",
+    [
+     "涉及的路径",
+     "审计记录"
+    ]
+   ],
+   [
+    "",
+    [
+     "PR 级别"
+    ]
+   ],
+   [
+    "",
+    [
+     "合并门禁"
+    ]
+   ]
+  ],
+  "body": [
+   [
+    "",
+    [
+     "仅为一次运行授予 AI 编码 Agent 权限，然后将其移除。",
+     "Airlock 记录了围绕这一理念构建的控制层：策略存放在 Git 中；每次运行都会获得一个有效期为一小时的 GitHub token，以及受其角色限制的 MCP 会话，并在运行结束时交还这些权限。Pull request 会根据其涉及的路径被赋予一个级别，因此有些变更可在检查全部通过后合并，而风险更高的变更则需等待对确切 commit 的批准。系统会记录已授予和已拒绝的访问。",
+     "我赞同这种边界划分。权限和合并规则应置于可强制执行的控制平面中。prompt 可以表达意图，却无法收窄权限范围过大的 token。",
+     "我保留意见的是基于路径的风险模型。当仓库路径能够清晰对应影响范围时，它很有效。共享 CI 配置、依赖策略或发布自动化可能会使这种映射过于粗略。我会将涉及的路径用作第一层筛选，然后增加与受影响能力相关的检查：部署、密钥、schema 或发布。",
+     "对于所有权边界清晰的仓库，这种做法很务实。在具有横切配置的 monorepo 中，我会维持更广泛的人工审批，直到该策略赢得信任。",
+     "能够改变我判断的证据是长期审计数据：所分配的级别是否与评审决定一致，策略在哪些地方导致了漏放或不必要的阻断，以及已交还的凭据是否按预期变得不可用。"
+    ]
+   ]
+  ]
+ }
+}
