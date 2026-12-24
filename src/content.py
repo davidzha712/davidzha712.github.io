@@ -3,7 +3,7 @@
 Every claim comes from the CV, the CIB W78 paper, the Dolmo repository or an already published LinkedIn post.
 Employers stay anonymous. No internal figures, names or addresses."""
 
-import json, pathlib
+import json, pathlib, re
 
 PAPER = "https://itc.scix.net/pdfs/w78-2024-paper_112.pdf"
 LI = "https://www.linkedin.com/feed/update/urn:li:activity:"
@@ -199,7 +199,10 @@ zh=dict(t="什么时候不需要实时", d="只有当决策等不到下一批数
 LINK = {"en": "Discuss on LinkedIn", "de": "Auf LinkedIn diskutieren", "zh": "在 LinkedIn 讨论"}
 for f in sorted((pathlib.Path(__file__).parent / "posts").glob("*.json")):
     p = json.loads(f.read_text(encoding="utf-8"))
-    assert p["url"].startswith(LI) and p["slug"] == f.stem, f
+    # Written by a server job, so accept exactly these fields and shapes; build.py puts slug and date into HTML and paths.
+    assert set(p) == {"slug", "url", "date", "en", "de", "zh"} and p["slug"] == f.stem, f
+    assert re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", p["slug"]) and re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", p["date"]), f
+    assert re.fullmatch(re.escape(LI) + r"[0-9]+/", p["url"]) and all(set(p[c]) == {"t", "d", "lanes", "body"} for c in ("en", "de", "zh")), f
     PAGES.append(p | dict(kind="notes", link=(p["url"], LINK)))
 assert len({p["slug"] for p in PAGES}) == len(PAGES), "duplicate slug"
 # Case studies in the order above, then articles, newest first.
@@ -207,7 +210,7 @@ PAGES = [p for p in PAGES if p["kind"] == "work"] + sorted((p for p in PAGES if 
 
 # Fixed labels on the case and article pages.
 UI = {
-"en": dict(home="Home", work="Case study", notes="Notes", dia="Architecture", flow="How it fits together", next="Next", mailq="Questions about this? Write to me.", all="All articles", alld="Short notes on AI platforms, data and software, with the diagram for each one."),
-"de": dict(home="Startseite", work="Fallstudie", notes="Notizen", dia="Architektur", flow="So hängt es zusammen", next="Weiter", mailq="Fragen dazu? Schreiben Sie mir.", all="Alle Texte", alld="Kurze Notizen zu KI-Plattformen, Daten und Software, jeweils mit Diagramm."),
-"zh": dict(home="首页", work="架构案例", notes="实践笔记", dia="架构", flow="整体结构", next="下一篇", mailq="想聊聊这个话题？给我写信。", all="全部文章", alld="关于 AI 平台、数据和软件的短文，每篇配一张结构图。"),
+"en": dict(home="Home", work="Case study", notes="Notes", dia="Architecture", flow="How it fits together", next="Next", mailq="Questions about this? Write to me.", all="All articles", alld="Short notes on AI platforms, data and software."),
+"de": dict(home="Startseite", work="Fallstudie", notes="Notizen", dia="Architektur", flow="So hängt es zusammen", next="Weiter", mailq="Fragen dazu? Schreiben Sie mir.", all="Alle Texte", alld="Kurze Notizen zu KI-Plattformen, Daten und Software."),
+"zh": dict(home="首页", work="架构案例", notes="实践笔记", dia="架构", flow="整体结构", next="下一篇", mailq="想聊聊这个话题？给我写信。", all="全部文章", alld="关于 AI 平台、数据和软件的短文。"),
 }
