@@ -1,0 +1,185 @@
+{
+ "slug": "where-code-ends-and-model-judgment-begins-2400",
+ "url": "https://www.linkedin.com/feed/update/urn:li:activity:7542200624268902400/",
+ "date": "2026-12-25",
+ "en": {
+  "t": "Where Code Ends and Model Judgment Begins",
+  "d": "Fix stable paths in code; reserve model judgment for semantic routing.",
+  "lanes": [
+   [
+    "",
+    [
+     "User Request"
+    ]
+   ],
+   [
+    "",
+    [
+     "Typed Entry"
+    ]
+   ],
+   [
+    "",
+    [
+     "Classifier Node"
+    ]
+   ],
+   [
+    "",
+    [
+     "Deterministic Handler",
+     "Specialist Agent"
+    ]
+   ],
+   [
+    "",
+    [
+     "Human Review"
+    ]
+   ],
+   [
+    "",
+    [
+     "Resumed Workflow"
+    ]
+   ]
+  ],
+  "body": [
+   [
+    "",
+    [
+     "Your JVM agent has three steps that must always happen in order, plus one judgment call.",
+     "A technical lead hiring agent-application engineers should ask which edges belong in code and which belong to the model.",
+     "Google’s ADK for Java 2.0 makes that boundary concrete. Its graph workflows can combine LLM agents, Java functions, tools, and nested workflows. The framework validates graph structure and edge-port compatibility when the workflow is built. `ClassifierNode` handles model-based multi-way or thresholded routing, while `requestInput` can pause a graph for human review and resume from session events.",
+     "My default would be to encode stable sequence and deterministic handlers as graph edges, then spend model uncertainty only on semantic classification or open-ended work. The review object I would use is a routing map:",
+     "fixed prerequisite → graph edge",
+     "semantic category → classifier + evaluated threshold",
+     "retryable read → bounded retry node",
+     "non-idempotent write → separate execution boundary",
+     "high-impact action → pause, review, then resume",
+     "A free-form coordinating agent is a reasonable alternative when valid paths cannot be enumerated without duplicating changing domain logic. The cost is a larger set of reachable trajectories, so evaluation must cover path selection and task completion rather than only final text."
+    ]
+   ]
+  ]
+ },
+ "de": {
+  "t": "Wo Code endet und das Urteil des Modells beginnt",
+  "d": "Stabile Pfade im Code festlegen; das Urteil des Modells für die semantische Weiterleitung reservieren.",
+  "lanes": [
+   [
+    "",
+    [
+     "Benutzeranfrage"
+    ]
+   ],
+   [
+    "",
+    [
+     "Typisierter Einstieg"
+    ]
+   ],
+   [
+    "",
+    [
+     "Klassifikator-Knoten"
+    ]
+   ],
+   [
+    "",
+    [
+     "Deterministischer Handler",
+     "Spezial-Agent"
+    ]
+   ],
+   [
+    "",
+    [
+     "Menschliche Prüfung"
+    ]
+   ],
+   [
+    "",
+    [
+     "Fortgesetzter Workflow"
+    ]
+   ]
+  ],
+  "body": [
+   [
+    "",
+    [
+     "Ihr JVM-Agent verfügt über drei Schritte, die stets in dieser Reihenfolge ausgeführt werden müssen, sowie über eine Entscheidung.",
+     "Ein technischer Leiter, der Entwickler für Agentenanwendungen einstellt, sollte fragen, welche Kanten in Code und welche in das Modell gehören.",
+     "Googles ADK for Java 2.0 macht diese Grenze konkret. Seine Graph-Workflows können LLM-Agenten, Java-Funktionen, Tools und verschachtelte Workflows kombinieren. Das Framework validiert die Graphstruktur und die Kompatibilität der Kantenports, wenn der Workflow erstellt wird. ClassifierNode übernimmt die modellbasierte Mehrweg- oder Schwellenwertweiterleitung, während requestInput einen Graphen für die menschliche Prüfung anhalten und anhand von Session-Events fortsetzen kann.",
+     "Meine Voreinstellung wäre, stabile Sequenzen und deterministische Handler als Kanten des Graphen zu kodieren und die Unsicherheit des Modells nur für die semantische Klassifikation oder offene Aufgaben zu nutzen. Das Prüfobjekt, das ich verwenden würde, ist eine Routing-Zuordnung:",
+     "fixierte Voraussetzung → Graphkante",
+     "semantische Kategorie → Klassifikator + geprüfter Schwellenwert",
+     "wiederholbarer Lesevorgang → Knoten für begrenzte Wiederholungen",
+     "nicht idempotenter Schreibvorgang → separate Ausführungsgrenze",
+     "Aktion mit hoher Auswirkung → anhalten, prüfen, dann fortsetzen",
+     "Ein frei formulierender Koordinierungsagent ist eine vernünftige Alternative, wenn gültige Pfade nicht ohne Duplizierung sich verändernder Domänenlogik aufgezählt werden können. Der Preis ist eine größere Menge erreichbarer Verläufe. Daher muss die Evaluation sowohl die Pfadauswahl als auch die Aufgabenerfüllung abdecken und nicht nur den endgültigen Text."
+    ]
+   ]
+  ]
+ },
+ "zh": {
+  "t": "代码的终点与模型判断的起点",
+  "d": "将稳定路径固化在代码中；将模型判断留给语义路由。",
+  "lanes": [
+   [
+    "",
+    [
+     "用户请求"
+    ]
+   ],
+   [
+    "",
+    [
+     "类型化入口"
+    ]
+   ],
+   [
+    "",
+    [
+     "ClassifierNode"
+    ]
+   ],
+   [
+    "",
+    [
+     "确定性处理器",
+     "专业 agent"
+    ]
+   ],
+   [
+    "",
+    [
+     "人工审查"
+    ]
+   ],
+   [
+    "",
+    [
+     "恢复的工作流"
+    ]
+   ]
+  ],
+  "body": [
+   [
+    "",
+    [
+     "你的 JVM agent 包含三个必须始终按顺序执行的步骤，以及一个需要判断的环节。",
+     "负责招聘 agent 应用工程师的技术负责人应当明确，哪些边应由代码实现，哪些应由模型负责。",
+     "Google 的 ADK for Java 2.0 将这一边界具体化。其图工作流可以组合 LLM agent、Java 函数、工具和嵌套工作流。构建工作流时，该框架会验证图结构以及边与端口的兼容性。`ClassifierNode` 负责基于模型的多路路由或基于阈值的路由，而 `requestInput` 可以暂停图工作流以进行人工审查，并根据会话事件恢复执行。",
+     "我的默认做法是，将稳定的执行顺序和确定性处理器编码为图边，然后仅将模型的不确定性用于语义分类或开放式工作。我会使用的审查对象是一张路由映射表：",
+     "固定前置条件 → 图边",
+     "语义类别 → 分类器 + 经评估的阈值",
+     "可重试读取 → 有界重试节点",
+     "非幂等写入 → 独立执行边界",
+     "高影响操作 → 暂停、审查，然后恢复",
+     "如果有效路径无法在不重复实现不断变化的领域逻辑的前提下枚举出来，那么采用自由形式的协调 agent 是一个合理的替代方案。代价是可达轨迹集合会更大，因此评估必须覆盖路径选择和任务完成情况，而不能只关注最终文本。"
+    ]
+   ]
+  ]
+ }
+}

@@ -114,7 +114,7 @@ footer{display:flex;flex-wrap:wrap;gap:8px 28px;padding:28px var(--pad) 36px;bor
 
 <section class="dia"><h2>整体结构</h2><ol class="flow bare"><li style="--i:0"><ul><li>DPI 标记写入方</li><li>策略路由标记</li></ul></li><li style="--i:1"><ul><li>共享标记空间</li></ul></li><li style="--i:2"><ul><li>位冲突</li></ul></li><li style="--i:3"><ul><li>隧道每日掉线</li><li>空闲位范围</li></ul></li><li style="--i:4"><ul><li>每日零掉线</li></ul></li></ol></section><article class="txt plain"><section><div><p>一条每天大约掉线 200 次的隧道，不一定是传输出了问题，也可能是命名空间出了问题。</p><p>在一个路由器项目中，我将每天 190–280 次掉线追溯到了 conntrack 标记中的一个位。DPI 引擎和一条策略路由规则正在写入同一个标记空间，因此其中一个功能可能会悄然改变另一个功能解读连接的方式。</p><p>将自定义标记移到空闲位范围后，掉线次数降至零。对我来说，重要的教训并不是“选择另一个位”，而是要将共享元数据视为接口：指定所有者、预留范围、审慎应用掩码，并让重叠问题可供审查。</p><p>我的默认做法是，在防火墙规则旁维护一个小型标记登记表，让每个写入方声明自己拥有的位。当只有一个组件接触该标记时，这会增加协调工作，也可能显得多余。一旦有多个子系统这样做，不采用这种方式就会产生隐式耦合，而配置审查可能无法发现这种耦合。</p><p>当网络故障看起来时断时续时，我会先检查共享的分类状态，再调整重试策略或归咎于隧道。可靠性有时来自让一个位变得平淡无奇且责任明确。</p></div></section></article><div class="act"><div class="btns"><a class="btn a" href="https://www.linkedin.com/feed/update/urn:li:activity:7524410643957948417/">在 LinkedIn 讨论</a><a class="btn b" href="../">全部文章</a><a class="btn b" href="mailto:davidzha712@gmail.com">想聊聊这个话题？给我写信。</a></div></div>
 </main>
-<a class="next" href="../where-mcp-tool-policy-stops-0352/"><span>下一篇</span><h2>MCP 工具策略的止步之处</h2></a>
+<a class="next" href="../where-code-ends-and-model-judgment-begins-2400/"><span>下一篇</span><h2>代码的终点与模型判断的起点</h2></a>
 <footer><a href="../../../zh/">首页</a><a href="../../../impressum/">网站经营者信息与隐私说明</a></footer>
 </body>
 </html>

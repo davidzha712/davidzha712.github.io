@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>html,body{background:#000;color:#fff}</style>
+<title>代码的终点与模型判断的起点, Yu Zha</title>
+<meta name="description" content="将稳定路径固化在代码中；将模型判断留给语义路由。">
+<meta name="theme-color" content="#000000">
+<link rel="canonical" href="https://davidzha712.github.io/zh/notes/where-code-ends-and-model-judgment-begins-2400/">
+<link rel="alternate" hreflang="en" href="https://davidzha712.github.io/notes/where-code-ends-and-model-judgment-begins-2400/">
+<link rel="alternate" hreflang="de" href="https://davidzha712.github.io/de/notes/where-code-ends-and-model-judgment-begins-2400/">
+<link rel="alternate" hreflang="zh-Hans" href="https://davidzha712.github.io/zh/notes/where-code-ends-and-model-judgment-begins-2400/">
+<link rel="alternate" hreflang="x-default" href="https://davidzha712.github.io/notes/where-code-ends-and-model-judgment-begins-2400/">
+<meta property="og:type" content="article"><meta property="og:title" content="代码的终点与模型判断的起点"><meta property="og:description" content="将稳定路径固化在代码中；将模型判断留给语义路由。"><meta property="og:url" content="https://davidzha712.github.io/zh/notes/where-code-ends-and-model-judgment-begins-2400/"><meta property="og:image" content="https://davidzha712.github.io/og.jpg">
+<link rel="icon" href="../../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../../v/mona.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Mona;src:url(../../../v/mona.woff2) format("woff2");font-weight:200 900;font-stretch:75% 125%;font-display:swap}
+@font-face{font-family:HeiSub;src:url(../../../v/noto-sc.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--line:rgb(255 255 255/.18);--hot:#ff6a33;--pad:clamp(20px,3.4vw,64px);--out:cubic-bezier(.16,1,.3,1);color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;font:400 1.09rem/1.62 Mona,"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}ul,ol{list-style:none}
+a{color:inherit;text-underline-offset:.2em}
+::selection{background:#fff;color:#000}
+:focus-visible{outline:2px solid #fff;outline-offset:4px}
+h1,h2,h3{font-weight:560;font-stretch:112%;letter-spacing:-.03em;line-height:1.06;text-wrap:balance}
+:lang(zh) :is(h1,h2,h3){font-family:Mona,HeiSub,"PingFang SC",sans-serif;font-weight:700;letter-spacing:0;line-height:1.22}
+.bar{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px var(--pad);pointer-events:none}
+.bar>*{pointer-events:auto}.bar a{text-decoration:none}
+.pill{display:flex;gap:4px;padding:4px;border-radius:99px;border:1px solid var(--line);background:rgb(14 14 14/.82);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);font-size:.9rem;line-height:1.55}
+.pill .me{font-weight:600;font-size:1rem;color:#fff}
+.pill a{padding:8px 15px;border-radius:99px;color:#d6d6d6;transition:background .25s,color .25s}
+.pill a:hover{background:rgb(255 255 255/.12);color:#fff}.pill [aria-current]{background:#fff;color:#000}
+.top{padding:clamp(48px,8vw,130px) var(--pad) clamp(44px,5vw,80px)}
+h1{font-size:clamp(2.35rem,1rem + 5vw,5.8rem);max-width:15em;line-height:1.02}
+.lede{margin-top:clamp(20px,2vw,34px);max-width:36em;font-size:clamp(1.15rem,1rem + .5vw,1.5rem);line-height:1.45;color:#d2d2d2;text-wrap:pretty}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:clamp(24px,2.6vw,42px);font-size:.94rem}
+.facts li{border:1px solid var(--line);border-radius:99px;padding:7px 15px;color:#dedede}
+.pic{display:block;width:100%;height:clamp(260px,44vw,640px);object-fit:cover}
+:lang(de) :is(h1,h2,h3,.flow li){hyphens:auto;hyphenate-limit-chars:12 5 4}
+.wave{position:relative;isolation:isolate;overflow:clip;margin-top:-90px;padding-top:calc(90px + clamp(48px,9vw,150px))}
+.wave::before{content:"";position:absolute;inset:0;z-index:-1;background:url(../../../wave.webp) 60% 40%/cover;opacity:.62;-webkit-mask:linear-gradient(100deg,transparent 22%,#000 78%),linear-gradient(#000 45%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(100deg,transparent 22%,#000 78%) intersect,linear-gradient(#000 45%,transparent)}
+/* architecture: one column per layer, a request travels from left to right */
+.dia{padding:clamp(48px,5vw,90px) var(--pad);background:#0c0c0c;border-block:1px solid var(--line)}
+.dia h2{font-size:clamp(1.5rem,1.1rem + 1.3vw,2.4rem)}
+.flow{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:clamp(30px,3.4vw,64px);margin-top:clamp(28px,3vw,52px)}
+.flow>li{position:relative;display:flex;flex-direction:column}
+.flow h3{font-size:1.02rem;font-stretch:104%;letter-spacing:-.01em;line-height:1.3;color:#b9b9b9;min-height:2.6em;display:flex;align-items:end;padding-bottom:12px}
+.flow ul{display:grid;gap:8px;flex:1;align-content:center;border:1px solid var(--line);border-radius:18px;padding:10px;background:#000}
+.flow li li{border-radius:10px;background:#1b1b1b;padding:12px 13px;font-size:.97rem;line-height:1.32;font-weight:500}
+.flow li li.hot{background:var(--hot);color:#140500;font-weight:650}
+.flow>li+li::before,.flow>li+li::after{content:"";position:absolute;top:calc(50% + 1.6em);left:calc(clamp(30px,3.4vw,64px)*-1);width:clamp(30px,3.4vw,64px);height:1px;background:rgb(255 255 255/.4)}
+.flow>li+li::after{width:7px;height:7px;margin-top:-3px;border-radius:50%;background:var(--hot)}
+/* text */
+.txt{padding:clamp(56px,7vw,130px) var(--pad)}
+.txt section{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:18px clamp(24px,5vw,100px)}
+.txt section+section{margin-top:clamp(48px,5.6vw,104px)}
+.txt h2{font-size:clamp(1.55rem,1.1rem + 1.5vw,2.7rem)}
+.txt div{max-width:38em;color:#d8d8d8;font-size:clamp(1.09rem,1rem + .25vw,1.25rem);text-wrap:pretty}
+.txt p+p{margin-top:1.05em}
+/* a synced article has no section headings: one readable column */
+.txt.plain div{max-width:40em;margin-inline:auto;font-size:clamp(1.13rem,1rem + .35vw,1.35rem)}.txt.plain section{display:block}.txt.plain p:first-child{color:#fff;font-size:1.18em;line-height:1.45}
+.flow.bare h3{display:none}.flow.bare>li+li::before,.flow.bare>li+li::after{top:50%}
+.list{border-bottom:1px solid var(--line);margin-bottom:clamp(56px,7vw,120px)}
+.list a{display:grid;grid-template-columns:8em minmax(0,7fr) minmax(0,5fr);gap:8px clamp(20px,3vw,60px);align-items:baseline;padding:clamp(20px,2vw,34px) var(--pad);border-top:1px solid var(--line);text-decoration:none;transition:background .3s,color .3s}
+.list time{color:#b4b4b4;font-size:.96rem;font-variant-numeric:tabular-nums;transition:color .3s}.list h2{font-size:clamp(1.3rem,1rem + 1.2vw,2.1rem)}.list p{color:#c9c9c9;transition:color .3s}
+.list a:hover,.list a:focus-visible{background:#ececea;color:#000}.list a:hover :is(p,time),.list a:focus-visible :is(p,time){color:#33332f}
+/* measured result */
+.bars{padding:clamp(48px,5vw,90px) var(--pad);background:#ececea;color:#0b0b0b}
+.bars figure{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px clamp(24px,5vw,100px)}
+.bars h3{font-size:1.25rem;margin-bottom:20px}
+.bars dl{display:grid;gap:16px}.bars dt{font-size:1rem;color:#44443f}
+.bars dd{display:flex;align-items:center;gap:14px;font-weight:600;font-stretch:112%;font-size:clamp(1.5rem,1rem + 1.8vw,2.8rem);line-height:1.1;font-variant-numeric:tabular-nums}
+.bars dd::before{content:"";height:.62em;width:calc(var(--v)*.62%);background:#a9a9a4;border-radius:4px;transform-origin:0}
+.bars .us::before{background:#e64a10}
+.bars figcaption{grid-column:1/-1;font-size:.96rem;color:#44443f}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:10px 24px;border-radius:99px;font-weight:560;font-size:1rem;line-height:1.3;text-decoration:none;border:1px solid #fff;transition:background .3s,scale .3s var(--out)}
+.btn.a{background:#fff;color:#000}.btn.a:hover{background:#d9d9d9}.btn.b{border-color:rgb(255 255 255/.4)}.btn.b:hover{background:rgb(255 255 255/.12)}.btn:active{scale:.97}
+.act{padding:0 var(--pad) clamp(56px,7vw,120px)}.act .btns{margin:0}
+.next{display:block;text-decoration:none;border-top:1px solid var(--line);padding:clamp(40px,5vw,84px) var(--pad);transition:background .35s,color .35s}
+.next span{color:#b4b4b4;transition:color .35s}.next h2{margin-top:10px;font-size:clamp(1.9rem,1rem + 3.4vw,4.4rem)}
+.next:hover,.next:focus-visible{background:#ececea;color:#000}.next:hover span,.next:focus-visible span{color:#44443f}
+footer{display:flex;flex-wrap:wrap;gap:8px 28px;padding:28px var(--pad) 36px;border-top:1px solid var(--line);font-size:.96rem;color:#c4c4c4}
+@media (prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  h1,.lede,.facts{animation:in .9s var(--out) both}.lede{animation-delay:.1s}.facts{animation-delay:.18s}
+  .flow>li+li::after{animation:go 2.6s cubic-bezier(.5,0,.5,1) infinite both;animation-delay:calc(var(--i)*.32s)}
+  @supports ((animation-timeline:view()) and (animation-range:0% 100%)){.bars dd::before{animation:grow linear both;animation-timeline:view();animation-range:entry 20% cover 38%}}
+}
+@keyframes in{from{opacity:0;transform:translateY(26px)}}
+@keyframes grow{from{transform:scaleX(0)}}
+@keyframes go{0%{opacity:0;transform:none}8%{opacity:1}30%{opacity:1}38%,100%{opacity:0;transform:translateX(calc(clamp(30px,3.4vw,64px) - 7px))}}
+@keyframes down{0%{opacity:0;transform:none}8%{opacity:1}30%{opacity:1}38%,100%{opacity:0;transform:translateY(25px)}}
+@media (max-width:960px){
+  .links{display:none}.bar{padding-block:14px}.pill a{padding:9px 13px}
+  .flow{grid-auto-flow:row;grid-auto-columns:auto;gap:32px}
+  .flow h3{min-height:0;padding-bottom:10px}.flow ul{grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
+  .flow>li+li::before{left:24px;top:-32px;width:1px;height:32px}.flow>li+li::after{left:21px;top:-32px;margin:0;animation-name:down}
+  .txt section,.list a{grid-template-columns:minmax(0,1fr)}
+  .flow.bare>li+li::before,.flow.bare>li+li::after{top:-32px}
+}
+@media (max-width:620px){.bars figure{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="bar"><div class="pill"><a class="me" href="../../../zh/">Yu Zha</a></div>
+  <nav class="pill links" aria-label="主导航"><a href="../../../zh/#cases">项目</a><a href="../../../zh/#products">产品</a><a href="../../../zh/#writing">文章</a><a href="../../../zh/#record">经历</a><a href="../../../zh/#contact">联系</a></nav>
+  <nav class="pill" aria-label="语言"><a href="../../../notes/where-code-ends-and-model-judgment-begins-2400/" lang="en" aria-label="English">EN</a><a href="../../../de/notes/where-code-ends-and-model-judgment-begins-2400/" lang="de" aria-label="Deutsch">DE</a><a href="../../../zh/notes/where-code-ends-and-model-judgment-begins-2400/" lang="zh" aria-label="中文" aria-current="page">中文</a></nav></header>
+<main>
+<div class="top wave"><h1>代码的终点与模型判断的起点</h1><p class="lede">将稳定路径固化在代码中；将模型判断留给语义路由。</p><ul class="facts"><li>2026-12-25</li></ul></div>
+
+<section class="dia"><h2>整体结构</h2><ol class="flow bare"><li style="--i:0"><ul><li>用户请求</li></ul></li><li style="--i:1"><ul><li>类型化入口</li></ul></li><li style="--i:2"><ul><li>ClassifierNode</li></ul></li><li style="--i:3"><ul><li>确定性处理器</li><li>专业 agent</li></ul></li><li style="--i:4"><ul><li>人工审查</li></ul></li><li style="--i:5"><ul><li>恢复的工作流</li></ul></li></ol></section><article class="txt plain"><section><div><p>你的 JVM agent 包含三个必须始终按顺序执行的步骤，以及一个需要判断的环节。</p><p>负责招聘 agent 应用工程师的技术负责人应当明确，哪些边应由代码实现，哪些应由模型负责。</p><p>Google 的 ADK for Java 2.0 将这一边界具体化。其图工作流可以组合 LLM agent、Java 函数、工具和嵌套工作流。构建工作流时，该框架会验证图结构以及边与端口的兼容性。`ClassifierNode` 负责基于模型的多路路由或基于阈值的路由，而 `requestInput` 可以暂停图工作流以进行人工审查，并根据会话事件恢复执行。</p><p>我的默认做法是，将稳定的执行顺序和确定性处理器编码为图边，然后仅将模型的不确定性用于语义分类或开放式工作。我会使用的审查对象是一张路由映射表：</p><p>固定前置条件 → 图边</p><p>语义类别 → 分类器 + 经评估的阈值</p><p>可重试读取 → 有界重试节点</p><p>非幂等写入 → 独立执行边界</p><p>高影响操作 → 暂停、审查，然后恢复</p><p>如果有效路径无法在不重复实现不断变化的领域逻辑的前提下枚举出来，那么采用自由形式的协调 agent 是一个合理的替代方案。代价是可达轨迹集合会更大，因此评估必须覆盖路径选择和任务完成情况，而不能只关注最终文本。</p></div></section></article><div class="act"><div class="btns"><a class="btn a" href="https://www.linkedin.com/feed/update/urn:li:activity:7542200624268902400/">在 LinkedIn 讨论</a><a class="btn b" href="../">全部文章</a><a class="btn b" href="mailto:davidzha712@gmail.com">想聊聊这个话题？给我写信。</a></div></div>
+</main>
+<a class="next" href="../where-mcp-tool-policy-stops-0352/"><span>下一篇</span><h2>MCP 工具策略的止步之处</h2></a>
+<footer><a href="../../../zh/">首页</a><a href="../../../impressum/">网站经营者信息与隐私说明</a></footer>
+</body>
+</html>
