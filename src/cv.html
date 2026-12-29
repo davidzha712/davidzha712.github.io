@@ -50,7 +50,7 @@ h1{font-size:clamp(3.4rem,1rem + 9vw,9.4rem);font-weight:560;font-stretch:112%;l
 .side p{color:var(--dim);font-size:1rem;line-height:1.5;min-height:3em}
 .side ul{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
 .side button{font:500 .94rem/1.3 inherit;font-family:inherit;min-height:38px;padding:6px 13px;border:1px solid #9b9b95;border-radius:99px;background:none;color:#0b0b0b;cursor:pointer;transition:background .2s,color .2s,scale .16s var(--out)}
-.side button:active{scale:.97}.side [aria-pressed=true]{background:#0b0b0b;border-color:#0b0b0b;color:#fff}
+.side button:active{scale:.97}.side button:focus-visible{outline-color:#000}.side [aria-pressed=true]{background:#0b0b0b;border-color:#0b0b0b;color:#fff}
 @media (hover:hover){.side button:hover{border-color:#000;background:#dcdcd8}.side [aria-pressed=true]:hover{background:#333}}
 .job{border-top:1px solid var(--rule);padding:clamp(24px,2.6vw,40px) 0;transition:color .3s}
 .job time{color:var(--dim)}.job h3{font-size:clamp(1.35rem,1.1rem + .9vw,1.95rem);margin-top:4px}.job .org{color:var(--dim)}
@@ -112,7 +112,7 @@ h1{font-size:clamp(3.4rem,1rem + 9vw,9.4rem);font-weight:560;font-stretch:112%;l
   .top .man{right:auto;left:50%;translate:-50% 0;top:84px;bottom:auto;height:auto;width:min(66vw,300px)}
   .top::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent min(24svh,200px),#000 min(50svh,430px))}
   /* the pill names the job you are reading, so the bars need no labels here */
-  .scale{height:84px}.tick{padding-top:68px}.span.work{top:24px}.span.edu{top:46px}.span{height:18px;font-size:0;border-radius:4px}
+  .scale{height:84px}.tick{padding-top:68px}.span.work{top:24px}.span.edu{top:46px}.span{height:18px;line-height:18px;font-size:.7rem;border-radius:4px}.js .span{font-size:0}
   .head{bottom:16px}.head b{font-size:.84rem}
   .side ul{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(var(--pad)*-1);padding:4px var(--pad) 10px;scrollbar-width:none}.side li{flex:none}.side p{min-height:3em}
   h3{word-break:keep-all}

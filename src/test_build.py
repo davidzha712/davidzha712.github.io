@@ -88,6 +88,8 @@ class Build(unittest.TestCase):
             for key, body in re.findall(r'<article class="job" id="(\w+)"(.*?)</article>', t, re.S):
                 for k in re.findall(r'data-k="([^"]+)"', body): jobs.setdefault(k, []).append(key)
             seen.add((tuple(spans), tuple(sorted(map(tuple, jobs.values()))), t.count("<li>")))
+            said = [re.sub("<[^>]+>", "", x) for x in re.findall(r'<em class="num">(.*?)</em>', t)]
+            self.assertEqual(len(said), 4); self.assertEqual(len({x.split(":")[0] for x in said}), 2)
             self.assertNotIn("[[", t); self.assertNotIn("noindex", t); self.assertIn(f"{build.SITE}{path}cv/<", self.read("sitemap.xml"))
         self.assertEqual(len(seen), 1)
 

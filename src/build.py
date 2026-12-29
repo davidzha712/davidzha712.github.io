@@ -154,9 +154,9 @@ def number(code, x):
     return f"{x}".replace(".", ",") if code == "de" else f"{x}"
 def chart(code):
     """Both results of the paper on one axis from 70 to 90 percent."""
-    c = CV[code]; pct = lambda x: number(code, x) + ("\u00a0%" if code == "de" else "%"); at = lambda x: round((x - 70) * 5, 1)
-    rows = "".join(f'<div class="row"><span>{e(name)}</span><div class="track" style="--g:{round(at(us) - at(them), 1)}"><span class="diff" style="--p:{at(them)}"></span><span class="them" style="--p:{at(them)}"><em class="num">{pct(them)}</em></span>'
-        f'<span class="us" style="--p:{at(us)}"><em class="num">{pct(us)}</em></span></div><strong class="num">+{number(code, round(us - them, 1))}<small> {e(c["points"])}</small></strong></div>' for name, (us, them) in zip(c["rows"], SCORES))
+    c = CV[code]; pct = lambda x: number(code, x) + ("\u00a0%" if code == "de" else "%"); at = lambda x: round((x - 70) * 5, 1); said = lambda x: f'<span class="vh">{e(x)}: </span>'
+    rows = "".join(f'<div class="row"><span>{e(name)}</span><div class="track" style="--g:{round(at(us) - at(them), 1)}"><span class="diff" style="--p:{at(them)}"></span><span class="them" style="--p:{at(them)}"><em class="num">{said(c["them"])}{pct(them)}</em></span>'
+        f'<span class="us" style="--p:{at(us)}"><em class="num">{said(c["us"])}{pct(us)}</em></span></div><strong class="num">+{number(code, round(us - them, 1))}<small> {e(c["points"])}</small></strong></div>' for name, (us, them) in zip(c["rows"], SCORES))
     return f'<figure class="gap"><figcaption>{e(c["chart"])}</figcaption><p class="key"><span><i class="on"></i>{e(c["us"])}</span><span><i></i>{e(c["them"])}</span></p>{rows}<div class="axis num" aria-hidden="true">' + "".join(f"<span>{pct(x)}</span>" for x in (70, 80, 90)) + "</div></figure>"
 def cv(code, out):
     c, sub = CV[code], "cv/"; at = lambda x: round((x - START) / (END - START) * 100, 2); when = lambda d: at(int(d[:4]) + (int(d[5:]) - 1) / 12)

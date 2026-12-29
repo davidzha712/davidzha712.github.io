@@ -67,7 +67,7 @@ CV = {
       "Verantwortlich für Aufbau und Betrieb der unternehmensweiten [[LLM-Plattform]] auf eigener Hardware: [[Kubernetes]], [[GitOps]] und ein Gateway für Routing, Budgets und Hochverfügbarkeit.",
       "Einführung eines internen KI-Assistenten für alle Abteilungen, mit Single Sign-on, rollenbasierten Rechten und eigener Wissensbasis je Abteilung ([[RAG]]).",
       "Aufbau des zentralen Data Warehouse mit Echtzeitschicht ([[dbt]], [[Apache Airflow|Airflow]]) als einzige Datenquelle für Vertrieb, Marketing und Logistik.",
-      "Anbindung der [[Marketingdaten]] aller Kanäle und Märkte, dazu [[Dashboards]] für das Management und den laufenden Betrieb.",
+      "Anbindung der [[Marketingdaten]] aller Kanäle und Märkte, dazu [[Dashboards]] für das Management und operative Live-Ansichten.",
       "Täglicher automatischer Abgleich der [[Marketingdaten]] mit den Zahlen der Werbeplattformen. In den geprüften vollen Monaten wichen die Werbeausgaben um 0,000 % ab, die Impressionen stimmten exakt überein.",
       "Aufbau von Monitoring, Freigabeprüfungen vor dem Deployment und KI-Automatisierung, zum Beispiel [[Computer Vision]] zur Qualitätsprüfung von Produktbildern."]),
     ("Beratung", "April bis Dezember 2025", "Senior Forward Deployed Software Engineer (AI Development)", "KI-Beratung bei Köln", [
