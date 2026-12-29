@@ -13,7 +13,7 @@ PHONE = ""  # optional
 L = {
 "en": dict(path="", name="English", stop="Pause motion", short="EN",
   title="Yu Zha, Senior AI & Data Platform Architect", desc="Yu Zha is a Senior AI & Data Platform Architect in Germany. He designs AI platforms, data and BI platforms, and web applications, and builds them end to end.",
-  skip="Skip to work", nav="Main", langs="Language", n1="Work", n2="About", start="Where to start", o1="Who I am and how I got here.", o2="Short notes on decisions and their price.", o3="Two products of my own, Dolmo and SellMate AI.", open="Menu", n3="Contact",
+  skip="Skip to work", nav="Main", langs="Language", n1="Work", n2="About", start="Where to start", o1="Who I am and how I got here.", o2="Short notes on decisions and their price.", o3="What I did, when, and with which skills.", open="Menu", n3="Contact",
   h1a="Systems that", h1b="still work on Monday.", who="Yu Zha, Senior AI & Data Platform Architect.", sub="I design AI platforms, data warehouses and web applications, then build them and keep them running.",
   cta="See the work", cta2="Write to me",
   f1="LLM platform on company-owned hardware", f2="Central data warehouse for sales, marketing and logistics", f3="Web applications from the API to the interface",
@@ -30,11 +30,11 @@ L = {
   e5="First machine learning work, from image processing", c5="Beijing University of Technology. Gait recognition with a depth camera, published at an IEEE conference",
   pub="Research and degrees", p1="First author, CIB W78, Marrakesh", p2="IEEE ICCC, Chengdu", d1="M.Sc. Applied Computer Science", u1="Ruhr University Bochum", d2="B.Sc. Internet of Things Engineering", u2="Beijing University of Technology",
   n4='Writing', wr='Notes from the work', wrm='More on LinkedIn', 
-  n5="Products", cs="Case studies", csp="What the problem was, what I decided and what I left out.", more="Read the case study", pr="My products", pd="Translated subtitles over any call, film or lecture. Publicly available for Macs with Apple silicon.", ps="Photos from the phone become a drafted marketplace listing, which a browser extension fills in. You check it before it goes live.", pa="Read more", pb="Visit sellmate.store", ad="Dolmo caption panel translating a German sentence into Chinese", asm="SellMate AI browser extension next to its product promise",
+  cs="Case studies", csp="What the problem was, what I decided and what I left out.", more="Read the case study",
   end="Let’s talk systems.", leg="Legal notice and privacy"),
 "de": dict(path="de/", name="Deutsch", stop="Animation anhalten", short="DE",
   title="Yu Zha, Senior AI & Data Platform Architect", desc="Yu Zha ist Senior AI & Data Platform Architect in Deutschland. Er entwirft KI-Plattformen, Daten- und BI-Plattformen sowie Webanwendungen und setzt sie durchgängig um.",
-  skip="Direkt zu den Projekten", nav="Hauptnavigation", langs="Sprache", n1="Projekte", n2="Über mich", start="Einstieg", o1="Wer ich bin und wie ich hierher kam.", o2="Kurze Notizen über Entscheidungen und ihren Preis.", o3="Zwei eigene Produkte: Dolmo und SellMate AI.", open="Menü", n3="Kontakt",
+  skip="Direkt zu den Projekten", nav="Hauptnavigation", langs="Sprache", n1="Projekte", n2="Über mich", start="Einstieg", o1="Wer ich bin und wie ich hierher kam.", o2="Kurze Notizen über Entscheidungen und ihren Preis.", o3="Was ich wann gemacht habe und mit welchen Kenntnissen.", open="Menü", n3="Kontakt",
   h1a="Systeme, die", h1b="montags noch laufen.", who="Yu Zha, Senior AI & Data Platform Architect.", sub="Ich entwerfe KI-Plattformen, Data Warehouses und Webanwendungen, baue sie und halte sie am Laufen.",
   cta="Projekte ansehen", cta2="Schreiben Sie mir",
   f1="LLM-Plattform auf eigener Hardware", f2="Zentrales Data Warehouse für Vertrieb, Marketing und Logistik", f3="Webanwendungen von der API bis zur Oberfläche",
@@ -51,11 +51,11 @@ L = {
   e5="Einstieg ins maschinelle Lernen über die Bildverarbeitung", c5="Beijing University of Technology. Gangerkennung mit einer Tiefenkamera, veröffentlicht auf einer IEEE-Konferenz",
   pub="Forschung und Studium", p1="Erstautor, CIB W78, Marrakesch", p2="IEEE ICCC, Chengdu", d1="M.Sc. Angewandte Informatik", u1="Ruhr-Universität Bochum", d2="B.Sc. Internet of Things Engineering", u2="Beijing University of Technology",
   n4='Texte', wr='Notizen aus der Praxis', wrm='Mehr auf LinkedIn', 
-  n5="Produkte", cs="Fallstudien", csp="Was das Problem war, wie ich entschieden und was ich weggelassen habe.", more="Fallstudie lesen", pr="Meine Produkte", pd="Übersetzte Untertitel über jedem Anruf, Film oder Vortrag. Öffentlich verfügbar für Macs mit Apple-Chip.", ps="Aus Handyfotos entsteht ein Entwurf für eine Marktplatz-Anzeige, den eine Browser-Erweiterung einträgt. Vor dem Veröffentlichen prüfen Sie ihn.", pa="Mehr dazu", pb="sellmate.store öffnen", ad="Untertitel-Fenster von Dolmo übersetzt einen deutschen Satz ins Chinesische", asm="Browser-Erweiterung von SellMate AI neben dem Produktversprechen",
+  cs="Fallstudien", csp="Was das Problem war, wie ich entschieden und was ich weggelassen habe.", more="Fallstudie lesen",
   end="Sprechen wir über Systeme.", leg="Impressum und Datenschutz"),
 "zh": dict(path="zh/", name="中文", stop="暂停动效", short="中文",
   title="Yu Zha，高级 AI 与数据平台架构师", desc="Yu Zha，常驻德国的高级 AI 与数据平台架构师，设计并落地 AI 平台、数据与 BI 平台和 Web 应用。",
-  skip="跳到项目", nav="主导航", langs="语言", n1="项目", n2="关于我", start="从这里开始", o1="我是谁，怎么走到今天。", o2="短笔记：每个决定，和它的代价。", o3="我自己做的两个产品：Dolmo 和 SellMate AI。", open="菜单", n3="联系",
+  skip="跳到项目", nav="主导航", langs="语言", n1="项目", n2="关于我", start="从这里开始", o1="我是谁，怎么走到今天。", o2="短笔记：每个决定，和它的代价。", o3="什么时候做过什么，用了哪些技能。", open="菜单", n3="联系",
   h1a="到了周一早上，", h1b="系统依然在运行。", who="Yu Zha，高级 AI 与数据平台架构师。", sub="我设计 AI 平台、数据仓库和 Web 应用，亲手建成，并让它们稳定运行。",
   cta="看项目", cta2="给我写信",
   f1="跑在自有硬件上的企业大模型平台", f2="覆盖销售、市场和物流的中央数据仓库", f3="从 API 到界面的完整 Web 应用",
@@ -72,7 +72,7 @@ L = {
   e5="从图像处理开始做机器学习", c5="北京工业大学。用深度相机识别人的步态，论文发表在 IEEE 会议上",
   pub="研究与学历", p1="第一作者，CIB W78，马拉喀什", p2="IEEE ICCC，成都", d1="应用计算机科学硕士", u1="波鸿鲁尔大学", d2="物联网工程学士", u2="北京工业大学",
   n4='文章', wr='实践笔记', wrm='在 LinkedIn 查看更多', 
-  n5="产品", cs="架构案例", csp="当时的问题是什么，我怎么决定，又放弃了什么。", more="阅读案例", pr="我的产品", pd="给通话、电影或课程叠加翻译字幕。已公开发布 Apple 芯片 Mac 版。", ps="用手机拍照，AI 起草交易平台的商品信息，再由浏览器插件填好，发布前由你确认。", pa="了解更多", pb="访问 sellmate.store", ad="Dolmo 字幕面板把一句德语翻译成中文", asm="SellMate AI 浏览器插件与产品介绍",
+  cs="架构案例", csp="当时的问题是什么，我怎么决定，又放弃了什么。", more="阅读案例",
   end="聊聊你的系统。", leg="网站经营者信息与隐私说明"),
 }
 e = html.escape
@@ -89,10 +89,10 @@ def ld(obj):
     return '<script type="application/ld+json">' + json.dumps(obj, ensure_ascii=False).replace("<", "\\u003c") + "</script>"
 PERSON = {"@type": "Person", "@id": SITE + "#me", "name": "Yu Zha", "url": SITE, "sameAs": ["https://www.linkedin.com/in/yuzha", "https://github.com/davidzha712"]}
 def common(code, sub):
-    """Links that depend on language and depth. sub is "" for the home page or e.g. "work/dolmo/"."""
+    """Links that depend on language and depth. sub is "" for the home page or e.g. "work/email-classification/"."""
     d = L[code]; root = "../" * (d["path"] + sub).count("/")
     top = "" if not sub else root + d["path"] or "./"; here = lambda s: ' aria-current="page"' if s == sub else ""
-    links = [(top + "#cases", d["n1"], ""), (top + "#products", d["n5"], "")] + [(top + s, name, here(s)) for s, name in (("notes/", d["n4"]), ("about/", d["n2"]), ("cv/", CV[code]["nav"]))] + [(top + "#contact", d["n3"], "")]
+    links = [(top + "#cases", d["n1"], "")] + [(top + s, name, here(s)) for s, name in (("notes/", d["n4"]), ("about/", d["n2"]), ("cv/", CV[code]["nav"]))] + [(top + "#contact", d["n3"], "")]
     menu = f'<nav class="menu" aria-label="{e(d["nav"])}"><button class="pill" type="button" popovertarget="menu">{e(d["open"])}</button><div class="pill links" id="menu" popover onclick="event.target.closest(\'a\')&&this.hidePopover()">' + "".join(f'<a href="{u}"{cur}>{e(name)}</a>' for u, name, cur in links) + "</div></nav>"
     return {k: e(x) for k, x in d.items()} | dict(menu=menu, navcss=(SRC / "nav.css").read_text(), lang=LANG.get(code, code), root=root, home=(root + d["path"]) or "./", mail=MAIL, site=SITE, url=SITE + d["path"] + sub, ld="", feed=f'{SITE}{d["path"]}notes/feed.xml',
         alts="\n".join(f'<link rel="alternate" hreflang="{LANG.get(c, c)}" href="{SITE}{x["path"]}{sub}">' for c, x in L.items()) + f'\n<link rel="alternate" hreflang="x-default" href="{SITE}{sub}">',
@@ -107,7 +107,7 @@ def home(code, out):
     v["cases"] = "".join(f'<li><a href="work/{p["slug"]}/"><h3>{e(p[code]["t"])}</h3><p>{e(p[code]["d"])}</p></a></li>' for p in PAGES if p["kind"] == "work")
     notes = [p for p in PAGES if p["kind"] == "notes"]
     v["cards"] = "".join(f'<li><a class="card" href="notes/{p["slug"]}/"><img src="{v["root"]}{p["img"]}" width="1200" height="800" loading="lazy" alt=""><h3>{e(p[code]["t"])}</h3><p>{e(p[code]["d"])}</p></a></li>' for p in notes if "img" in p)
-    v["latest"] = rows(code, [p for p in notes if "img" not in p][:3], "notes/", "h3"); v["all"] = e(UI[code]["all"]); v["full"] = e(CV[code]["full"])
+    v["latest"] = rows(code, [p for p in notes if "img" not in p][:3], "notes/", "h3"); v["all"] = e(UI[code]["all"]); v["full"] = e(CV[code]["full"]); v["cvnav"] = e(CV[code]["nav"])
     return write(out / L[code]["path"] / "index.html", fill("template.html", v))
 def rows(code, pages, base, tag):
     return "".join(f'<li><a href="{base}{p["slug"]}/"><time datetime="{p["date"]}">{p["date"]}</time><{tag}>{e(p[code]["t"])}</{tag}><p>{e(p[code]["d"])}</p></a></li>' for p in pages)

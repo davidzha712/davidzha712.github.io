@@ -11,8 +11,7 @@ ABOUT = {
       "I take apart questions that look like one. Who gets in, how much they may use and who goes next are three rules on a shared platform.",
       "I say what I left out. Every choice has a price, and whoever runs the system later should know it."]),
     ("What I work on now", [
-      "Language models on hardware the company owns, a warehouse that aims for one definition per number, and the interfaces on top.",
-      "I also build two products of my own. Dolmo puts translated subtitles over calls, films and lectures. SellMate AI turns photos from the phone into a drafted marketplace listing."]),
+      "Language models on hardware the company owns, a warehouse that aims for one definition per number, and the interfaces on top."]),
     ("Languages", ["Chinese is my native language. I speak English and German at level C1."]),
   ]),
 "de": dict(t="Von der Forschung zu Systemen, die genutzt werden", d="Ich bin Yu Zha und arbeite als Architekt für KI- und Datenplattformen in Deutschland. Ich entwerfe Systeme, baue sie und halte sie am Laufen.",
@@ -26,8 +25,7 @@ ABOUT = {
       "Ich zerlege Fragen, die wie eine einzige aussehen. Wer Zugang bekommt, wie viel jemand nutzen darf und wer als Nächstes dran ist, sind auf einer gemeinsamen Plattform drei Regeln.",
       "Ich sage, was ich weggelassen habe. Jede Entscheidung hat ihren Preis, und wer das System später betreibt, sollte ihn kennen."]),
     ("Woran ich gerade arbeite", [
-      "An Sprachmodellen auf Hardware, die dem Unternehmen gehört, an einem Warehouse mit dem Ziel einer Definition je Zahl und an den Oberflächen darüber.",
-      "Außerdem baue ich zwei eigene Produkte. Dolmo legt übersetzte Untertitel über Anrufe, Filme und Vorträge. SellMate AI macht aus Handyfotos den Entwurf einer Marktplatz-Anzeige."]),
+      "An Sprachmodellen auf Hardware, die dem Unternehmen gehört, an einem Warehouse mit dem Ziel einer Definition je Zahl und an den Oberflächen darüber."]),
     ("Sprachen", ["Chinesisch ist meine Muttersprache. Englisch und Deutsch spreche ich auf Niveau C1."]),
   ]),
 "zh": dict(t="从研究，到真正有人用的系统", d="我是 Yu Zha，在德国做 AI 与数据平台架构。我设计系统，亲手建成，并让它们稳定运行。",
@@ -41,8 +39,7 @@ ABOUT = {
       "把看起来是一个的问题拆开。在共享平台上，谁能进来、能用多少、下一个轮到谁，是三条不同的规则。",
       "说清楚我放弃了什么。每个选择都有代价，以后维护系统的人应该知道。"]),
     ("我现在在做什么", [
-      "跑在企业自有硬件上的大模型，以“每个数字只有一种定义”为目标的数据仓库，以及建立在它们之上的界面。",
-      "我也在做两个自己的产品。Dolmo 给通话、电影和课程叠加翻译字幕。SellMate AI 把手机照片变成交易平台的商品信息草稿。"]),
+      "跑在企业自有硬件上的大模型，以“每个数字只有一种定义”为目标的数据仓库，以及建立在它们之上的界面。"]),
     ("语言", ["中文是我的母语，英语和德语均为 C1 水平。"]),
   ]),
 }
