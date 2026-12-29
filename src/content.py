@@ -1,6 +1,6 @@
 """Case studies and articles. One entry per page; a node starting with * is highlighted in the diagram.
 
-Every claim comes from the CV, the CIB W78 paper, the public Dolmo release or an already published LinkedIn post.
+Every claim comes from the CV, the CIB W78 paper or an already published LinkedIn post.
 Employers stay anonymous. No internal figures, names or addresses."""
 
 import json, pathlib, re
@@ -90,29 +90,6 @@ zh=dict(t="连附件一起读懂的建筑行业邮件分类", d="模型会读正
    ("把附件变成文字", ["图片由 BLIP 生成描述，扫描件由 LayoutLM 识别，可读的 PDF 直接提取文字。之后只用一个文本模型处理全部内容。", "长邮件会切成互相重叠的片段，避免句子在切口处丢失。"]),
    ("先定主类，再看细分", ["有的类别样本很多，有的很少。分类器先确定主类，再只在它的子类里选择，每一步要做的判断都变小了。"]),
    ("结果", ["每封邮件取 600 token 时，模型在两个层级上都超过了市面上的商业产品。取 1600 token 时，主类准确率升到 92.3%。", "600 token 时，正确主类有 97.7% 的概率出现在前三个建议里，员工从很短的列表里选就行。模型后来成为一个内部应用的一部分。我是论文第一作者，合作者来自大学和企业。"])])),
-
-dict(slug="dolmo", kind="work", link=("https://github.com/davidzha712/dolmo-releases/releases/latest", dict(en="Download for macOS", de="Für macOS laden", zh="下载 macOS 版")),
-en=dict(t="Live translation that stays readable", d="Dolmo puts translated subtitles on top of any call, film or lecture.",
-  facts=["Own product", "Since 2026", "Public release for macOS"],
-  lanes=[("Sound", ["System audio", "Microphone, if chosen"]), ("Dolmo", ["Recognition", "Translation", "*Stable subtitles"]), ("Screen", ["Floating subtitles", "Export"])],
-  body=[("The problem", ["Speech arrives continuously and corrects itself. A translation that is late is useless in a conversation, and one that keeps jumping is unreadable."]),
-   ("Drafts may change, finished lines may not", ["While someone is speaking, the subtitle is a preview and can be replaced. Once a sentence is final, it stays as it is."]),
-   ("The same behaviour on every device", ["Subtitles should behave the same on a computer and on a phone. The rules for that live in one place instead of being rewritten for each system."]),
-   ("Where it stands", ["The public version runs on Macs with Apple silicon. Windows and Android are in development."])]),
-de=dict(t="Live-Übersetzung, die lesbar bleibt", d="Dolmo legt übersetzte Untertitel über jeden Anruf, Film oder Vortrag.",
-  facts=["Eigenes Produkt", "Seit 2026", "Öffentliche Version für macOS"],
-  lanes=[("Ton", ["Systemton", "Mikrofon, falls gewählt"]), ("Dolmo", ["Erkennung", "Übersetzung", "*Stabile Untertitel"]), ("Bildschirm", ["Schwebende Untertitel", "Export"])],
-  body=[("Die Ausgangslage", ["Sprache kommt fortlaufend an und korrigiert sich selbst. Eine verspätete Übersetzung nützt im Gespräch nichts, und eine, die ständig springt, kann niemand lesen."]),
-   ("Entwürfe dürfen sich ändern, fertige Zeilen nicht", ["Solange jemand spricht, ist der Untertitel eine Vorschau und darf ersetzt werden. Ist ein Satz fertig, bleibt er, wie er ist."]),
-   ("Auf jedem Gerät dasselbe Verhalten", ["Untertitel sollen sich auf dem Computer und auf dem Handy gleich verhalten. Die Regeln dafür liegen an einer Stelle und werden nicht für jedes System neu geschrieben."]),
-   ("Der Stand heute", ["Die öffentliche Version läuft auf Macs mit Apple-Chip. Windows und Android sind in Entwicklung."])]),
-zh=dict(t="读得舒服的实时翻译", d="Dolmo 给任何通话、电影或课程叠加翻译字幕。",
-  facts=["自有产品", "2026 年至今", "已公开发布 macOS 版"],
-  lanes=[("声音", ["系统声音", "麦克风（可选）"]), ("Dolmo", ["语音识别", "翻译", "*稳定的字幕"]), ("屏幕", ["悬浮字幕", "导出"])],
-  body=[("要解决的问题", ["语音是连续到来的，还会不断自我修正。翻译晚了，对话里就用不上；字幕一直跳动，又没法读。"]),
-   ("草稿可以改，定稿不能动", ["说话过程中，字幕只是预览，可以被替换。一句话定稿之后，就不再改动。"]),
-   ("每台设备上表现一致", ["字幕在电脑和手机上应该表现一致。决定字幕行为的规则只写一份，不为每个系统各写一遍。"]),
-   ("现状", ["公开版本支持 Apple 芯片的 Mac，Windows 和 Android 版正在开发。"])])),
 
 dict(slug="fair-queues", kind="notes", img="n1.webp", date="2026-11-13", link=(LI + "7526927432474509312/", dict(en="Discuss on LinkedIn", de="Auf LinkedIn diskutieren", zh="在 LinkedIn 讨论")),
 en=dict(t="Fair queues are part of the platform", d="One heavy user should never turn a shared LLM gateway into a waiting room for everyone else.",

@@ -95,15 +95,15 @@ class Build(unittest.TestCase):
 
     def test_every_page_reaches_every_section(self):
         for path in LANGS.values():
-            for page in ("", "notes/", "about/", "cv/", "work/dolmo/"):
+            for page in ("", "notes/", "about/", "cv/", "work/email-classification/"):
                 nav = re.search(r'<nav class="menu".*?</nav>', self.read(path + page + "index.html"), re.S)[0]
                 self.assertIn('popovertarget="menu"', nav)
-                links = re.findall(r'href="([^"]*)"', nav); self.assertEqual(len(links), 6)
+                links = re.findall(r'href="([^"]*)"', nav); self.assertEqual(len(links), 5)
                 for u in links:
                     file, _, anchor = u.partition("#"); target = (self.root / path / page / file).resolve()
                     text = (target / "index.html").read_text(); self.assertTrue(not anchor or f'id="{anchor}"' in text, u)
             doors = re.search(r'<nav class="doors".*?</nav>', self.read(path + "index.html"), re.S)[0]
-            self.assertEqual(re.findall(r'href="([^"]*)"', doors), ["about/", "notes/", "#products"])
+            self.assertEqual(re.findall(r'href="([^"]*)"', doors), ["about/", "notes/", "cv/"])
 
     def test_no_link_leads_to_a_missing_page(self):
         for f in self.root.rglob("*.html"):
