@@ -1,0 +1,113 @@
+{
+ "slug": "reconnect-to-a-running-document-review-3968",
+ "url": "https://www.linkedin.com/feed/update/urn:li:activity:7543680360946003968/",
+ "date": "2026-12-29",
+ "en": {
+  "t": "Reconnect to a Running Document Review",
+  "d": "Keep the same run ID on reload; stream only if partial findings matter.",
+  "lanes": [
+   [
+    "",
+    [
+     "Page reload"
+    ]
+   ],
+   [
+    "",
+    [
+     "Look up existing run ID"
+    ]
+   ],
+   [
+    "",
+    [
+     "Resume findings stream",
+     "Poll for status and result"
+    ]
+   ]
+  ],
+  "body": [
+   [
+    "",
+    [
+     "When a user reloads the page while an AI document review is running, I would have the browser reattach to the existing job. Resending the original request can start another model run for the same document.",
+     "Vercel's AI SDK 7 gives this design two pieces. WorkflowAgent persists execution state between steps. The resumable streaming guide shows a separate API route that takes a run ID and can read from a specified chunk position. One route starts the work; the other reads what that run has produced.",
+     "I would stream progress if users need to inspect partial findings before the review finishes. If they only need the finished report, I would keep the durable job and poll for status and the final result instead. That avoids rebuilding a partial view from stream chunks, but users see updates on the polling interval and get no partial findings.",
+     "The release check I would give a full-stack team: reload mid-review and inspect the network requests. The page should read the same run ID without issuing another start request. In streaming mode, check that the findings rendered after reconnect have no gaps or duplicate entries."
+    ]
+   ]
+  ]
+ },
+ "de": {
+  "t": "Erneut mit einem laufenden Dokumentenreview verbinden",
+  "d": "Beim Neuladen dieselbe run ID beibehalten; nur streamen, wenn Teilergebnisse relevant sind.",
+  "lanes": [
+   [
+    "",
+    [
+     "Seite neu laden"
+    ]
+   ],
+   [
+    "",
+    [
+     "Vorhandene run ID nachschlagen"
+    ]
+   ],
+   [
+    "",
+    [
+     "Stream der Teilergebnisse fortsetzen",
+     "Status und Ergebnis per Polling abfragen"
+    ]
+   ]
+  ],
+  "body": [
+   [
+    "",
+    [
+     "Wenn ein Benutzer die Seite neu lädt, während ein AI-Dokumentenreview läuft, würde ich den Browser wieder an den bestehenden Job anbinden. Ein erneutes Senden der ursprünglichen Anfrage kann einen weiteren Modelllauf für dasselbe Dokument starten.",
+     "Vercel's AI SDK 7 bietet diesem Design zwei Bausteine. WorkflowAgent persistiert den Ausführungsstatus zwischen den Schritten. Der Leitfaden für fortsetzbares Streaming zeigt eine separate API-Route, die eine run ID entgegennimmt und ab einer angegebenen Chunk-Position lesen kann. Eine Route startet die Arbeit, die andere liest das, was dieser Run erzeugt hat.",
+     "Ich würde den Fortschritt streamen, wenn Benutzer die Teilergebnisse prüfen müssen, bevor das Review abgeschlossen ist. Benötigen sie nur den fertigen Bericht, würde ich stattdessen den langlebigen Job beibehalten und Status und Endergebnis per Polling abfragen. Dadurch wird keine Teilansicht aus Stream-Chunks neu aufgebaut, die Benutzer sehen jedoch Updates im Polling-Intervall und erhalten keine Teilergebnisse.",
+     "Die Release-Prüfung, die ich einem Full-Stack-Team geben würde: Mitten im Review neu laden und die Netzwerkanfragen prüfen. Die Seite sollte dieselbe run ID lesen, ohne eine weitere Startanfrage zu senden. Im Streaming-Modus sollte geprüft werden, dass die nach dem Wiederverbinden dargestellten Ergebnisse keine Lücken oder doppelten Einträge aufweisen."
+    ]
+   ]
+  ]
+ },
+ "zh": {
+  "t": "重新连接到正在运行的文档审查",
+  "d": "重新加载时保持使用同一个 run ID；仅当部分审查结果有意义时才使用流式传输。",
+  "lanes": [
+   [
+    "",
+    [
+     "页面重新加载"
+    ]
+   ],
+   [
+    "",
+    [
+     "查找现有的 run ID"
+    ]
+   ],
+   [
+    "",
+    [
+     "恢复结果流",
+     "轮询状态和结果"
+    ]
+   ]
+  ],
+  "body": [
+   [
+    "",
+    [
+     "当用户在 AI 文档审查运行期间重新加载页面时，我会让浏览器重新连接到现有任务。重新发送原始请求可能会针对同一份文档启动另一次模型运行。",
+     "Vercel 的 AI SDK 7 为此设计提供了两项能力。WorkflowAgent 在各个步骤之间持久化执行状态。可恢复流式传输指南展示了一条独立的 API 路由，该路由接收 run ID，并可从指定的分块位置读取数据。一条路由启动工作，另一条路由读取该次运行已产生的内容。",
+     "如果用户需要在审查完成前查看部分结果，我会流式传输进度。如果用户只需要最终报告，我会保留持久化任务，改为轮询状态和最终结果。这样可以避免根据流式分块重新构建部分视图，但用户只能按照轮询间隔看到更新，并且无法获得部分审查结果。",
+     "我会给全栈团队做的一项发布前检查是：在审查中途重新加载页面并检查网络请求。页面应读取同一个 run ID，而不应再次发出启动请求。在流式模式下，应检查重新连接后渲染的审查结果不存在缺失或重复条目。"
+    ]
+   ]
+  ]
+ }
+}
