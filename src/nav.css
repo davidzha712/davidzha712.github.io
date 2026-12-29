@@ -1,0 +1,18 @@
+/* navigation shared by all pages: a row on wide screens, a native popover behind one button on narrow ones */
+.menu{display:flex}.menu button{font:inherit;font-size:14.5px;color:#fff;padding:11px 17px;cursor:pointer;display:none}
+.links[popover]{position:static;inset:auto;margin:0;width:auto;height:auto;overflow:visible;color:inherit;display:flex}
+@media (max-width:1020px){
+  /* browsers without popover: the links stay visible in a second row */
+  .bar{flex-wrap:wrap}.menu{order:3;flex:1 0 100%;min-width:0}.links[popover]{overflow-x:auto}
+  @supports selector(:popover-open){
+  .bar{flex-wrap:nowrap}.menu{order:0;flex:none}
+  .menu button{display:block}
+  .links[popover]{display:none}
+  .links[popover]:popover-open{display:grid;position:fixed;inset:72px var(--pad) auto;padding:10px;border-radius:22px;background:rgb(14 14 14/.97);max-height:calc(100dvh - 92px);overflow:auto}
+  .links[popover]:popover-open a{padding:13px 16px;font-size:17px}
+  }
+}
+.bar a,.menu button{white-space:nowrap}
+@media (max-width:480px){.bar{gap:6px}.bar .pill a{padding-inline:9px}.bar .links a{padding-inline:16px}.menu button{padding-inline:12px}}
+/* phones: content that scrolls under the bar is blurred instead of showing between the buttons */
+@media (max-width:820px){.bar::before{content:"";position:absolute;inset:0 0 -12px;z-index:-1;pointer-events:none;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);-webkit-mask:linear-gradient(#000 70%,transparent);mask:linear-gradient(#000 70%,transparent)}}

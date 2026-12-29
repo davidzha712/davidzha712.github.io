@@ -1,0 +1,167 @@
+{
+ "slug": "a-cheap-screen-before-serious-evaluation-0897",
+ "url": "https://www.linkedin.com/feed/update/urn:li:activity:7528014499971280897/",
+ "date": "2026-11-16",
+ "en": {
+  "t": "A Cheap Screen Before Serious Evaluation",
+  "d": "Use a cheap broad screen to focus rigorous evaluation, not to replace it.",
+  "lanes": [
+   [
+    "",
+    [
+     "Fixed Evaluation Input"
+    ]
+   ],
+   [
+    "",
+    [
+     "17-Model Cost Screen"
+    ]
+   ],
+   [
+    "",
+    [
+     "Usage and Cost Record"
+    ]
+   ],
+   [
+    "",
+    [
+     "Candidate Shortlist"
+    ]
+   ],
+   [
+    "",
+    [
+     "Task-Specific Evaluation"
+    ]
+   ],
+   [
+    "",
+    [
+     "Model Decision"
+    ]
+   ]
+  ],
+  "body": [
+   [
+    "",
+    [
+     "Before committing to a model for an agent workflow, I prefer to buy a cheap map of the option space.",
+     "For one model cost benchmark, I compared 17 models via OpenRouter. The entire first pass cost $0.097, and I used it as a screen before choosing one.",
+     "I would not treat the cheapest response as the winner. A broad pass can make cost visible early and replace abstract debate about model reputation with comparable outputs and request-level usage records. OpenRouter's usage accounting exposes token counts and charged cost per response, so those records can be captured directly rather than reconstructed from price tables.",
+     "I would not infer production fitness from that screen. For a production choice, I would still test task quality, repeatability, latency under load, provider availability, and failure recovery. I would use the cheap pass to narrow the candidates, then spend the serious evaluation budget on a smaller set with task-specific acceptance criteria.",
+     "There is also a boundary: if prompts, tool calls, or output lengths differ between runs, the cost comparison becomes confounded. I would lock the evaluation input and capture model, usage, cost, and raw output together. The first pass should make the next experiment more disciplined, not pretend to be the final decision."
+    ]
+   ]
+  ]
+ },
+ "de": {
+  "t": "Eine kostengünstige Sichtung vor der fundierten Evaluation",
+  "d": "Nutzen Sie eine kostengünstige, breit angelegte Sichtung, um die fundierte Evaluation zu fokussieren, nicht um sie zu ersetzen.",
+  "lanes": [
+   [
+    "",
+    [
+     "Festgelegte Evaluationseingabe"
+    ]
+   ],
+   [
+    "",
+    [
+     "Kostensichtung mit 17 Modellen"
+    ]
+   ],
+   [
+    "",
+    [
+     "Nutzungs- und Kostenprotokoll"
+    ]
+   ],
+   [
+    "",
+    [
+     "Kandidatenvorauswahl"
+    ]
+   ],
+   [
+    "",
+    [
+     "Aufgabenspezifische Evaluation"
+    ]
+   ],
+   [
+    "",
+    [
+     "Modellentscheidung"
+    ]
+   ]
+  ],
+  "body": [
+   [
+    "",
+    [
+     "Bevor ich mich für ein Modell für einen Agenten-Workflow entscheide, verschaffe ich mir vorzugsweise kostengünstig einen Überblick über den Lösungsraum.",
+     "Für einen Modellkostenvergleich habe ich 17 Modelle über OpenRouter verglichen. Der gesamte erste Durchlauf kostete 0,097 $, und ich nutzte ihn als Sichtung, bevor ich ein Modell auswählte.",
+     "Ich würde die günstigste Antwort nicht als Sieger betrachten. Ein breit angelegter Durchlauf kann Kosten früh sichtbar machen und abstrakte Debatten über den Ruf von Modellen durch vergleichbare Ausgaben und Nutzungsprotokolle auf Anfrageebene ersetzen. Die Nutzungsabrechnung von OpenRouter weist Tokenanzahl und berechnete Kosten pro Antwort aus, sodass sich diese Datensätze direkt erfassen lassen, statt sie anhand von Preistabellen zu rekonstruieren.",
+     "Aus dieser Sichtung würde ich nicht auf die Produktionseignung schließen. Für eine Produktionsentscheidung würde ich weiterhin Aufgabenqualität, Wiederholbarkeit, Latenz unter Last, Verfügbarkeit des Anbieters und Wiederherstellung nach Fehlern prüfen. Ich würde den kostengünstigen Durchlauf nutzen, um die Kandidatenauswahl einzugrenzen, und anschließend das Budget für die fundierte Evaluation auf eine kleinere Gruppe mit aufgabenspezifischen Akzeptanzkriterien verwenden.",
+     "Es gibt zudem eine Grenze: Wenn sich Prompts, Tool-Aufrufe oder Ausgabelängen zwischen den Durchläufen unterscheiden, wird der Kostenvergleich durch Störfaktoren verzerrt. Ich würde die Evaluationseingabe festschreiben und Modell, Nutzung, Kosten und Rohausgabe gemeinsam erfassen. Der erste Durchlauf sollte das nächste Experiment methodischer machen und nicht vorgeben, die endgültige Entscheidung zu sein."
+    ]
+   ]
+  ]
+ },
+ "zh": {
+  "t": "正式评估前的低成本筛选",
+  "d": "使用低成本的广泛筛选来聚焦严格评估，而不是取代它。",
+  "lanes": [
+   [
+    "",
+    [
+     "固定的评估输入"
+    ]
+   ],
+   [
+    "",
+    [
+     "17 个模型的成本筛选"
+    ]
+   ],
+   [
+    "",
+    [
+     "用量和成本记录"
+    ]
+   ],
+   [
+    "",
+    [
+     "候选模型短名单"
+    ]
+   ],
+   [
+    "",
+    [
+     "特定任务评估"
+    ]
+   ],
+   [
+    "",
+    [
+     "模型决策"
+    ]
+   ]
+  ],
+  "body": [
+   [
+    "",
+    [
+     "在决定为智能体工作流采用某个模型之前，我倾向于先用较低的成本了解选项空间的全貌。",
+     "在一次模型成本基准测试中，我通过 OpenRouter 比较了 17 个模型。整个第一轮测试的成本为 $0.097，我把它作为选定模型前的一轮筛选。",
+     "我不会把成本最低的响应视为胜出者。广泛测试可以尽早明确成本，并以可比较的输出和请求级用量记录取代关于模型声誉的抽象争论。OpenRouter 的用量核算会公开每个响应的 token 数量和实际收取的费用，因此可以直接获取这些记录，而无须根据价格表重新推算。",
+     "我不会根据这轮筛选推断模型是否适合生产环境。对于生产环境中的选择，我仍会测试任务质量、可重复性、负载下的延迟、提供商可用性和故障恢复能力。我会利用低成本的第一轮测试缩小候选范围，然后针对数量更少的一组模型，按照特定任务的验收标准投入正式评估预算。",
+     "这里还有一个边界条件：如果各次运行之间的 prompt、工具调用或输出长度不同，成本比较就会受到混杂因素影响。我会锁定评估输入，并一并记录模型、用量、成本和原始输出。第一轮测试应当让下一次实验更加严谨，而不是佯装为最终决策。"
+    ]
+   ]
+  ]
+ }
+}

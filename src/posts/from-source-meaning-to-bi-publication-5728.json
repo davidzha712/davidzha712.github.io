@@ -1,0 +1,179 @@
+{
+ "slug": "from-source-meaning-to-bi-publication-5728",
+ "url": "https://www.linkedin.com/feed/update/urn:li:activity:7534212821811785728/",
+ "date": "2026-12-03",
+ "en": {
+  "t": "From Source Meaning to BI Publication",
+  "d": "Keep source meaning explicit until tests approve downstream BI publication.",
+  "lanes": [
+   [
+    "",
+    [
+     "Source-Specific Meaning"
+    ]
+   ],
+   [
+    "",
+    [
+     "Declared Contract"
+    ]
+   ],
+   [
+    "",
+    [
+     "Staging Model"
+    ]
+   ],
+   [
+    "",
+    [
+     "Warehouse Model"
+    ]
+   ],
+   [
+    "",
+    [
+     "Publication Tests"
+    ]
+   ],
+   [
+    "",
+    [
+     "BI Delivery"
+    ]
+   ]
+  ],
+  "body": [
+   [
+    "",
+    [
+     "Two marketing sources can use the same field name at different grains. If that difference disappears during ingestion, the BI model inherits ambiguity.",
+     "A data engineering lead should review this boundary before the dashboard.",
+     "In a software and data engineering project, I developed marketing dashboards and pipelines from ingestion through SQL modelling to BI delivery. The architecture linked sources, warehouse layers, dimensional models, and test gates.",
+     "My judgment: source-specific meaning belongs in an explicit contract before normalization.",
+     "I would review this record:",
+     "source | grain | key | time_basis | numeric_type | publication_test",
+     "Staging models would map each source into a declared warehouse shape; marts would publish only after tests pass. A source difference then remains distinct from a modelling defect.",
+     "One canonical ingestion schema is cheaper when providers share semantics. If grain, keys, time basis, or numeric representation differ, identical columns can carry incomparable meaning. It saves staging code but moves ambiguity into downstream metrics and APIs.",
+     "I would test assumptions that can change the published answer and retain lineage so a failed gate points to the boundary. Before release, I would ask: can we name the assumption, its translation, and the test that blocks publication when it breaks?"
+    ]
+   ]
+  ]
+ },
+ "de": {
+  "t": "Von der Quellsemantik zur BI-Veröffentlichung",
+  "d": "Halten Sie die Quellsemantik explizit, bis Tests die nachgelagerte BI-Veröffentlichung freigeben.",
+  "lanes": [
+   [
+    "",
+    [
+     "Quellspezifische Semantik"
+    ]
+   ],
+   [
+    "",
+    [
+     "Deklarierter Vertrag"
+    ]
+   ],
+   [
+    "",
+    [
+     "Staging-Modell"
+    ]
+   ],
+   [
+    "",
+    [
+     "Warehouse-Modell"
+    ]
+   ],
+   [
+    "",
+    [
+     "Veröffentlichungstests"
+    ]
+   ],
+   [
+    "",
+    [
+     "BI-Bereitstellung"
+    ]
+   ]
+  ],
+  "body": [
+   [
+    "",
+    [
+     "Zwei Marketingquellen können denselben Feldnamen für unterschiedliche Granularitäten verwenden. Wenn dieser Unterschied bei der Übernahme verloren geht, übernimmt das BI-Modell die Mehrdeutigkeit.",
+     "Ein Data-Engineering-Verantwortlicher sollte diesen Übergang vor dem Dashboard prüfen.",
+     "In einem Software- und Data-Engineering-Projekt entwickelte ich Marketing-Dashboards und Pipelines von der Übernahme über die SQL-Modellierung bis zur BI-Bereitstellung. Die Architektur verband Quellen, Warehouse-Schichten, dimensionale Modelle und Prüfstufen.",
+     "Meine Einschätzung: Quellspezifische Semantik gehört vor der Normalisierung in einen expliziten Vertrag.",
+     "Ich würde diesen Datensatz prüfen:",
+     "source | grain | key | time_basis | numeric_type | publication_test",
+     "Staging-Modelle würden jede Quelle einer deklarierten Warehouse-Struktur zuordnen. Data Marts würden erst veröffentlicht, nachdem die Tests erfolgreich durchlaufen wurden. Ein Unterschied zwischen Quellen bleibt dann von einem Modellierungsfehler unterscheidbar.",
+     "Ein einziges kanonisches Ingestion-Schema ist kostengünstiger, wenn die Anbieter dieselbe Semantik verwenden. Wenn sich Granularität, Schlüssel, Zeitbasis oder Zahlendarstellung unterscheiden, können identische Spalten nicht vergleichbare Bedeutungen enthalten. Das spart Staging-Code, verlagert die Mehrdeutigkeit jedoch in nachgelagerte Kennzahlen und APIs.",
+     "Ich würde Annahmen testen, die das veröffentlichte Ergebnis verändern können, und die Datenherkunft beibehalten, damit eine fehlgeschlagene Prüfstufe auf den Übergang verweist. Vor der Veröffentlichung würde ich fragen: Können wir die Annahme, ihre Übertragung und den Test benennen, der die Veröffentlichung blockiert, wenn die Annahme nicht mehr gilt?"
+    ]
+   ]
+  ]
+ },
+ "zh": {
+  "t": "从源端语义到 BI 发布",
+  "d": "在测试批准下游 BI 发布之前，始终明确保留源端语义。",
+  "lanes": [
+   [
+    "",
+    [
+     "源端特定语义"
+    ]
+   ],
+   [
+    "",
+    [
+     "已声明的契约"
+    ]
+   ],
+   [
+    "",
+    [
+     "暂存模型"
+    ]
+   ],
+   [
+    "",
+    [
+     "数据仓库模型"
+    ]
+   ],
+   [
+    "",
+    [
+     "发布测试"
+    ]
+   ],
+   [
+    "",
+    [
+     "BI 交付"
+    ]
+   ]
+  ],
+  "body": [
+   [
+    "",
+    [
+     "两个营销数据源可能在不同粒度下使用相同的字段名。如果这种差异在摄取过程中消失，BI 模型就会继承歧义。",
+     "数据工程负责人应在仪表板开发之前审查这一边界。",
+     "在一个软件与数据工程项目中，我开发了营销仪表板和管道，涵盖从摄取、SQL 建模到 BI 交付的全过程。该架构连接了数据源、数据仓库各层、维度模型和测试关卡。",
+     "我的判断是：在规范化之前，应通过显式契约明确源端特定语义。",
+     "我会审查这条记录：",
+     "source | grain | key | time_basis | numeric_type | publication_test",
+     "暂存模型会将每个数据源映射为已声明的数据仓库结构；数据集市只有在测试通过后才会发布。这样，数据源差异就仍能与建模缺陷区分开来。",
+     "当提供方共享相同语义时，采用统一的规范摄取模式成本更低。如果粒度、键、时间基准或数值表示方式不同，相同的列可能承载不可比较的语义。这种做法节省了暂存代码，却将歧义转移到了下游指标和 API 中。",
+     "我会测试那些可能改变已发布答案的假设，并保留数据血缘，以便关卡失败时能够指向相应边界。发布前，我会问：我们能否明确指出该假设、它的转换方式，以及在假设失效时阻止发布的测试？"
+    ]
+   ]
+  ]
+ }
+}

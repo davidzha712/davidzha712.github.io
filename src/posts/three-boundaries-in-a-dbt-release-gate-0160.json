@@ -1,0 +1,182 @@
+{
+ "slug": "three-boundaries-in-a-dbt-release-gate-0160",
+ "url": "https://www.linkedin.com/feed/update/urn:li:activity:7540720715902300160/",
+ "date": "2026-12-21",
+ "en": {
+  "t": "Three Boundaries in a dbt Release Gate",
+  "d": "A green metadata check cannot substitute for data tests or source reconciliation.",
+  "lanes": [
+   [
+    "",
+    [
+     "dbt build"
+    ]
+   ],
+   [
+    "",
+    [
+     "Metadata checks"
+    ]
+   ],
+   [
+    "",
+    [
+     "Warehouse models"
+    ]
+   ],
+   [
+    "",
+    [
+     "Data tests"
+    ]
+   ],
+   [
+    "",
+    [
+     "Source reconciliation"
+    ]
+   ],
+   [
+    "",
+    [
+     "Publish mart"
+    ]
+   ]
+  ],
+  "body": [
+   [
+    "",
+    [
+     "dbt v2.1 can stop a build on metadata rules before compiling a model or touching the warehouse.",
+     "For a data engineering lead hiring for reliable BI delivery, the test is whether a candidate keeps that gate separate from row-level correctness.",
+     "dbt’s Information Schema exposes versioned project metadata as Parquet. Checks query its parse-time representation in DuckDB, so a failure can block dbt build before warehouse work. It fits ownership, descriptions, tags, and graph conventions.",
+     "I would use a three-boundary review:",
+     "project contract → checks over metadata",
+     "dataset contract → data tests over model results",
+     "delivery contract → source-to-mart reconciliation at declared grain, scope, and numeric rules",
+     "A green metadata check should not become a release decision. A fully described, correctly owned model can still contain duplicate rows or disagree with its source. A reconciliation break also needs a different diagnosis from missing documentation.",
+     "For dbt v2.1, the Information Schema is the cleaner option when governance rules can share its contracted interface. If a team must support dbt v1 or several tools, I would use a CI linter over exported artifacts; portability then requires custom schema handling and upgrade maintenance.",
+     "My hiring check: ask which boundary each rule protects, what evidence it reads, and which failure blocks publication."
+    ]
+   ]
+  ]
+ },
+ "de": {
+  "t": "Drei Grenzen in einer dbt-Freigabekontrolle",
+  "d": "Eine erfolgreiche Metadatenprüfung kann weder Datentests noch den Quellenabgleich ersetzen.",
+  "lanes": [
+   [
+    "",
+    [
+     "dbt build"
+    ]
+   ],
+   [
+    "",
+    [
+     "Metadatenprüfungen"
+    ]
+   ],
+   [
+    "",
+    [
+     "Warehouse-Modelle"
+    ]
+   ],
+   [
+    "",
+    [
+     "Datentests"
+    ]
+   ],
+   [
+    "",
+    [
+     "Quellenabgleich"
+    ]
+   ],
+   [
+    "",
+    [
+     "Mart veröffentlichen"
+    ]
+   ]
+  ],
+  "body": [
+   [
+    "",
+    [
+     "dbt v2.1 kann einen Build aufgrund von Metadatenregeln stoppen, bevor ein Modell kompiliert oder auf das Warehouse zugegriffen wird.",
+     "Für einen Data-Engineering-Leiter, der Personal für eine zuverlässige BI-Bereitstellung einstellt, besteht der Test darin, ob ein Kandidat diese Kontrollstufe von der Korrektheit auf Zeilenebene getrennt hält.",
+     "Das Information Schema von dbt stellt versionierte Projektmetadaten als Parquet bereit. Prüfungen fragen deren Darstellung zum Parse-Zeitpunkt in DuckDB ab, sodass ein Fehler dbt build vor Arbeiten im Warehouse blockieren kann. Es eignet sich für Zuständigkeiten, Beschreibungen, Tags und Graphkonventionen.",
+     "Ich würde eine Prüfung anhand von drei Grenzen verwenden:",
+     "Projektvertrag → Prüfungen der Metadaten",
+     "Datensatzvertrag → Datentests der Modellergebnisse",
+     "Bereitstellungsvertrag → Abgleich zwischen Quelle und Mart mit deklarierter Granularität, deklariertem Umfang und deklarierten numerischen Regeln",
+     "Eine erfolgreiche Metadatenprüfung sollte nicht zur Freigabeentscheidung werden. Ein vollständig beschriebenes Modell mit korrekt zugewiesener Zuständigkeit kann dennoch doppelte Zeilen enthalten oder von seiner Quelle abweichen. Ein fehlgeschlagener Abgleich erfordert außerdem eine andere Diagnose als eine fehlende Dokumentation.",
+     "Für dbt v2.1 ist das Information Schema die sauberere Option, wenn Governance-Regeln seine vertraglich festgelegte Schnittstelle gemeinsam nutzen können. Wenn ein Team dbt v1 oder mehrere Tools unterstützen muss, würde ich einen CI-Linter für exportierte Artefakte verwenden. Portabilität erfordert dann eine eigene Schemabehandlung und Wartung bei Upgrades.",
+     "Mein Test im Einstellungsgespräch: Fragen Sie, welche Grenze jede Regel schützt, welche Nachweise sie auswertet und welcher Fehler die Veröffentlichung blockiert."
+    ]
+   ]
+  ]
+ },
+ "zh": {
+  "t": "dbt 发布门禁中的三道边界",
+  "d": "通过元数据检查不能替代数据测试或源数据核对。",
+  "lanes": [
+   [
+    "",
+    [
+     "dbt build"
+    ]
+   ],
+   [
+    "",
+    [
+     "元数据检查"
+    ]
+   ],
+   [
+    "",
+    [
+     "数据仓库模型"
+    ]
+   ],
+   [
+    "",
+    [
+     "数据测试"
+    ]
+   ],
+   [
+    "",
+    [
+     "源数据核对"
+    ]
+   ],
+   [
+    "",
+    [
+     "发布数据集市"
+    ]
+   ]
+  ],
+  "body": [
+   [
+    "",
+    [
+     "dbt v2.1 可以在编译模型或访问数据仓库之前，根据元数据规则停止构建。",
+     "对于负责招聘、以保障 BI 可靠交付的数据工程负责人，考察点在于候选人是否能将这道门禁与行级正确性区分开来。",
+     "dbt 的 Information Schema 以 Parquet 格式提供带版本的项目元数据。检查会在 DuckDB 中查询其解析时表示，因此检查失败可以在开展数据仓库工作之前阻止 dbt build。它适用于所有权、描述、标签和图结构约定。",
+     "我会采用三道边界进行评审：",
+     "项目契约 → 基于元数据的检查",
+     "数据集契约 → 针对模型结果的数据测试",
+     "交付契约 → 按声明的粒度、范围和数值规则进行从源数据到数据集市的核对",
+     "通过元数据检查不应直接成为发布决定。一个描述完整、所有权归属正确的模型仍可能包含重复行，或与其源数据不一致。核对失败与文档缺失也需要采用不同的诊断方式。",
+     "对于 dbt v2.1，如果治理规则可以共用其契约化接口，Information Schema 是更简洁的选择。如果团队必须支持 dbt v1 或多种工具，我会在 CI 中使用 linter 检查导出的 artifacts；此时，为实现可移植性，需要自行处理 schema 并维护升级兼容性。",
+     "我的招聘考察方式是：询问每条规则保护的是哪道边界、读取什么证据，以及哪种失败会阻止发布。"
+    ]
+   ]
+  ]
+ }
+}

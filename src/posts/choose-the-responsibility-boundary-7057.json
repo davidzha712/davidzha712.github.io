@@ -1,0 +1,125 @@
+{
+ "slug": "choose-the-responsibility-boundary-7057",
+ "url": "https://www.linkedin.com/feed/update/urn:li:activity:7538168983368237057/",
+ "date": "2026-12-14",
+ "en": {
+  "t": "Choose the Responsibility Boundary",
+  "d": "Assign current state, history, and recovery to explicit owners.",
+  "lanes": [
+   [
+    "",
+    [
+     "Current State",
+     "History Required",
+     "Schedule & Retry"
+    ]
+   ],
+   [
+    "",
+    [
+     "Application API",
+     "SCD2 Warehouse",
+     "Airflow Workflow"
+    ]
+   ]
+  ],
+  "body": [
+   [
+    "",
+    [
+     "When a model-backed application needs current state and historical analysis, I would not let one store or scheduler absorb every responsibility.",
+     "For a technical lead hiring across Full-Stack AI and data engineering, the evidence is an explainable boundary decision.",
+     "In a software and data engineering project, my work connected user-facing software, model-backed workflows, APIs, and data delivery. The warehouse work included dbt, Airflow, dimensional modelling, and SCD Type 2.",
+     "I would review each requirement with a responsibility card:",
+     "current user interaction → application API and operational state",
+     "historical change → dimensional warehouse with explicit validity",
+     "schedule, dependency, retry → Airflow workflow",
+     "transformation and tests → dbt model",
+     "Responsibility drift is the failure mode: an API reconstructs history from current rows, a DAG becomes a home for business logic, or a warehouse becomes the transactional interface. Ownership and recovery then become harder to locate.",
+     "For a small workload, I would keep current and historical needs in one database to avoid pipeline latency. I would split them when reproducible history, backfills, or BI query patterns justify the orchestration and reconciliation cost.",
+     "My hiring check: ask where truth lives for “now,” where change is preserved, and which component owns recovery."
+    ]
+   ]
+  ]
+ },
+ "de": {
+  "t": "Wählen Sie die Verantwortungsgrenze",
+  "d": "Weisen Sie den aktuellen Zustand, die Historie und die Wiederherstellung ausdrücklich benannten Verantwortlichen zu.",
+  "lanes": [
+   [
+    "",
+    [
+     "Aktueller Zustand",
+     "Erforderliche Historie",
+     "Zeitplanung und Wiederholungsversuche"
+    ]
+   ],
+   [
+    "",
+    [
+     "Anwendungs-API",
+     "SCD2-Data-Warehouse",
+     "Airflow-Workflow"
+    ]
+   ]
+  ],
+  "body": [
+   [
+    "",
+    [
+     "Wenn eine modellgestützte Anwendung den aktuellen Zustand und historische Analysen benötigt, würde ich nicht alle Verantwortlichkeiten einem einzigen Datenspeicher oder Scheduler übertragen.",
+     "Für einen technischen Leiter, der Fachkräfte für Full-Stack AI und Datenengineering einstellt, ist eine nachvollziehbare Entscheidung über die Verantwortungsgrenze der entscheidende Nachweis.",
+     "In einem Software- und Datenengineering-Projekt verband meine Arbeit benutzerorientierte Software, modellgestützte Workflows, APIs und Datenbereitstellung. Die Data-Warehouse-Arbeit umfasste dbt, Airflow, dimensionale Modellierung und SCD Type 2.",
+     "Ich würde jede Anforderung anhand einer Verantwortlichkeitskarte prüfen:",
+     "aktuelle Benutzerinteraktion → Anwendungs-API und operativer Zustand",
+     "historische Änderung → dimensionales Data-Warehouse mit expliziter Gültigkeit",
+     "Zeitplanung, Abhängigkeit, Wiederholungsversuch → Airflow-Workflow",
+     "Transformation und Tests → dbt-Modell",
+     "Das Fehlerszenario ist eine Verschiebung der Verantwortlichkeiten: Eine API rekonstruiert die Historie aus aktuellen Zeilen, ein DAG wird zum Ort für Geschäftslogik oder ein Data-Warehouse wird zur Transaktionsschnittstelle. Zuständigkeit und Wiederherstellung lassen sich dann schwerer zuordnen.",
+     "Bei einer kleinen Arbeitslast würde ich aktuelle und historische Anforderungen in einer Datenbank halten, um Pipeline-Latenz zu vermeiden. Ich würde sie trennen, wenn reproduzierbare Historie, Backfills oder BI-Abfragemuster den Aufwand für Orchestrierung und Abgleich rechtfertigen.",
+     "Mein Prüfpunkt bei der Einstellung: Fragen Sie, wo die Wahrheit für „jetzt“ liegt, wo Änderungen erhalten bleiben und welche Komponente für die Wiederherstellung verantwortlich ist."
+    ]
+   ]
+  ]
+ },
+ "zh": {
+  "t": "选择职责边界",
+  "d": "为当前状态、历史记录和恢复明确指定归属方。",
+  "lanes": [
+   [
+    "",
+    [
+     "当前状态",
+     "所需历史记录",
+     "调度与重试"
+    ]
+   ],
+   [
+    "",
+    [
+     "应用 API",
+     "SCD2 数据仓库",
+     "Airflow 工作流"
+    ]
+   ]
+  ],
+  "body": [
+   [
+    "",
+    [
+     "当基于模型的应用既需要当前状态，又需要历史分析时，我不会让单个存储系统或调度器承担所有职责。",
+     "对于负责 Full-Stack AI 和数据工程招聘的技术主管而言，关键依据是一个可解释的边界决策。",
+     "在一个软件与数据工程项目中，我的工作贯通了面向用户的软件、基于模型的工作流、API 和数据交付。数据仓库方面的工作包括 dbt、Airflow、维度建模和 SCD Type 2。",
+     "我会使用职责卡逐项审查每项需求：",
+     "当前用户交互 → 应用 API 和运行状态",
+     "历史变更 → 具有明确有效期的维度数据仓库",
+     "调度、依赖、重试 → Airflow 工作流",
+     "转换和测试 → dbt 模型",
+     "职责漂移是典型的故障模式：API 根据当前行重建历史，DAG 成为承载业务逻辑的地方，或者数据仓库成为事务接口。这样一来，职责归属和恢复责任就更难确定。",
+     "对于小规模工作负载，我会将当前需求和历史需求放在同一个数据库中，以避免管道延迟。当可复现的历史记录、回填或 BI 查询模式足以证明编排与对账成本合理时，我才会将二者拆分。",
+     "我的招聘考察方式是：询问“当前”事实存放在哪里、变更保留在哪里，以及哪个组件负责恢复。"
+    ]
+   ]
+  ]
+ }
+}

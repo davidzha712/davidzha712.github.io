@@ -1,0 +1,164 @@
+{
+ "slug": "where-mcp-tool-policy-stops-0352",
+ "url": "https://www.linkedin.com/feed/update/urn:li:activity:7541787845431140352/",
+ "date": "2026-12-24",
+ "en": {
+  "t": "Where MCP Tool Policy Stops",
+  "d": "Tool-name policy still needs narrow schemas and service-side argument checks.",
+  "lanes": [
+   [
+    "",
+    [
+     "Agent Request"
+    ]
+   ],
+   [
+    "",
+    [
+     "OpenShell Policy"
+    ]
+   ],
+   [
+    "",
+    [
+     "Tool Allowlist",
+     "Policy Denial"
+    ]
+   ],
+   [
+    "",
+    [
+     "Allowed MCP Tool"
+    ]
+   ],
+   [
+    "",
+    [
+     "Service Authorization"
+    ]
+   ]
+  ],
+  "body": [
+   [
+    "",
+    [
+     "An MCP policy can allow one tool while permitting every argument that tool accepts.",
+     "That is the boundary I would test when hiring an engineer to connect agents to business APIs.",
+     "NVIDIA OpenShell enforces configured HTTP, GraphQL, and MCP rules outside the agent workload. Its MCP rules can restrict calls by tool name, but the documentation states that tool arguments are not matched. An allowed tool can receive any arguments the server accepts.",
+     "My judgment: when authorization stops at the tool name, the tool schema becomes part of the access-control design.",
+     "Review one permission slice:",
+     "actor | tool | permitted operation | argument scope | enforcement layer | denial test",
+     "A narrow read tool can fit name-level policy. A broad tool such as `manage_resource`, with an action field spanning read and delete, grants more than its name suggests. I would split sensitive operations into narrower tools and keep object-level checks in the service. The cost is a larger tool surface and more versioning.",
+     "A direct API is the alternative when authorization depends on resource or payload. It offers request-level checks, but requires client-specific integration and loses some MCP portability.",
+     "My release test would cover an allowed call, a forbidden tool, and an allowed tool carrying forbidden arguments. The last case reveals enforcement below the tool-name boundary."
+    ]
+   ]
+  ]
+ },
+ "de": {
+  "t": "Wo die MCP-Tool-Richtlinie endet",
+  "d": "Eine Richtlinie für Tool-Namen erfordert weiterhin eng gefasste Schemas und dienstseitige Prüfungen der Argumente.",
+  "lanes": [
+   [
+    "",
+    [
+     "Agentenanfrage"
+    ]
+   ],
+   [
+    "",
+    [
+     "OpenShell-Richtlinie"
+    ]
+   ],
+   [
+    "",
+    [
+     "Tool-Zulassungsliste",
+     "Richtlinienbedingte Ablehnung"
+    ]
+   ],
+   [
+    "",
+    [
+     "Zugelassenes MCP-Tool"
+    ]
+   ],
+   [
+    "",
+    [
+     "Dienstautorisierung"
+    ]
+   ]
+  ],
+  "body": [
+   [
+    "",
+    [
+     "Eine MCP-Richtlinie kann ein einzelnes Tool zulassen und dabei jedes von diesem Tool akzeptierte Argument erlauben.",
+     "Diese Grenze würde ich prüfen, wenn ich einen Engineer einstelle, der Agenten mit Geschäfts-APIs verbinden soll.",
+     "NVIDIA OpenShell setzt konfigurierte HTTP-, GraphQL- und MCP-Regeln außerhalb der Agenten-Workload durch. Seine MCP-Regeln können Aufrufe anhand des Tool-Namens einschränken, doch laut Dokumentation werden Tool-Argumente nicht abgeglichen. Ein zugelassenes Tool kann beliebige Argumente empfangen, die der Server akzeptiert.",
+     "Meine Einschätzung: Wenn die Autorisierung beim Tool-Namen endet, wird das Tool-Schema Teil des Zugriffskontrolldesigns.",
+     "Prüfen Sie einen Berechtigungsausschnitt:",
+     "actor | tool | permitted operation | argument scope | enforcement layer | denial test",
+     "Ein eng gefasstes Lese-Tool kann für eine Richtlinie auf Namensebene geeignet sein. Ein breit angelegtes Tool wie `manage_resource`, dessen Aktionsfeld Lesen und Löschen umfasst, gewährt mehr, als sein Name vermuten lässt. Ich würde sensible Vorgänge auf enger gefasste Tools aufteilen und Prüfungen auf Objektebene im Dienst belassen. Der Preis dafür ist eine größere Tool-Oberfläche und mehr Versionierungsaufwand.",
+     "Eine direkte API ist die Alternative, wenn die Autorisierung von der Ressource oder der Nutzlast abhängt. Sie ermöglicht Prüfungen auf Anfrageebene, erfordert jedoch eine clientspezifische Integration und büßt einen Teil der MCP-Portabilität ein.",
+     "Mein Freigabetest würde einen zugelassenen Aufruf, ein verbotenes Tool und ein zugelassenes Tool mit verbotenen Argumenten abdecken. Der letzte Fall zeigt, ob unterhalb der Grenze des Tool-Namens eine Durchsetzung erfolgt."
+    ]
+   ]
+  ]
+ },
+ "zh": {
+  "t": "MCP 工具策略的止步之处",
+  "d": "基于工具名称的策略仍需配合范围收窄的 schema 和服务端参数检查。",
+  "lanes": [
+   [
+    "",
+    [
+     "智能体请求"
+    ]
+   ],
+   [
+    "",
+    [
+     "OpenShell 策略"
+    ]
+   ],
+   [
+    "",
+    [
+     "工具允许列表",
+     "策略拒绝"
+    ]
+   ],
+   [
+    "",
+    [
+     "允许的 MCP 工具"
+    ]
+   ],
+   [
+    "",
+    [
+     "服务授权"
+    ]
+   ]
+  ],
+  "body": [
+   [
+    "",
+    [
+     "MCP 策略可以允许某个工具，同时放行该工具接受的所有参数。",
+     "招聘负责将智能体接入业务 API 的工程师时，我会测试这一边界。",
+     "NVIDIA OpenShell 在智能体工作负载之外执行已配置的 HTTP、GraphQL 和 MCP 规则。其 MCP 规则可以按工具名称限制调用，但文档指出，它不会匹配工具参数。获准使用的工具可以接收服务器接受的任何参数。",
+     "我的判断是：当授权止步于工具名称时，工具 schema 就会成为访问控制设计的一部分。",
+     "审查一个权限切片：",
+     "主体 | 工具 | 允许的操作 | 参数范围 | 执行层 | 拒绝测试",
+     "范围收窄的读取工具可以适用基于名称的策略。像 `manage_resource` 这样宽泛的工具，其 action 字段涵盖读取和删除，授予的权限会超出其名称所暗示的范围。我会将敏感操作拆分为范围更窄的工具，并将对象级检查保留在服务中。代价是工具接口面扩大，并且需要进行更多版本管理。",
+     "当授权取决于资源或载荷时，直接使用 API 是另一种选择。它支持请求级检查，但需要针对客户端进行集成，并且会损失一部分 MCP 可移植性。",
+     "我的发布测试会覆盖一次获准的调用、一个被禁止的工具，以及一个携带被禁止参数的获准工具。最后一种情况可以揭示工具名称边界之下的执行机制。"
+    ]
+   ]
+  ]
+ }
+}

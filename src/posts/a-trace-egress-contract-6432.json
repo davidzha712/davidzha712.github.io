@@ -1,0 +1,173 @@
+{
+ "slug": "a-trace-egress-contract-6432",
+ "url": "https://www.linkedin.com/feed/update/urn:li:activity:7539656220442386432/",
+ "date": "2026-12-18",
+ "en": {
+  "t": "A Trace Egress Contract",
+  "d": "Apply content and sampling policy before each destination receives the span.",
+  "lanes": [
+   [
+    "",
+    [
+     "OTLP Span"
+    ]
+   ],
+   [
+    "",
+    [
+     "Normalize"
+    ]
+   ],
+   [
+    "",
+    [
+     "Route"
+    ]
+   ],
+   [
+    "",
+    [
+     "Redact & Sample"
+    ]
+   ],
+   [
+    "",
+    [
+     "Destination Queue"
+    ]
+   ],
+   [
+    "",
+    [
+     "Delivery Outcome"
+    ]
+   ]
+  ],
+  "body": [
+   [
+    "",
+    [
+     "An agent trace can be safe for an internal archive and unsafe for an alerting webhook.",
+     "For a technical lead hiring agent-application engineers, the test is whether telemetry policy is explicit at the egress boundary.",
+     "OpenSpans accepts OpenTelemetry spans once, then routes, samples, transforms, maps, queues, and delivers them per destination. Its OpenAI Agents guide shows one destination retaining message content while another receives the same span without prompts, replies, or tool arguments.",
+     "I would review a trace-egress contract before selecting the observability backend:",
+     "source identity | content class | route key | redaction | sampling | destination | delivery outcome",
+     "The failure mode is subtle. OpenSpans routes span by span, and its guide notes that a child model or tool span may not carry the agent name. A rule keyed only to that name can therefore separate children from its run. I would prefer a resource-level service key for the application, then use span attributes for narrower policies.",
+     "Direct vendor exporters are simpler when one backend owns storage, evaluation, and alerting. A router adds configuration, credentials, queues, and another delivery surface. I would accept that cost when destinations need different content exposure or retention; otherwise it is infrastructure without a policy problem to solve."
+    ]
+   ]
+  ]
+ },
+ "de": {
+  "t": "Ein Trace-Egress-Vertrag",
+  "d": "Wenden Sie die Inhalts- und Sampling-Richtlinie an, bevor das jeweilige Ziel den Span erhält.",
+  "lanes": [
+   [
+    "",
+    [
+     "OTLP-Span"
+    ]
+   ],
+   [
+    "",
+    [
+     "Normalisieren"
+    ]
+   ],
+   [
+    "",
+    [
+     "Weiterleiten"
+    ]
+   ],
+   [
+    "",
+    [
+     "Schwärzen und sampeln"
+    ]
+   ],
+   [
+    "",
+    [
+     "Zielwarteschlange"
+    ]
+   ],
+   [
+    "",
+    [
+     "Zustellergebnis"
+    ]
+   ]
+  ],
+  "body": [
+   [
+    "",
+    [
+     "Ein Agent-Trace kann für ein internes Archiv sicher und für einen Alerting-Webhook unsicher sein.",
+     "Für einen Technical Lead, der Engineers für Agent-Anwendungen einstellt, besteht der Test darin, ob die Telemetrierichtlinie an der Egress-Grenze explizit festgelegt ist.",
+     "OpenSpans nimmt OpenTelemetry-Spans einmal entgegen und leitet sie anschließend je Ziel weiter, sampelt, transformiert, ordnet zu, reiht sie in Warteschlangen ein und stellt sie zu. Der OpenAI Agents-Leitfaden zeigt, wie ein Ziel Nachrichteninhalte beibehält, während ein anderes denselben Span ohne Prompts, Antworten oder Tool-Argumente erhält.",
+     "Ich würde einen Trace-Egress-Vertrag prüfen, bevor ich das Observability-Backend auswähle:",
+     "Quellidentität | Inhaltsklasse | Routing-Schlüssel | Schwärzung | Sampling | Ziel | Zustellergebnis",
+     "Der Fehlermodus ist subtil. OpenSpans leitet Span für Span weiter, und der Leitfaden weist darauf hin, dass ein untergeordneter Modell- oder Tool-Span möglicherweise nicht den Agent-Namen enthält. Eine Regel, die ausschließlich auf diesem Namen basiert, kann daher untergeordnete Spans von ihrem Run trennen. Ich würde für die Anwendung einen Service-Schlüssel auf Ressourcenebene bevorzugen und anschließend Span-Attribute für spezifischere Richtlinien verwenden.",
+     "Direkte Anbieter-Exporter sind einfacher, wenn ein Backend für Speicherung, Auswertung und Alerting zuständig ist. Ein Router bringt zusätzliche Konfiguration, Zugangsdaten, Warteschlangen und weiteren Betriebsaufwand für die Zustellung mit sich. Ich würde diesen Aufwand akzeptieren, wenn Ziele Inhalte in unterschiedlichem Umfang offenlegen oder aufbewahren müssen. Andernfalls handelt es sich um Infrastruktur, für die kein Richtlinienproblem zu lösen ist."
+    ]
+   ]
+  ]
+ },
+ "zh": {
+  "t": "一份 Trace 出站契约",
+  "d": "在每个目标接收 span 之前应用内容和采样策略。",
+  "lanes": [
+   [
+    "",
+    [
+     "OTLP Span"
+    ]
+   ],
+   [
+    "",
+    [
+     "规范化"
+    ]
+   ],
+   [
+    "",
+    [
+     "路由"
+    ]
+   ],
+   [
+    "",
+    [
+     "脱敏与采样"
+    ]
+   ],
+   [
+    "",
+    [
+     "目标队列"
+    ]
+   ],
+   [
+    "",
+    [
+     "交付结果"
+    ]
+   ]
+  ],
+  "body": [
+   [
+    "",
+    [
+     "一条智能体 trace 对内部归档而言可能是安全的，对告警 webhook 而言却可能不安全。",
+     "对于招聘智能体应用工程师的技术负责人，考察点在于遥测策略是否在出站边界有明确规定。",
+     "OpenSpans 只接收一次 OpenTelemetry span，随后按目标对其进行路由、采样、转换、映射、排队和交付。其 OpenAI Agents 指南展示了一个目标保留消息内容，而另一个目标接收同一个 span，但不含提示词、回复或工具参数。",
+     "在选择可观测性后端之前，我会审查一份 trace 出站契约：",
+     "源标识｜内容类别｜路由键｜脱敏｜采样｜目标｜交付结果",
+     "这种故障模式很隐蔽。OpenSpans 逐个 span 进行路由，其指南指出，子模型 span 或工具 span 可能不带智能体名称。因此，仅以该名称为键的规则可能会将子 span 与其所属运行分开。我更倾向于为应用使用 resource 级 service 键，然后使用 span 属性实施范围更窄的策略。",
+     "当存储、评估和告警都由一个后端负责时，直接使用厂商 exporter 更简单。路由器会增加配置、凭据、队列以及另一个需要运维的交付环节。当各目标需要不同的内容暴露范围或保留策略时，我愿意接受这一成本；否则，这只是在没有策略问题需要解决的情况下平添基础设施。"
+    ]
+   ]
+  ]
+ }
+}

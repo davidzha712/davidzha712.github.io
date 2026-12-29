@@ -1,0 +1,179 @@
+{
+ "slug": "separate-connection-from-action-approval-1411",
+ "url": "https://www.linkedin.com/feed/update/urn:li:activity:7538536502042001411/",
+ "date": "2026-12-15",
+ "en": {
+  "t": "Separate Connection from Action Approval",
+  "d": "A valid connection is a prerequisite, not approval for the next action.",
+  "lanes": [
+   [
+    "",
+    [
+     "MCP Client"
+    ]
+   ],
+   [
+    "",
+    [
+     "Connection Grant"
+    ]
+   ],
+   [
+    "",
+    [
+     "Action Request"
+    ]
+   ],
+   [
+    "",
+    [
+     "App Review"
+    ]
+   ],
+   [
+    "",
+    [
+     "User Approval"
+    ]
+   ],
+   [
+    "",
+    [
+     "Execution Outcome"
+    ]
+   ]
+  ],
+  "body": [
+   [
+    "",
+    [
+     "Nubank’s MCP connection separates linking an AI from approving a payment.",
+     "For a technical lead hiring full-stack agent engineers, that is the product boundary worth testing.",
+     "Its public flow lets a user authorize or remove the connection in the Nubank app. The AI can prepare a Pix payment request, while the user reviews and approves each transaction in the app; configured limits do not replace that approval.",
+     "I would represent those decisions as separate application states:",
+     "connection → {client, permissions, status, revoked_at}",
+     "action request → {recipient, amount, limit_check, approval_status, outcome}",
+     "Collapsing them into one “connected” flag creates a failure mode across UI, API, and model layers: a valid connection can be mistaken for permission to execute, or a revoked connection can leave an action looking actionable.",
+     "MCP is attractive when several compatible clients should reach one governed capability surface. A direct, client-specific API can be simpler when one application owns the whole journey, but each additional client then needs its own integration and lifecycle handling.",
+     "My release check would traverse authorization, request preparation, approval, cancellation, and revocation—and verify that every surface renders the same state without treating a spending limit as consent."
+    ]
+   ]
+  ]
+ },
+ "de": {
+  "t": "Verbindung und Aktionsfreigabe voneinander trennen",
+  "d": "Eine gültige Verbindung ist eine Voraussetzung, keine Freigabe für die nächste Aktion.",
+  "lanes": [
+   [
+    "",
+    [
+     "MCP-Client"
+    ]
+   ],
+   [
+    "",
+    [
+     "Verbindungsautorisierung"
+    ]
+   ],
+   [
+    "",
+    [
+     "Aktionsanforderung"
+    ]
+   ],
+   [
+    "",
+    [
+     "Prüfung in der App"
+    ]
+   ],
+   [
+    "",
+    [
+     "Benutzerfreigabe"
+    ]
+   ],
+   [
+    "",
+    [
+     "Ausführungsergebnis"
+    ]
+   ]
+  ],
+  "body": [
+   [
+    "",
+    [
+     "Nubanks MCP-Verbindung trennt die Verknüpfung einer KI von der Freigabe einer Zahlung.",
+     "Für einen Technical Lead, der Full-Stack-Agent-Engineers einstellt, ist dies die Produktgrenze, die getestet werden sollte.",
+     "Im öffentlich beschriebenen Ablauf kann ein Benutzer die Verbindung in der Nubank-App autorisieren oder entfernen. Die KI kann eine Pix-Zahlungsanforderung vorbereiten, während der Benutzer jede Transaktion in der App prüft und freigibt. Konfigurierte Limits ersetzen diese Freigabe nicht.",
+     "Ich würde diese Entscheidungen als separate Anwendungszustände darstellen:",
+     "connection → {client, permissions, status, revoked_at}",
+     "action request → {recipient, amount, limit_check, approval_status, outcome}",
+     "Werden sie in einem einzigen „connected“-Flag zusammengefasst, entsteht über die UI-, API- und Modellschichten hinweg ein Fehlermodus: Eine gültige Verbindung kann fälschlich als Ausführungsberechtigung verstanden werden, oder eine widerrufene Verbindung kann eine Aktion weiterhin als ausführbar erscheinen lassen.",
+     "MCP ist sinnvoll, wenn mehrere kompatible Clients auf einen einheitlich kontrollierten Funktionsumfang zugreifen sollen. Eine direkte, clientspezifische API kann einfacher sein, wenn eine Anwendung für den gesamten Ablauf verantwortlich ist. Jeder zusätzliche Client benötigt dann jedoch eine eigene Integration und Lebenszyklusverwaltung.",
+     "Meine Freigabeprüfung würde Autorisierung, Vorbereitung der Anforderung, Freigabe, Stornierung und Widerruf durchlaufen und überprüfen, dass jede Oberfläche denselben Zustand darstellt, ohne ein Ausgabenlimit als Zustimmung zu behandeln."
+    ]
+   ]
+  ]
+ },
+ "zh": {
+  "t": "将连接与操作审批分开",
+  "d": "有效连接是先决条件，并不代表下一项操作已获批准。",
+  "lanes": [
+   [
+    "",
+    [
+     "MCP 客户端"
+    ]
+   ],
+   [
+    "",
+    [
+     "连接授权"
+    ]
+   ],
+   [
+    "",
+    [
+     "操作请求"
+    ]
+   ],
+   [
+    "",
+    [
+     "应用审核"
+    ]
+   ],
+   [
+    "",
+    [
+     "用户批准"
+    ]
+   ],
+   [
+    "",
+    [
+     "执行结果"
+    ]
+   ]
+  ],
+  "body": [
+   [
+    "",
+    [
+     "Nubank 的 MCP 连接将 AI 关联与付款审批分开。",
+     "对于招聘全栈智能体工程师的技术负责人而言，这是值得测试的产品边界。",
+     "其公开流程允许用户在 Nubank 应用中授权或移除连接。AI 可以准备 Pix 付款请求，而用户需在应用中审核并批准每笔交易；已配置的限额不能取代该审批。",
+     "我会将这些决策表示为彼此独立的应用状态：",
+     "连接 → {client, permissions, status, revoked_at}",
+     "操作请求 → {recipient, amount, limit_check, approval_status, outcome}",
+     "将它们合并成一个“connected”标志，会在 UI、API 和模型层形成一种故障模式：有效连接可能会被误认为是执行许可，已撤销的连接也可能会使某项操作看起来仍可执行。",
+     "当多个兼容客户端需要访问同一个受治理的能力接口时，MCP 很有吸引力。如果整个流程归一个应用所有，面向特定客户端的直接 API 可能更简单，但此后每增加一个客户端，都需要单独处理其集成和生命周期。",
+     "我的发布检查会完整走查授权、请求准备、审批、取消和撤销，并验证每个界面都呈现相同的状态，且不会将支出限额视为同意。"
+    ]
+   ]
+  ]
+ }
+}

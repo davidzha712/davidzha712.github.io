@@ -1,0 +1,152 @@
+{
+ "slug": "complementary-evidence-for-3d-landmarks-7168",
+ "url": "https://www.linkedin.com/feed/update/urn:li:activity:7529116944302727168/",
+ "date": "2026-11-19",
+ "en": {
+  "t": "Complementary Evidence for 3D Landmarks",
+  "d": "Keep both representations only when measured failure surfaces justify the complexity.",
+  "lanes": [
+   [
+    "",
+    [
+     "3D Ear Mesh"
+    ]
+   ],
+   [
+    "",
+    [
+     "17-View Heatmap U-Net",
+     "2,048-Point Transformer"
+    ]
+   ],
+   [
+    "",
+    [
+     "Ensemble Prediction"
+    ]
+   ],
+   [
+    "",
+    [
+     "Geodesic and Shape Constraints"
+    ]
+   ],
+   [
+    "",
+    [
+     "85 Landmark Output"
+    ]
+   ]
+  ],
+  "body": [
+   [
+    "",
+    [
+     "For 3D anatomical landmarking, I would not force one representation to carry every part of the geometry problem.",
+     "In a solo technical competition entry, I predicted 85 landmarks from 3D ear meshes with an ensemble: a 17-view heatmap U-Net and a Transformer over 2,048 sampled points. I see the two branches as complementary evidence. The projections make spatial heatmaps available; the point set preserves an irregular 3D representation. Geodesic decoding and a PCA shape prior then add geometric and shape constraints.",
+     "The pooled five-fold out-of-fold error was 1.19035 mm across 200 subjects and 400 ears. The final ranking is unknown, so this is validation evidence for the pipeline, not a claim that the architecture won.",
+     "My engineering judgment is that an ensemble earns its complexity only when the branches expose different, measurable failure surfaces. I would inspect disagreement per landmark before adding capacity. If one branch consistently dominates a region, the second branch may be adding maintenance and inference cost without useful robustness.",
+     "I would not carry this design unchanged into a setting where mesh quality, annotation volume, or inference budget makes the second branch hard to justify. The next evidence I would want is an ablation under the same folds: each branch alone, fusion, geodesic decoding, and the shape prior."
+    ]
+   ]
+  ]
+ },
+ "de": {
+  "t": "Komplementäre Evidenz für 3D-Landmarken",
+  "d": "Behalten Sie beide Repräsentationen nur bei, wenn gemessene Fehlerprofile die Komplexität rechtfertigen.",
+  "lanes": [
+   [
+    "",
+    [
+     "3D-Ohr-Mesh"
+    ]
+   ],
+   [
+    "",
+    [
+     "Heatmap-U-Net mit 17 Ansichten",
+     "Transformer mit 2.048 Punkten"
+    ]
+   ],
+   [
+    "",
+    [
+     "Ensemble-Vorhersage"
+    ]
+   ],
+   [
+    "",
+    [
+     "Geodätische und Formbedingungen"
+    ]
+   ],
+   [
+    "",
+    [
+     "Ausgabe von 85 Landmarken"
+    ]
+   ]
+  ],
+  "body": [
+   [
+    "",
+    [
+     "Für die Erkennung anatomischer 3D-Landmarken würde ich nicht eine einzige Repräsentation dazu zwingen, jeden Teil des Geometrieproblems abzudecken.",
+     "In einem technischen Einzelwettbewerbsbeitrag sagte ich 85 Landmarken aus 3D-Ohr-Meshes mit einem Ensemble voraus: einem Heatmap-U-Net mit 17 Ansichten und einem Transformer über 2.048 abgetastete Punkte. Ich betrachte die beiden Zweige als komplementäre Evidenz. Die Projektionen stellen räumliche Heatmaps bereit, die Punktmenge bewahrt eine unregelmäßige 3D-Repräsentation. Geodätische Dekodierung und ein PCA-Formprior fügen anschließend geometrische und formbezogene Bedingungen hinzu.",
+     "Der über fünf Folds gepoolte Out-of-Fold-Fehler betrug bei 200 Probanden und 400 Ohren 1,19035 mm. Die endgültige Platzierung ist unbekannt, daher ist dies Validierungsevidenz für die Pipeline und keine Behauptung, dass die Architektur gewonnen hat.",
+     "Nach meiner technischen Einschätzung rechtfertigt ein Ensemble seine Komplexität nur, wenn die Zweige unterschiedliche, messbare Fehlerprofile aufweisen. Bevor ich die Kapazität erhöhen würde, würde ich die Abweichungen für jede Landmarke untersuchen. Wenn ein Zweig in einer Region durchgehend überlegen ist, verursacht der zweite Zweig möglicherweise zusätzlichen Wartungsaufwand und zusätzliche Inferenzkosten, ohne nützliche Robustheit beizutragen.",
+     "Ich würde dieses Design nicht unverändert in eine Umgebung übernehmen, in der die Mesh-Qualität, der Umfang der Annotationen oder das Inferenzbudget die Rechtfertigung des zweiten Zweigs erschweren. Als Nächstes würde ich eine Ablationsstudie mit denselben Folds sehen wollen: jeden Zweig einzeln, die Fusion, die geodätische Dekodierung und den Formprior."
+    ]
+   ]
+  ]
+ },
+ "zh": {
+  "t": "3D 标志点的互补证据",
+  "d": "只有在实测失效分布足以证明这种复杂性合理时，才保留两种表示。",
+  "lanes": [
+   [
+    "",
+    [
+     "3D 耳部网格"
+    ]
+   ],
+   [
+    "",
+    [
+     "17 视图热图 U-Net",
+     "2,048 点 Transformer"
+    ]
+   ],
+   [
+    "",
+    [
+     "集成预测"
+    ]
+   ],
+   [
+    "",
+    [
+     "测地线与形状约束"
+    ]
+   ],
+   [
+    "",
+    [
+     "85 个标志点输出"
+    ]
+   ]
+  ],
+  "body": [
+   [
+    "",
+    [
+     "对于 3D 解剖标志点定位，我不会强迫一种表示承担几何问题的所有部分。",
+     "在一次个人技术竞赛参赛项目中，我使用集成模型从 3D 耳部网格预测了 85 个标志点：一个 17 视图热图 U-Net，以及一个处理 2,048 个采样点的 Transformer。我将这两个分支视为互补证据。投影使空间热图可用；点集则保留不规则的 3D 表示。随后，测地线解码和 PCA 形状先验进一步加入几何与形状约束。",
+     "在 200 名受试者和 400 只耳朵上，汇总的五折折外误差为 1.19035 mm。最终排名未知，因此这只是该流程的验证证据，并不是声称该架构赢得了比赛。",
+     "根据我的工程判断，只有当各分支呈现不同且可度量的失效分布时，集成模型增加的复杂性才有价值。在增加模型容量之前，我会检查每个标志点上的分支分歧。如果一个分支在某个区域持续占优，那么第二个分支可能只会增加维护和推理成本，而不会带来有用的鲁棒性。",
+     "如果网格质量、标注量或推理预算使第二个分支难以获得充分理由，我不会将这一设计原封不动地用于这种场景。我接下来希望获得的证据，是在相同折分下进行消融实验：每个分支单独使用、融合、测地线解码，以及形状先验。"
+    ]
+   ]
+  ]
+ }
+}

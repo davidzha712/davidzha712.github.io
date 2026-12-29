@@ -1,0 +1,164 @@
+{
+ "slug": "quarantine-is-not-a-bi-release-gate-0096",
+ "url": "https://www.linkedin.com/feed/update/urn:li:activity:7543257453229060096/",
+ "date": "2026-12-28",
+ "en": {
+  "t": "Quarantine Is Not a BI Release Gate",
+  "d": "Account for accepted and rejected records before publishing the mart.",
+  "lanes": [
+   [
+    "",
+    [
+     "Source File"
+    ]
+   ],
+   [
+    "",
+    [
+     "COPY / Snowpipe"
+    ]
+   ],
+   [
+    "",
+    [
+     "Accepted Rows",
+     "Error Table"
+    ]
+   ],
+   [
+    "",
+    [
+     "Reconciliation Gate"
+    ]
+   ],
+   [
+    "",
+    [
+     "BI Mart"
+    ]
+   ]
+  ],
+  "body": [
+   [
+    "",
+    [
+     "Snowflake can quarantine a bad row and load the rest of a file.",
+     "For a data engineering lead hiring for reliable BI delivery, the interview question is: when is partial success safe to publish?",
+     "Snowflake exposes that choice. With error logging and `ON_ERROR = CONTINUE`, COPY INTO or Snowpipe loads accepted rows and records rejects with failure reasons. CHECK constraints reject values that break declared rules. `SKIP_FILE` preserves file atomicity; `ABORT_STATEMENT` stops the load.",
+     "My judgment: quarantine is an ingestion availability policy, not a BI release decision. A table containing only valid rows can still be incomplete relative to its source.",
+     "Before choosing the mode, I would make one invariant explicit:",
+     "accepted records + rejected records = declared source scope",
+     "Then attach an owner, repair action, and reload identity to rejects. Publication waits for source-to-target reconciliation.",
+     "`CONTINUE` fits when accepted data remains useful and rejects have an operated recovery path. Its failure mode is silent incompleteness if publication ignores the error table. `SKIP_FILE` or aborting is safer when a partial source unit would misstate the report; one malformed record can then delay availability.",
+     "My separate release test: can every accepted and rejected source record be accounted for before the mart becomes reportable?"
+    ]
+   ]
+  ]
+ },
+ "de": {
+  "t": "Quarantäne ist kein BI-Freigabekriterium",
+  "d": "Weisen Sie akzeptierte und zurückgewiesene Datensätze nach, bevor Sie den Mart veröffentlichen.",
+  "lanes": [
+   [
+    "",
+    [
+     "Quelldatei"
+    ]
+   ],
+   [
+    "",
+    [
+     "COPY / Snowpipe"
+    ]
+   ],
+   [
+    "",
+    [
+     "Akzeptierte Zeilen",
+     "Fehlertabelle"
+    ]
+   ],
+   [
+    "",
+    [
+     "Abgleichskriterium"
+    ]
+   ],
+   [
+    "",
+    [
+     "BI-Mart"
+    ]
+   ]
+  ],
+  "body": [
+   [
+    "",
+    [
+     "Snowflake kann eine fehlerhafte Zeile unter Quarantäne stellen und den Rest einer Datei laden.",
+     "Für einen Data-Engineering-Leiter, der Ingenieure für eine zuverlässige BI-Bereitstellung einstellt, lautet die Interviewfrage: Wann kann ein Teilerfolg bedenkenlos veröffentlicht werden?",
+     "Snowflake macht diese Wahl explizit. Mit Fehlerprotokollierung und `ON_ERROR = CONTINUE` laden COPY INTO oder Snowpipe die akzeptierten Zeilen und protokollieren zurückgewiesene Datensätze mit den Fehlergründen. CHECK-Constraints weisen Werte zurück, die gegen deklarierte Regeln verstoßen. `SKIP_FILE` wahrt die Atomarität der Datei, `ABORT_STATEMENT` stoppt den Ladevorgang.",
+     "Meine Einschätzung: Quarantäne ist eine Verfügbarkeitsrichtlinie für die Datenaufnahme, keine Entscheidung über die BI-Freigabe. Eine Tabelle, die nur gültige Zeilen enthält, kann im Verhältnis zu ihrer Quelle dennoch unvollständig sein.",
+     "Bevor ich den Modus auswähle, würde ich eine Invariante ausdrücklich festhalten:",
+     "akzeptierte Datensätze + zurückgewiesene Datensätze = deklarierter Quellumfang",
+     "Ordnen Sie den zurückgewiesenen Datensätzen dann einen Verantwortlichen, eine Korrekturmaßnahme und eine Identität für das erneute Laden zu. Die Veröffentlichung wartet auf den Abgleich zwischen Quelle und Ziel.",
+     "`CONTINUE` eignet sich, wenn die akzeptierten Daten weiterhin nützlich sind und für zurückgewiesene Datensätze ein betrieblich betreuter Wiederherstellungsweg vorhanden ist. Die Fehlerart besteht in unbemerkter Unvollständigkeit, wenn die Veröffentlichung die Fehlertabelle außer Acht lässt. `SKIP_FILE` oder ein Abbruch ist sicherer, wenn eine unvollständige Quelleinheit den Bericht falsch darstellen würde. Dann kann ein einzelner fehlerhafter Datensatz die Verfügbarkeit verzögern.",
+     "Mein separates Freigabekriterium: Kann jeder akzeptierte und zurückgewiesene Quelldatensatz nachgewiesen werden, bevor der Mart für Berichte freigegeben wird?"
+    ]
+   ]
+  ]
+ },
+ "zh": {
+  "t": "隔离不是 BI 发布关卡",
+  "d": "发布数据集市前，确保已接受和已拒绝的记录均有据可查。",
+  "lanes": [
+   [
+    "",
+    [
+     "源文件"
+    ]
+   ],
+   [
+    "",
+    [
+     "COPY / Snowpipe"
+    ]
+   ],
+   [
+    "",
+    [
+     "已接受的行",
+     "错误表"
+    ]
+   ],
+   [
+    "",
+    [
+     "对账关卡"
+    ]
+   ],
+   [
+    "",
+    [
+     "BI 数据集市"
+    ]
+   ]
+  ],
+  "body": [
+   [
+    "",
+    [
+     "Snowflake 可以隔离错误行，并加载文件中的其余内容。",
+     "对于正在招聘工程师以保障 BI 可靠交付的数据工程负责人，面试问题是：部分成功在什么情况下可以安全发布？",
+     "Snowflake 将这一选择交给使用者。启用错误日志并设置 `ON_ERROR = CONTINUE` 后，COPY INTO 或 Snowpipe 会加载已接受的行，并记录被拒绝的行及其失败原因。CHECK 约束会拒绝违反已声明规则的值。`SKIP_FILE` 保持文件原子性；`ABORT_STATEMENT` 则停止加载。",
+     "我的判断是：隔离是一项摄取可用性策略，而不是 BI 发布决策。只包含有效行的表相对于其源数据仍可能不完整。",
+     "在选择模式之前，我会先明确一条不变量：",
+     "已接受的记录 + 已拒绝的记录 = 已声明的源数据范围",
+     "然后为被拒绝的记录指定负责人、修复操作和重载标识。发布必须等待源到目标的对账完成。",
+     "当已接受的数据仍然有用，并且被拒绝的记录有一条得到运维保障的恢复路径时，`CONTINUE` 很合适。它的失效模式是：如果发布流程忽略错误表，就会出现无声的数据不完整。当部分源数据单元会导致报表失实时，`SKIP_FILE` 或中止加载更安全；这样一来，一条格式错误的记录也可能延迟数据可用时间。",
+     "我另设的发布检验是：在数据集市可用于报表之前，能否对源数据中每一条已接受和已拒绝的记录都作出交代？"
+    ]
+   ]
+  ]
+ }
+}

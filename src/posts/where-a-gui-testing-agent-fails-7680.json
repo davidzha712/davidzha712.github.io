@@ -1,0 +1,173 @@
+{
+ "slug": "where-a-gui-testing-agent-fails-7680",
+ "url": "https://www.linkedin.com/feed/update/urn:li:activity:7539268870751047680/",
+ "date": "2026-12-17",
+ "en": {
+  "t": "Where a GUI Testing Agent Fails",
+  "d": "Diagnose scenario design separately from execution, evidence, and reporting.",
+  "lanes": [
+   [
+    "",
+    [
+     "Hint Level"
+    ]
+   ],
+   [
+    "",
+    [
+     "Proposed Scenario"
+    ]
+   ],
+   [
+    "",
+    [
+     "Action Trace"
+    ]
+   ],
+   [
+    "",
+    [
+     "Observed Evidence"
+    ]
+   ],
+   [
+    "",
+    [
+     "Bug Report"
+    ]
+   ],
+   [
+    "",
+    [
+     "Adjudication"
+    ]
+   ]
+  ],
+  "body": [
+   [
+    "",
+    [
+     "SWE-sweep-GUI asks coding agents to test Linux desktop applications for six hours with only the software and its manual.",
+     "For a technical lead hiring agent-application engineers, the useful signal is the gap between choosing a test and executing one.",
+     "The benchmark covers 110 applications and 2,312 historical bugs. Across 21 model configurations, its best system found 13.06% of the reference bugs. In a diagnostic on 24 target bugs, revealing the functional area raised discovery only to 25% for one model; providing the triggering scenario raised it to 91.7%.",
+     "My architecture judgment: do not compress exploration, GUI execution, observation, and reporting into one pass rate. I would review an evaluation record like this:",
+     "hint_level → proposed_scenario → action_trace → observed_evidence → bug_report → adjudication",
+     "A scripted scenario replay is the cheaper alternative when the product already knows which workflow must work. It isolates control and recovery, but it gives away the search problem. Open-ended testing fits when the agent is expected to design tests; the cost is longer runs and harder diagnosis.",
+     "For hiring, I would ask a candidate to define which stage failed before changing the model or prompt. A valid action trace with no useful scenario needs a different intervention from a strong scenario with weak GUI control."
+    ]
+   ]
+  ]
+ },
+ "de": {
+  "t": "Wo ein GUI-Testagent scheitert",
+  "d": "Analysieren Sie den Szenarioentwurf getrennt von Ausführung, Belegen und Berichterstattung.",
+  "lanes": [
+   [
+    "",
+    [
+     "Hinweisstufe"
+    ]
+   ],
+   [
+    "",
+    [
+     "Vorgeschlagenes Szenario"
+    ]
+   ],
+   [
+    "",
+    [
+     "Aktionsablauf"
+    ]
+   ],
+   [
+    "",
+    [
+     "Beobachtete Belege"
+    ]
+   ],
+   [
+    "",
+    [
+     "Fehlerbericht"
+    ]
+   ],
+   [
+    "",
+    [
+     "Beurteilung"
+    ]
+   ]
+  ],
+  "body": [
+   [
+    "",
+    [
+     "SWE-sweep-GUI fordert Programmieragenten auf, Linux-Desktopanwendungen sechs Stunden lang nur mithilfe der Software und ihres Handbuchs zu testen.",
+     "Für einen technischen Leiter, der Entwickler für Agentenanwendungen einstellt, liegt das aussagekräftige Signal in der Lücke zwischen der Auswahl und der Ausführung eines Tests.",
+     "Der Benchmark umfasst 110 Anwendungen und 2.312 historische Fehler. Über 21 Modellkonfigurationen hinweg fand sein bestes System 13,06 % der Referenzfehler. Bei einer Diagnose anhand von 24 Zielfehlern erhöhte die Offenlegung des Funktionsbereichs die Fundquote für ein Modell lediglich auf 25 %. Die Bereitstellung des auslösenden Szenarios erhöhte sie auf 91,7 %.",
+     "Meine Architektureinschätzung: Fassen Sie Exploration, GUI-Ausführung, Beobachtung und Berichterstattung nicht zu einer einzigen Erfolgsquote zusammen. Ich würde einen Evaluierungsdatensatz wie diesen prüfen:",
+     "hint_level → proposed_scenario → action_trace → observed_evidence → bug_report → adjudication",
+     "Die skriptgesteuerte Wiederholung eines Szenarios ist die kostengünstigere Alternative, wenn das Produkt bereits weiß, welcher Arbeitsablauf funktionieren muss. Sie isoliert Steuerung und Wiederherstellung, nimmt aber das Suchproblem vorweg. Offenes Testen eignet sich, wenn vom Agenten erwartet wird, Tests zu entwerfen. Der Preis dafür sind längere Durchläufe und eine schwierigere Diagnose.",
+     "Bei einer Einstellung würde ich einen Kandidaten bitten, vor einer Änderung des Modells oder Prompts zu bestimmen, welche Stufe fehlgeschlagen ist. Ein gültiger Aktionsablauf ohne brauchbares Szenario erfordert eine andere Maßnahme als ein starkes Szenario mit schwacher GUI-Steuerung."
+    ]
+   ]
+  ]
+ },
+ "zh": {
+  "t": "GUI 测试智能体的失败环节",
+  "d": "将场景设计与执行、证据和报告分开诊断。",
+  "lanes": [
+   [
+    "",
+    [
+     "提示级别"
+    ]
+   ],
+   [
+    "",
+    [
+     "拟议场景"
+    ]
+   ],
+   [
+    "",
+    [
+     "操作轨迹"
+    ]
+   ],
+   [
+    "",
+    [
+     "观测证据"
+    ]
+   ],
+   [
+    "",
+    [
+     "缺陷报告"
+    ]
+   ],
+   [
+    "",
+    [
+     "裁定"
+    ]
+   ]
+  ],
+  "body": [
+   [
+    "",
+    [
+     "SWE-sweep-GUI 要求编程智能体仅使用软件及其手册，对 Linux 桌面应用程序进行六小时测试。",
+     "对于招聘智能体应用工程师的技术负责人而言，有用的信号是选择测试与执行测试之间的差距。",
+     "该基准测试涵盖 110 个应用程序和 2,312 个历史缺陷。在 21 种模型配置中，表现最佳的系统发现了 13.06% 的参考缺陷。在一项针对 24 个目标缺陷的诊断中，对于一个模型，揭示功能区域仅将发现率提高到 25%；提供触发场景则将其提高到 91.7%。",
+     "我的架构判断是：不要将探索、GUI 执行、观察和报告压缩为一个通过率。我会按如下方式审查评估记录：",
+     "hint_level → proposed_scenario → action_trace → observed_evidence → bug_report → adjudication",
+     "当产品已经知道哪个工作流必须正常运行时，按脚本重放场景是成本更低的替代方案。它能单独评估控制和恢复能力，但回避了搜索问题。当期望智能体设计测试时，开放式测试更合适；代价是运行时间更长，诊断更困难。",
+     "在招聘时，我会要求候选人在更改模型或提示词之前，先确定哪个阶段失败。操作轨迹有效但没有实用场景，与场景设计出色但 GUI 控制薄弱，需要采取不同的干预措施。"
+    ]
+   ]
+  ]
+ }
+}

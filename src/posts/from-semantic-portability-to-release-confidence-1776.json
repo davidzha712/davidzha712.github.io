@@ -1,0 +1,170 @@
+{
+ "slug": "from-semantic-portability-to-release-confidence-1776",
+ "url": "https://www.linkedin.com/feed/update/urn:li:activity:7528759594370891776/",
+ "date": "2026-11-18",
+ "en": {
+  "t": "From Semantic Portability to Release Confidence",
+  "d": "Portable definitions still need result-level conformance before broad release.",
+  "lanes": [
+   [
+    "",
+    [
+     "dbt Metric Definition"
+    ]
+   ],
+   [
+    "",
+    [
+     "dbt Parse"
+    ]
+   ],
+   [
+    "",
+    [
+     "Ossie Document"
+    ]
+   ],
+   [
+    "",
+    [
+     "Snowflake Semantic View"
+    ]
+   ],
+   [
+    "",
+    [
+     "Conformance Suite"
+    ]
+   ],
+   [
+    "",
+    [
+     "BI or AI Release"
+    ]
+   ]
+  ],
+  "body": [
+   [
+    "",
+    [
+     "A shared semantic format becomes valuable when two execution engines can answer the same governed question from the same definition.",
+     "Snowflake's Apache Ossie walkthrough shows a path: define semantic models and metrics in dbt, run dbt parse to emit Ossie YAML, then use a public-preview Snowflake procedure to create a semantic view. dbt's release notes describe reading supported Ossie documents alongside native semantic models.",
+     "I like the separation of authoring from execution. It can reduce the need to rewrite metric definitions for every BI or AI surface while still allowing each platform to keep its own capabilities.",
+     "That last point is also my reservation. A converter can preserve a definition while execution still depends on join paths, time grains, null handling, filters, or vendor-specific extensions. I would treat a successful import as the start of validation, not the end.",
+     "Before exposing a migrated metric to dashboards or agents, I would run a small conformance suite: fixed input data, agreed metric queries, expected results, and inspection of generated SQL for the cases that matter. For a single-engine exploratory model, that gate may be unnecessary. For a metric used across decision surfaces, I would make it part of release.",
+     "Published round-trip and cross-engine conformance results covering edge cases and extensions would make me comfortable loosening that gate."
+    ]
+   ]
+  ]
+ },
+ "de": {
+  "t": "Von semantischer Portabilität zu Release-Sicherheit",
+  "d": "Portable Definitionen benötigen vor einer breiten Freigabe weiterhin Konformität auf Ergebnisebene.",
+  "lanes": [
+   [
+    "",
+    [
+     "dbt-Metrikdefinition"
+    ]
+   ],
+   [
+    "",
+    [
+     "dbt Parse"
+    ]
+   ],
+   [
+    "",
+    [
+     "Ossie-Dokument"
+    ]
+   ],
+   [
+    "",
+    [
+     "Snowflake Semantic View"
+    ]
+   ],
+   [
+    "",
+    [
+     "Konformitätstestsuite"
+    ]
+   ],
+   [
+    "",
+    [
+     "BI- oder AI-Release"
+    ]
+   ]
+  ],
+  "body": [
+   [
+    "",
+    [
+     "Ein gemeinsames semantisches Format wird wertvoll, wenn zwei Ausführungs-Engines dieselbe geregelte Frage anhand derselben Definition beantworten können.",
+     "Der Apache-Ossie-Walkthrough von Snowflake zeigt einen möglichen Weg: semantische Modelle und Metriken in dbt definieren, dbt parse ausführen, um Ossie YAML zu erzeugen, und anschließend mit einer als Public Preview verfügbaren Snowflake-Prozedur eine Semantic View erstellen. Die dbt-Release-Notes beschreiben das Einlesen unterstützter Ossie-Dokumente neben nativen semantischen Modellen.",
+     "Mir gefällt die Trennung von Erstellung und Ausführung. Sie kann die Notwendigkeit verringern, Metrikdefinitionen für jede BI- oder AI-Oberfläche neu zu schreiben, und zugleich jeder Plattform ermöglichen, ihre eigenen Funktionen beizubehalten.",
+     "Dieser letzte Punkt ist zugleich mein Vorbehalt. Ein Konverter kann eine Definition bewahren, während die Ausführung weiterhin von Join-Pfaden, Zeitgranularitäten, der Behandlung von Nullwerten, Filtern oder anbieterspezifischen Erweiterungen abhängt. Einen erfolgreichen Import würde ich als Beginn der Validierung betrachten, nicht als deren Abschluss.",
+     "Bevor ich eine migrierte Metrik für Dashboards oder Agenten verfügbar mache, würde ich eine kleine Konformitätstestsuite ausführen: feste Eingabedaten, abgestimmte Metrikabfragen, erwartete Ergebnisse und eine Prüfung des erzeugten SQL für die relevanten Fälle. Bei einem explorativen Modell für eine einzelne Engine ist diese Freigabehürde möglicherweise unnötig. Bei einer Metrik, die in verschiedenen Entscheidungskontexten verwendet wird, würde ich sie zum Bestandteil des Releases machen.",
+     "Veröffentlichte Ergebnisse von Round-Trip- und Engine-übergreifenden Konformitätstests, die Grenzfälle und Erweiterungen abdecken, würden mir genügend Sicherheit geben, diese Freigabehürde zu lockern."
+    ]
+   ]
+  ]
+ },
+ "zh": {
+  "t": "从语义可移植性到发布信心",
+  "d": "可移植的定义在广泛发布之前，仍需要通过结果层面的一致性验证。",
+  "lanes": [
+   [
+    "",
+    [
+     "dbt 指标定义"
+    ]
+   ],
+   [
+    "",
+    [
+     "dbt Parse"
+    ]
+   ],
+   [
+    "",
+    [
+     "Ossie 文档"
+    ]
+   ],
+   [
+    "",
+    [
+     "Snowflake 语义视图"
+    ]
+   ],
+   [
+    "",
+    [
+     "一致性测试套件"
+    ]
+   ],
+   [
+    "",
+    [
+     "BI 或 AI 发布"
+    ]
+   ]
+  ],
+  "body": [
+   [
+    "",
+    [
+     "当两个执行引擎能够依据同一定义，对同一个受治理的问题给出相同答案时，共享语义格式才会变得有价值。",
+     "Snowflake 的 Apache Ossie 演练展示了一条路径：在 dbt 中定义语义模型和指标，运行 dbt parse 以生成 Ossie YAML，然后使用处于公开预览阶段的 Snowflake 过程创建语义视图。dbt 的发布说明介绍了如何在读取原生语义模型的同时读取受支持的 Ossie 文档。",
+     "我认同将编写与执行分离。这样可以减少为每个 BI 或 AI 使用场景重写指标定义的需要，同时仍允许各个平台保留自身的能力。",
+     "最后这一点也是我的顾虑。转换器可以保留定义，但执行仍然取决于连接路径、时间粒度、空值处理、筛选条件或供应商特有的扩展。我会把成功导入视为验证的起点，而不是终点。",
+     "在将迁移后的指标提供给仪表板或智能体之前，我会运行一套小型一致性测试：固定的输入数据、约定的指标查询、预期结果，以及针对重要情况检查生成的 SQL。对于单引擎的探索性模型，这道关卡可能没有必要。对于跨多个决策场景使用的指标，我会将其纳入发布流程。",
+     "如果能发布涵盖边界情况和扩展的往返转换及跨引擎一致性验证结果，我会更有信心放宽这道关卡。"
+    ]
+   ]
+  ]
+ }
+}

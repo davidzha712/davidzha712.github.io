@@ -1,0 +1,158 @@
+{
+ "slug": "where-decision-scoring-ends-2896",
+ "url": "https://www.linkedin.com/feed/update/urn:li:activity:7538906381098192896/",
+ "date": "2026-12-16",
+ "en": {
+  "t": "Where Decision Scoring Ends",
+  "d": "Keep model scores as evidence for policy, not permission to execute.",
+  "lanes": [
+   [
+    "",
+    [
+     "Shared Input"
+    ]
+   ],
+   [
+    "",
+    [
+     "Versioned Questions"
+    ]
+   ],
+   [
+    "",
+    [
+     "Typed Answers"
+    ]
+   ],
+   [
+    "",
+    [
+     "Policy Decision"
+    ]
+   ],
+   [
+    "",
+    [
+     "Review or Route"
+    ]
+   ]
+  ],
+  "body": [
+   [
+    "",
+    [
+     "A support-routing feature can score audio against several fixed questions, but the model output needs an application policy.",
+     "If I were hiring a full-stack AI engineer for that system, I would ask where scoring ends and execution begins.",
+     "Google’s Gemini Decision 2 accepts fixed yes/no, choice, and rubric-scoring questions over shared multimodal input. The API returns typed answers with confidence or probabilities and evaluates each question independently.",
+     "This fits when the UI and backend already know the allowed questions and outcomes. I would put this contract between the model and the workflow:",
+     "input_ref → question_set_version → typed_answers → policy_decision → human_review_or_route",
+     "The question-set version matters: a threshold change should be reviewable without pretending the model made the business decision. Confidence is evidence for policy, not permission to trigger a side effect.",
+     "If question B depends on answer A, I would model that as a second workflow step rather than hide the dependency inside one request.",
+     "I would keep a generative model when the output space must change per request or the task needs synthesis beyond fixed options. That flexibility adds generation and schema-validation behavior to test. My release check: can every route be replayed from the input reference, question version, typed answer, and policy version?"
+    ]
+   ]
+  ]
+ },
+ "de": {
+  "t": "Wo die Entscheidungsbewertung endet",
+  "d": "Behandeln Sie Modellbewertungen als Belege für Richtlinien, nicht als Ausführungserlaubnis.",
+  "lanes": [
+   [
+    "",
+    [
+     "Gemeinsame Eingabe"
+    ]
+   ],
+   [
+    "",
+    [
+     "Versionierte Fragen"
+    ]
+   ],
+   [
+    "",
+    [
+     "Typisierte Antworten"
+    ]
+   ],
+   [
+    "",
+    [
+     "Richtlinienentscheidung"
+    ]
+   ],
+   [
+    "",
+    [
+     "Prüfung oder Weiterleitung"
+    ]
+   ]
+  ],
+  "body": [
+   [
+    "",
+    [
+     "Eine Funktion zur Weiterleitung von Supportanfragen kann Audio anhand mehrerer festgelegter Fragen bewerten, aber die Modellausgabe benötigt eine Anwendungsrichtlinie.",
+     "Wenn ich für dieses System einen Full-Stack-AI-Engineer einstellen würde, würde ich fragen, wo die Bewertung endet und die Ausführung beginnt.",
+     "Googles Gemini Decision 2 akzeptiert festgelegte Ja/Nein-Fragen, Auswahlfragen und Fragen mit Bewertungsschema für eine gemeinsame multimodale Eingabe. Die API gibt typisierte Antworten mit Konfidenzwerten oder Wahrscheinlichkeiten zurück und wertet jede Frage unabhängig aus.",
+     "Das passt, wenn UI und Backend die zulässigen Fragen und Ergebnisse bereits kennen. Ich würde diesen Vertrag zwischen Modell und Workflow setzen:",
+     "input_ref → question_set_version → typed_answers → policy_decision → human_review_or_route",
+     "Die Version des Fragensatzes ist wichtig: Eine Änderung des Schwellenwerts sollte überprüfbar sein, ohne vorzugeben, das Modell habe die Geschäftsentscheidung getroffen. Konfidenz ist ein Beleg für die Richtlinie, keine Erlaubnis, einen Nebeneffekt auszulösen.",
+     "Wenn Frage B von Antwort A abhängt, würde ich dies als zweiten Workflow-Schritt modellieren, statt die Abhängigkeit in einer einzelnen Anfrage zu verbergen.",
+     "Ich würde ein generatives Modell beibehalten, wenn sich der Ausgaberaum für jede Anfrage ändern muss oder die Aufgabe eine Synthese über festgelegte Optionen hinaus erfordert. Diese Flexibilität bringt zusätzliches Generierungs- und Schemavalidierungsverhalten mit sich, das getestet werden muss. Meine Freigabeprüfung: Lässt sich jede Weiterleitung anhand der Eingabereferenz, der Fragenversion, der typisierten Antwort und der Richtlinienversion reproduzieren?"
+    ]
+   ]
+  ]
+ },
+ "zh": {
+  "t": "决策评分止于何处",
+  "d": "将模型评分作为策略的依据，而不是执行许可。",
+  "lanes": [
+   [
+    "",
+    [
+     "共享输入"
+    ]
+   ],
+   [
+    "",
+    [
+     "版本化问题"
+    ]
+   ],
+   [
+    "",
+    [
+     "类型化答案"
+    ]
+   ],
+   [
+    "",
+    [
+     "策略决策"
+    ]
+   ],
+   [
+    "",
+    [
+     "审核或路由"
+    ]
+   ]
+  ],
+  "body": [
+   [
+    "",
+    [
+     "支持请求路由功能可以针对若干固定问题对音频进行评分，但模型输出需要由应用策略来处理。",
+     "如果要为该系统招聘一名全栈 AI 工程师，我会询问评分止于何处，执行又始于何处。",
+     "Google 的 Gemini Decision 2 接受基于共享多模态输入的固定是非题、选择题和量规评分题。该 API 返回带有置信度或概率的类型化答案，并独立评估每个问题。",
+     "当 UI 和后端已知允许的问题和结果时，这种方式很适用。我会在模型与工作流之间采用以下契约：",
+     "input_ref → question_set_version → typed_answers → policy_decision → human_review_or_route",
+     "问题集版本很重要：阈值变更应当可供审核，而不应假称业务决策是由模型作出的。置信度是策略的依据，而不是触发副作用的许可。",
+     "如果问题 B 取决于答案 A，我会将其建模为第二个工作流步骤，而不是把这种依赖关系隐藏在单个请求中。",
+     "当输出空间必须随每个请求而变化，或任务需要进行超出固定选项的综合处理时，我会保留生成式模型。这种灵活性增加了需要测试的生成和模式验证行为。我的发布检查项是：是否可以根据输入引用、问题版本、类型化答案和策略版本重放每条路由？"
+    ]
+   ]
+  ]
+ }
+}
