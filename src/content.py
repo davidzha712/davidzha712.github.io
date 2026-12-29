@@ -174,7 +174,8 @@ zh=dict(t="数字要精确，也要完整", d="小数精度和对账查的是两
    ("用小数还是用整数分", ["币种和小数位全程固定时，用整数“分”很合适。出现不足一分的金额或小数位不统一时，我更倾向用十进制小数。", "可以设容差，但要写明，而且不能用它掩盖缺失或重复的数据。"]),
    ("检查证明不了什么", ["通过检查，只说明数据表符合约定，不代表所有业务问题都有了正确答案。"])])),
 
-dict(slug="when-real-time", kind="notes", img="n4.webp", date="2026-11-12", link=(LI + "7526580064302309376/", dict(en="Discuss on LinkedIn", de="Auf LinkedIn diskutieren", zh="在 LinkedIn 讨论")),
+# The LinkedIn post 7526580064302309376 was deleted. Its number stays here, or the sync job would add the article again.
+dict(slug="when-real-time", kind="notes", img="n4.webp", date="2026-11-12",
 en=dict(t="When real time is not worth it", d="Streaming earns its place only if a decision cannot wait for the next batch.",
   lanes=[("Question", ["What becomes impossible in batch?"]), ("Review", ["Volume", "*Required freshness"]), ("Default", ["Batch models in dbt", "Dashboards"]), ("Change", ["Tighter deadline", "Batch costs more"])],
   body=[("The question comes before the pipeline", ["Real time sounds like the better architecture. Often neither the volume nor the required freshness justifies it, and batch models with dashboards on top are enough.", "I start with the person who reads the result. Which action becomes impossible if the number arrives with the next batch?"]),
