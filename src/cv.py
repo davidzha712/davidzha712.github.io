@@ -15,7 +15,7 @@ CV = {
   d="Career of Yu Zha on a timeline: AI platforms, data warehouses, and research in NLP and computer vision since 2014.",
   intro="I came to machine learning through an image processing course in 2014, then taught a depth camera to recognise people by the way they walk. That work became an IEEE paper. In Germany I spent several years on NLP and computer vision, then built AI and data platforms for clients. Today I run a company-wide language model platform on company-owned hardware and build the central data warehouse.",
   portrait="Yu Zha in an oversized black T-shirt, hands in pockets", ruler="Jump to a year", print="Print or save as PDF", full="See the full career",
-  idle="Pick a skill to see where I used it.", used="{k}: used in {n} of these stages, starting in {y}.",
+  idle="Pick a skill to see where I used it.", used="{k}: used in {n} of these stages (start: {y}).",
   hwork="Experience and projects", hintern="Internships", hedu="Education", hpapers="Publications", hskills="Skills", hcerts="Certificates", hlangs="Languages and more",
   work=[
     ("AI & data", "January 2026 to now", "Senior AI/BI Engineer", "E-commerce group in Berlin, active in several countries", [
@@ -27,7 +27,7 @@ CV = {
       "Set up monitoring, deployment gates and AI automation, for example [[computer vision]] that checks the quality of product images."]),
     ("Consulting", "April to December 2025", "Senior Forward Deployed Software Engineer (AI Development)", "AI consultancy near Cologne", [
       "Planned and developed data platforms and AI systems for clients, including a pricing agent, [[RAG]] systems, chatbots and information extraction, on [[Google Cloud]], [[Microsoft Azure|Azure]] and [[IBM Cloud]].",
-      "Built a question answering system for documents that runs offline and keeps data private, with [[local LLMs]] and semantic search.",
+      "Built a privacy-friendly question answering system for documents that runs offline, with [[local LLMs]] and semantic search.",
       "Built a platform that models recurring revenue ([[Azure]], [[dbt]]), covering billing logic, discounts, customer lifecycle and anomaly detection. Aligned the requirements in workshops.",
       "Automated the reconciliation of transactions from several payment providers with [[Airflow]].",
       "Built [[marketing data]] platforms (BI), including ETL, data models and [[dashboards]] for GA4 and Google Ads data.",
@@ -60,7 +60,7 @@ CV = {
   d="Der Werdegang von Yu Zha auf einer Zeitleiste: KI-Plattformen, Data Warehouses sowie Forschung in NLP und Computer Vision seit 2014.",
   intro="Zum maschinellen Lernen kam ich 2014 über eine Vorlesung zur Bildverarbeitung. Danach brachte ich einer Tiefenkamera bei, Menschen an ihrem Gang zu erkennen. Daraus wurde ein IEEE-Paper. In Deutschland arbeitete ich mehrere Jahre an NLP und Computer Vision und baute anschließend KI- und Datenplattformen für Kunden. Heute betreibe ich eine unternehmensweite LLM-Plattform auf eigener Hardware und baue das zentrale Data Warehouse auf.",
   portrait="Yu Zha in weitem schwarzem T-Shirt, Hände in den Taschen", ruler="Zu einem Jahr springen", print="Drucken oder als PDF sichern", full="Zum vollständigen Lebenslauf",
-  idle="Wählen Sie eine Fähigkeit und sehen Sie, wo ich sie eingesetzt habe.", used="{k}: in {n} dieser Stationen eingesetzt, mit Beginn {y}.",
+  idle="Wählen Sie eine Fähigkeit und sehen Sie, wo ich sie eingesetzt habe.", used="{k}: in {n} dieser Stationen eingesetzt (Beginn: {y}).",
   hwork="Berufserfahrung und Projekte", hintern="Praktika", hedu="Ausbildung", hpapers="Veröffentlichungen", hskills="Kenntnisse", hcerts="Zertifikate", hlangs="Sprachen und mehr",
   work=[
     ("KI & Daten", "Januar 2026 bis heute", "Senior AI/BI Engineer", "E-Commerce-Gruppe in Berlin, in mehreren Ländern aktiv", [
@@ -105,7 +105,7 @@ CV = {
   d="Yu Zha 的经历时间轴：AI 平台、数据仓库，以及 2014 年以来的 NLP 与计算机视觉研究。",
   intro="我从 2014 年的图像处理课开始接触机器学习，后来用深度相机识别人的步态，论文发表在 IEEE 会议上。之后在德国做了几年 NLP 与计算机视觉，再为客户搭建 AI 与数据平台。现在我在企业自有硬件上运行全公司的大模型平台，并搭建中央数据仓库。",
   portrait="Yu Zha 身穿宽松黑色 T 恤，双手插袋", ruler="按时间跳转", print="打印或存为 PDF", full="看完整经历",
-  idle="选一项技能，看它用在哪几段经历里。", used="{k}：用在 {n} 段经历里，{y} 年开始。",
+  idle="选一项技能，看它用在哪几段经历里。", used="{k}：用在 {n} 段经历里（起始年份：{y}）。",
   hwork="经历", hintern="实习", hedu="学历", hpapers="论文", hskills="技能", hcerts="证书", hlangs="语言与其他",
   work=[
     ("AI 与数据", "2026 年 1 月至今", "高级 AI/BI 工程师", "柏林一家跨国经营的电商集团", [
@@ -117,7 +117,7 @@ CV = {
       "建立监控、部署关卡和 AI 自动化，例如用[[计算机视觉]]检查产品图片质量。"]),
     ("咨询", "2025 年 4 月至 12 月", "高级前线部署软件工程师（AI 开发）", "科隆附近的 AI 咨询公司", [
       "为客户规划和开发数据平台与 AI 系统，包括定价 Agent、[[RAG]] 系统、聊天机器人和信息抽取，运行在 [[Google Cloud]]、[[Microsoft Azure|Azure]] 和 [[IBM Cloud]] 上。",
-      "实现离线运行、保护隐私的文档问答系统，使用[[本地大模型]]和语义搜索。",
+      "实现离线运行、注重隐私的文档问答系统，使用[[本地大模型]]和语义搜索。",
       "搭建经常性收入建模平台（[[Azure]]、[[dbt]]），涵盖计费逻辑、折扣、客户生命周期和异常检测，并在研讨会上与各方对齐需求。",
       "用 [[Airflow]] 自动核对多家支付服务商的交易数据。",
       "搭建[[营销数据]]平台（BI），包括 GA4 和 Google Ads 数据的 ETL、数据模型和[[数据看板]]。",
