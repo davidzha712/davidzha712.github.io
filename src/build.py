@@ -4,6 +4,7 @@ import datetime, email.utils, html, json, pathlib, re, sys, urllib.parse, urllib
 sys.dont_write_bytecode = True
 from about import ABOUT
 from content import PAGES, UI
+from cv import CERTS, CHART, CV, EDU, END, INTERN, PAPERS, SCORES, START, THESIS, WORK
 SRC = pathlib.Path(__file__).parent
 MAIL = "davidzha712@gmail.com"
 SITE = "https://davidzha712.github.io/"
@@ -91,7 +92,7 @@ def common(code, sub):
     """Links that depend on language and depth. sub is "" for the home page or e.g. "work/dolmo/"."""
     d = L[code]; root = "../" * (d["path"] + sub).count("/")
     top = "" if not sub else root + d["path"] or "./"; here = lambda s: ' aria-current="page"' if s == sub else ""
-    links = [(top + "#cases", d["n1"], ""), (top + "#products", d["n5"], "")] + [(top + s, name, here(s)) for s, name in (("notes/", d["n4"]), ("about/", d["n2"]))] + [(top + "#contact", d["n3"], "")]
+    links = [(top + "#cases", d["n1"], ""), (top + "#products", d["n5"], "")] + [(top + s, name, here(s)) for s, name in (("notes/", d["n4"]), ("about/", d["n2"]), ("cv/", CV[code]["nav"]))] + [(top + "#contact", d["n3"], "")]
     menu = f'<nav class="menu" aria-label="{e(d["nav"])}"><button class="pill" type="button" popovertarget="menu">{e(d["open"])}</button><div class="pill links" id="menu" popover onclick="event.target.closest(\'a\')&&this.hidePopover()">' + "".join(f'<a href="{u}"{cur}>{e(name)}</a>' for u, name, cur in links) + "</div></nav>"
     return {k: e(x) for k, x in d.items()} | dict(menu=menu, navcss=(SRC / "nav.css").read_text(), lang=LANG.get(code, code), root=root, home=(root + d["path"]) or "./", mail=MAIL, site=SITE, url=SITE + d["path"] + sub, ld="", feed=f'{SITE}{d["path"]}notes/feed.xml',
         alts="\n".join(f'<link rel="alternate" hreflang="{LANG.get(c, c)}" href="{SITE}{x["path"]}{sub}">' for c, x in L.items()) + f'\n<link rel="alternate" hreflang="x-default" href="{SITE}{sub}">',
@@ -106,7 +107,7 @@ def home(code, out):
     v["cases"] = "".join(f'<li><a href="work/{p["slug"]}/"><h3>{e(p[code]["t"])}</h3><p>{e(p[code]["d"])}</p></a></li>' for p in PAGES if p["kind"] == "work")
     notes = [p for p in PAGES if p["kind"] == "notes"]
     v["cards"] = "".join(f'<li><a class="card" href="notes/{p["slug"]}/"><img src="{v["root"]}{p["img"]}" width="1200" height="800" loading="lazy" alt=""><h3>{e(p[code]["t"])}</h3><p>{e(p[code]["d"])}</p></a></li>' for p in notes if "img" in p)
-    v["latest"] = rows(code, [p for p in notes if "img" not in p][:3], "notes/", "h3"); v["all"] = e(UI[code]["all"])
+    v["latest"] = rows(code, [p for p in notes if "img" not in p][:3], "notes/", "h3"); v["all"] = e(UI[code]["all"]); v["full"] = e(CV[code]["full"])
     return write(out / L[code]["path"] / "index.html", fill("template.html", v))
 def rows(code, pages, base, tag):
     return "".join(f'<li><a href="{base}{p["slug"]}/"><time datetime="{p["date"]}">{p["date"]}</time><{tag}>{e(p[code]["t"])}</{tag}><p>{e(p[code]["d"])}</p></a></li>' for p in pages)
@@ -146,19 +147,49 @@ def about(code, out):
     v = common(code, sub) | dict(t=e(a["t"]), d=e(a["d"]), hometxt=e(UI[code]["home"]), facts="", pic="", wave=" wave", after="")
     v["main"] = '<article class="txt">' + sections(a["body"]) + f'</article><div class="act"><div class="btns"><a class="btn a" href="mailto:{MAIL}">{v["cta2"]}</a></div></div>'
     return write(out / L[code]["path"] / sub / "index.html", fill("page.html", v))
+def marks(x):
+    """Text to HTML, with [[skill]] or [[shown|skill]] marked for the skill buttons."""
+    return re.sub(r"\[\[([^]|]+)(?:\|([^]]+))?\]\]", lambda m: f'<span data-k="{m[2] or m[1]}">{m[1]}</span>', e(x))
+def number(code, x):
+    return f"{x}".replace(".", ",") if code == "de" else f"{x}"
+def chart(code):
+    """Both results of the paper on one axis from 70 to 90 percent."""
+    c = CV[code]; pct = lambda x: number(code, x) + ("\u00a0%" if code == "de" else "%"); at = lambda x: round((x - 70) * 5, 1); said = lambda x: f'<span class="vh">{e(x)}: </span>'
+    rows = "".join(f'<div class="row"><span>{e(name)}</span><div class="track" style="--g:{round(at(us) - at(them), 1)}"><span class="diff" style="--p:{at(them)}"></span><span class="them" style="--p:{at(them)}"><em class="num">{said(c["them"])}{pct(them)}</em></span>'
+        f'<span class="us" style="--p:{at(us)}"><em class="num">{said(c["us"])}{pct(us)}</em></span></div><strong class="num">+{number(code, round(us - them, 1))}<small> {e(c["points"])}</small></strong></div>' for name, (us, them) in zip(c["rows"], SCORES))
+    return f'<figure class="gap"><figcaption>{e(c["chart"])}</figcaption><p class="key"><span><i class="on"></i>{e(c["us"])}</span><span><i></i>{e(c["them"])}</span></p>{rows}<div class="axis num" aria-hidden="true">' + "".join(f"<span>{pct(x)}</span>" for x in (70, 80, 90)) + "</div></figure>"
+def cv(code, out):
+    c, sub = CV[code], "cv/"; at = lambda x: round((x - START) / (END - START) * 100, 2); when = lambda d: at(int(d[:4]) + (int(d[5:]) - 1) / 12)
+    v = common(code, sub) | {k: e(x) for k, x in c.items() if isinstance(x, str)} | dict(all=e(UI[code]["all"]), start=str(START), end=str(END))
+    v["idle"], v["used"] = (json.dumps(c[k], ensure_ascii=False).replace("<", "\\u003c") for k in ("idle", "used"))
+    v["ld"] = ld({"@context": "https://schema.org", "@type": "ProfilePage", "url": v["url"], "inLanguage": v["lang"], "mainEntity": PERSON | {"jobTitle": c["role"], "description": c["d"], "knowsLanguage": ["zh", "en", "de"]}})
+    v["scale"] = "".join(f'<span class="tick num{"" if y % 3 == 0 else " odd"}" style="--a:{at(y)}">{y}</span>' for y in range(int(START) + 1, END))
+    for name, items in (("work", WORK), ("intern", INTERN), ("edu", EDU)):
+        assert len(items) == len(c[name]), "translations differ in structure: cv " + name
+        jobs = []
+        for (key, a, b, row), (label, date, title, org, points) in zip(items, c[name]):
+            if row: v["scale"] += f'<a class="span {row}" href="#{key}" style="--a:{when(a)};--b:{when(b)}" aria-label="{e(title)}">{e(label)}</a>'
+            body = [f'{e(c["thesis"])} <cite lang="en">{e(THESIS)}</cite>' if x == "THESIS" else marks(x) for x in points]
+            body = ("<ul>" + "".join(f"<li>{x}</li>" for x in body) + "</ul>") if name == "work" else "".join(f"<p>{x}</p>" for x in body)
+            jobs.append(f'<article class="job" id="{key}"' + (f' data-from="{a}" data-to="{b}" data-l="{e(label)}"' if a else "") + f'><time datetime="{a or date}">{e(date)}</time><h3>{e(title)}</h3>' + (f'<p class="org">{e(org)}</p>' if org else "") + body + (chart(code) if key == CHART else "") + "</article>")
+        v[name] = "".join(jobs)
+    v["papers"] = "".join(f'<li><a href="{u}" lang="en">{e(t)}</a><span>{e(by)}</span></li>' for u, t, by in PAPERS)
+    v["certs"] = "".join(f"<li>{e(t)}<span>{e(by)}, {e(date)}</span></li>" for (t, by), date in zip(CERTS, c["dates"], strict=True))
+    v["skills"], v["langlist"] = ("".join(f"<dt>{e(a)}</dt><dd>{e(b)}</dd>" for a, b in c[k]) for k in ("skills", "langs"))
+    return write(out / L[code]["path"] / sub / "index.html", fill("cv.html", v))
 def main(out=".", font=False):
     out = pathlib.Path(out)
-    for group in [list(L.values()), list(ABOUT.values()), *[[p[c] for c in L] for p in PAGES]]:
+    for group in [list(L.values()), list(ABOUT.values()), list(CV.values()), *[[p[c] for c in L] for p in PAGES]]:
         assert len({frozenset(d) for d in group}) == 1, "translations differ in keys"
     for p in PAGES:
         assert len({(len(p[c]["lanes"]), tuple(len(x[1]) for x in p[c]["lanes"]), len(p[c]["body"])) for c in L}) == 1, "translations differ in structure: " + p["slug"]
     zh = ""
     for code in L:
-        pages = [home(code, out), index(code, out), about(code, out)] + [page(code, p, out) for p in PAGES]
+        pages = [home(code, out), index(code, out), about(code, out), cv(code, out)] + [page(code, p, out) for p in PAGES]
         if code == "zh": zh = "".join(pages)
         feed(code, out)
     legal(out); write(out / "404.html", fill("404.html", dict(site=SITE)))
-    urls = [x["path"] + s for x in L.values() for s in ["", "notes/", "about/"] + [f'{p["kind"]}/{p["slug"]}/' for p in PAGES]]
+    urls = [x["path"] + s for x in L.values() for s in ["", "notes/", "about/", "cv/"] + [f'{p["kind"]}/{p["slug"]}/' for p in PAGES]]
     write(out / "sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"\n<url><loc>{SITE}{u}</loc></url>" for u in urls) + "\n</urlset>\n")
     write(out / "robots.txt", f"User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n")
     # The Chinese heading font only contains the characters the headings use.

@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{{t}}</title>
+<meta name="description" content="{{d}}">
+<link rel="canonical" href="{{url}}">
+{{alts}}
+<meta property="og:type" content="profile"><meta property="og:title" content="{{t}}"><meta property="og:description" content="{{d}}"><meta property="og:url" content="{{url}}"><meta property="og:image" content="{{site}}og.jpg">
+{{ld}}
+<link rel="icon" href="{{root}}icon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:Mona;src:url({{root}}v/mona.woff2) format("woff2");font-weight:200 900;font-stretch:75% 125%;font-display:swap}
+@font-face{font-family:HeiSub;src:url({{root}}v/noto-sc.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--line:rgb(255 255 255/.18);--hot:#ff6a33;--pad:clamp(20px,3.4vw,64px);--out:cubic-bezier(.16,1,.3,1);--rule:#bcbcb8;--dim:#55554f;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:170px}
+body{margin:0;background:#000;color:#fff;font:400 1.09rem/1.62 Mona,"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}ul,ol{list-style:none}a{color:inherit;text-underline-offset:.2em}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+h1,h2,h3{font-family:Mona,HeiSub,"PingFang SC","Noto Sans SC",sans-serif;font-weight:700;line-height:1.22;text-wrap:balance}
+time,.num{font-variant-numeric:tabular-nums}
+.bar{position:absolute;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px var(--pad)}
+.pill{display:flex;gap:4px;padding:4px;border-radius:99px;border:1px solid var(--line);background:#0e0e0e;font-size:.9rem;line-height:1.55}
+.pill a{padding:8px 15px;border-radius:99px;color:#d6d6d6;text-decoration:none}.pill a:hover{background:rgb(255 255 255/.12);color:#fff}.pill .me{font-weight:600;font-size:1rem;color:#fff}.pill [aria-current]{background:#fff;color:#000}
+.top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px clamp(24px,5vw,100px);align-items:end;padding:clamp(40px,6vw,96px) var(--pad) clamp(36px,4vw,64px)}
+h1{font-size:clamp(3.4rem,1rem + 9vw,9.4rem);font-weight:560;font-stretch:112%;letter-spacing:-.045em;line-height:.9}
+.role{margin-top:clamp(16px,1.6vw,26px);font-size:clamp(1.15rem,1rem + .5vw,1.5rem);font-weight:600}
+.intro{max-width:38em;color:#d2d2d2;font-size:clamp(1.09rem,1rem + .3vw,1.28rem);text-wrap:pretty}
+.reach{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:18px}.reach a{padding:6px 0}
+/* time ruler: every position is a real date */
+.life{position:relative}
+.ruler{overflow-x:clip;position:sticky;top:0;z-index:5;background:#000;padding:14px var(--pad) 12px;border-block:1px solid var(--line)}
+.scale{position:relative;height:88px}
+.tick{position:absolute;top:0;bottom:0;left:calc(var(--a)*1%);border-left:1px solid rgb(255 255 255/.16);padding-left:6px;font-size:.82rem;line-height:1.2;color:#b4b4b4}
+.span{position:absolute;left:calc(var(--a)*1%);width:calc((var(--b) - var(--a))*1%);min-width:7px;height:27px;border-radius:6px;background:#3a3a3a;color:#fff;font-size:.84rem;line-height:27px;padding-left:9px;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transform-origin:0;transition:background .25s,color .25s}
+.span.work{top:24px}.span.edu{top:56px}.span.tiny{padding:0;text-indent:9px}
+.span:hover{background:#5a5a5a}.span:focus-visible{outline-color:#fff}
+.span.now{background:#ececea;color:#000}.lit .span{background:#2a2a2a;color:#9d9d9d}.lit .span.hit{background:var(--hot);color:#140500;font-weight:600}
+.head{position:absolute;top:0;bottom:0;left:0;width:100%;pointer-events:none;transform:translateX(calc(var(--t,100)*1%))}
+.head::before{content:"";position:absolute;left:-1px;top:0;bottom:0;width:2px;background:var(--hot)}
+.head b{position:absolute;right:calc(100% + 7px);top:-3px;padding:1px 9px;border-radius:99px;background:var(--hot);color:#140500;font-size:.84rem;line-height:1.5;white-space:nowrap}
+.head.left b{right:auto;left:7px}
+/* paper */
+.paper{background:#ececea;color:#0b0b0b;margin:0 14px;border-radius:0 0 40px 40px;padding:clamp(44px,5vw,88px) calc(var(--pad) - 14px) clamp(56px,6vw,110px);color-scheme:light}
+.paper h2{font-size:clamp(2rem,1.2rem + 2.4vw,3.5rem);line-height:1.1}
+.jobs{display:grid;grid-template-columns:minmax(0,3.4fr) minmax(0,8.6fr);gap:clamp(24px,4vw,72px);margin-top:clamp(24px,3vw,48px)}
+.jobs .list{grid-column:2}
+.side{align-self:start;position:sticky;top:160px}
+.side p{color:var(--dim);font-size:1rem;line-height:1.5;min-height:3em}
+.side ul{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.side button{font:500 .94rem/1.3 inherit;font-family:inherit;min-height:38px;padding:6px 13px;border:1px solid #9b9b95;border-radius:99px;background:none;color:#0b0b0b;cursor:pointer;transition:background .2s,color .2s,scale .16s var(--out)}
+.side button:active{scale:.97}.side button:focus-visible{outline-color:#000}.side [aria-pressed=true]{background:#0b0b0b;border-color:#0b0b0b;color:#fff}
+@media (hover:hover){.side button:hover{border-color:#000;background:#dcdcd8}.side [aria-pressed=true]:hover{background:#333}}
+.job{border-top:1px solid var(--rule);padding:clamp(24px,2.6vw,40px) 0;transition:color .3s}
+.job time{color:var(--dim)}.job h3{font-size:clamp(1.35rem,1.1rem + .9vw,1.95rem);margin-top:4px}.job .org{color:var(--dim)}
+.job ul{margin-top:16px;display:grid;gap:11px;max-width:43em}
+.job li{position:relative;padding-left:20px;transition:color .3s}.job li::before{content:"";position:absolute;left:0;top:.72em;width:8px;height:2px;background:#0b0b0b}
+[data-k]{border-radius:4px;transition:background .25s,box-shadow .25s}
+.lit .job:not(.hit),.lit .job.hit li:not(.hit){color:#62625c}
+[data-k].hit{background:var(--hot);box-shadow:0 0 0 3px var(--hot);color:#140500;font-weight:600}
+/* measured difference on one shared scale */
+.gap{margin:28px 0 0;max-width:46em;border-radius:22px;background:#0b0b0b;color:#fff;padding:clamp(20px,2.2vw,32px)}
+.gap figcaption{font-weight:600;font-size:1.1rem}.gap .key{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:.95rem;color:#d0d0d0;margin-top:4px}
+.key i{display:inline-block;width:11px;height:11px;border-radius:50%;background:#a9a9a4;margin-right:8px}.key i.on{background:var(--hot)}
+.row{display:grid;grid-template-columns:6.6em minmax(0,1fr) 6.4em;gap:14px;align-items:center;margin-top:24px}
+.row>strong{font-size:1.35rem;font-stretch:112%;line-height:1.15;text-align:right}.row>strong small{display:block;font-size:.84rem;font-weight:400;color:#c4c4c4}
+.track{position:relative;height:58px;container-type:inline-size;background:linear-gradient(#555,#555) 0 50%/100% 1px no-repeat}
+.track>*{position:absolute;top:50%}
+.them,.us{left:calc(var(--p)*1%);width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#a9a9a4}
+.track .us{background:var(--hot)}.diff{left:calc(var(--p)*1%);width:calc(var(--g)*1%);height:4px;margin-top:-2px;background:var(--hot);transform-origin:0}
+.track em{position:absolute;font-style:normal;font-size:.94rem;line-height:1;left:50%;translate:-50% 0;white-space:nowrap}.them em{top:23px;color:#d0d0d0}.us em{bottom:23px;font-weight:600}
+.axis{display:flex;justify-content:space-between;font-size:.82rem;color:#b9b9b9;margin:6px calc(6.4em*.95 + 26px) 0 calc(6.6em*1.33 + 14px)}
+.more{display:grid;grid-template-columns:minmax(0,3.4fr) minmax(0,8.6fr);gap:18px clamp(24px,4vw,72px);margin-top:clamp(48px,5.4vw,92px)}
+.more h2{font-size:clamp(1.55rem,1.1rem + 1.3vw,2.3rem)}
+.more .job:first-child{border-top:0;padding-top:4px}.more .job{padding:20px 0}.more .job h3{font-size:1.2rem}.more .job p{max-width:43em}
+.rest{padding:clamp(56px,6vw,110px) var(--pad)}.rest .more:first-child{margin-top:0}
+.rest dl{display:grid;grid-template-columns:9em minmax(0,1fr);gap:14px 24px}.rest dt{color:#b4b4b4}.rest dd{max-width:44em;text-wrap:pretty}
+.rest li+li{margin-top:16px}.rest li span{color:#c4c4c4;display:block}
+.end{border-top:1px solid var(--line);padding:clamp(40px,5vw,84px) var(--pad)}.back [hidden]{display:none}.leg{margin-top:28px;font-size:.95rem}.end>a{display:inline-block;margin-top:36px;font-size:clamp(1.2rem,.75rem + 3.6vw,3.6rem);font-weight:560;font-stretch:112%;letter-spacing:-.03em;line-height:1.1}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (prefers-reduced-motion:no-preference){
+  html{scroll-behavior:smooth}
+  .head{transition:transform .45s var(--out)}
+  /* the career draws itself once, in the order it happened */
+  .span{animation:draw .8s var(--out) both;animation-delay:calc(var(--a)*13ms)}
+  .js .head{animation:show .4s 1.7s both}
+  @supports ((animation-timeline:view()) and (animation-range:0% 100%)){
+    .diff,.us{animation:draw linear both;animation-timeline:--gap;animation-range:entry 70% cover 48%}.us{animation-name:slide}.gap{view-timeline:--gap}
+  }
+}
+@keyframes draw{from{transform:scaleX(0)}}@keyframes show{from{opacity:0}}@keyframes slide{from{transform:translateX(calc(var(--g)*-1cqw))}}
+@media (max-width:860px){
+  html{scroll-padding-top:124px}
+  .top,.jobs,.more{grid-template-columns:minmax(0,1fr)}
+  .ruler{padding-block:10px 8px}.scale{height:74px}.span{height:22px;line-height:22px;font-size:.76rem;padding-left:6px}.span.work{top:22px}.span.edu{top:48px}.tick{font-size:.76rem;padding-left:4px}.tick.odd{display:none}
+  .jobs .list{grid-column:auto}.side{position:static}.side button{min-height:44px;padding-inline:15px}
+  .paper{margin:0;border-radius:0 0 28px 28px;padding-inline:var(--pad)}
+  .row{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}.row .track{grid-column:1/-1;grid-row:2;margin-inline:14px}.axis{margin-inline:14px}
+  .rest dl{grid-template-columns:minmax(0,1fr);gap:2px}.rest dd+dt{margin-top:14px}
+}
+{{navcss}}.bar::before{content:none!important}
+/* the portrait from the home page, so both pages open the same way */
+.top{position:relative;grid-template-columns:minmax(0,1fr);gap:22px;align-content:end;min-height:min(92svh,820px);overflow:clip}
+.top>div{position:relative;z-index:1;max-width:min(54vw,860px)}
+.top .man{position:absolute;z-index:0;right:6vw;bottom:0;height:min(80svh,720px);aspect-ratio:732/1000;max-width:none;overflow:hidden;-webkit-mask:linear-gradient(#000 60%,transparent 97%);mask:linear-gradient(#000 60%,transparent 97%)}
+.man img{display:block;width:100%;height:auto}
+.back{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}.back :is(a,button){font:inherit;color:inherit;background:none;cursor:pointer;display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border:1px solid rgb(255 255 255/.35);border-radius:99px;font-weight:550;text-decoration:none}.back :is(a,button):hover{border-color:#fff;background:rgb(255 255 255/.1)}
+@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+@media (max-width:860px){
+  .top{min-height:0;padding-top:min(44svh,380px)}.top>div{max-width:none}
+  .top .man{right:auto;left:50%;translate:-50% 0;top:84px;bottom:auto;height:auto;width:min(66vw,300px)}
+  .top::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent min(24svh,200px),#000 min(50svh,430px))}
+  /* the pill names the job you are reading, so the bars need no labels here */
+  .scale{height:84px}.tick{padding-top:68px}.span.work{top:24px}.span.edu{top:46px}.span{height:18px;line-height:18px;font-size:.7rem;border-radius:4px}.js .span{font-size:0}
+  .head{bottom:16px}.head b{font-size:.84rem}
+  .side ul{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(var(--pad)*-1);padding:4px var(--pad) 10px;scrollbar-width:none}.side li{flex:none}.side p{min-height:3em}
+  h3{word-break:keep-all}
+}
+@media print{
+  @page{margin:12mm 14mm}
+  *{animation:none!important;transition:none!important}
+  body{background:#fff;color:#000;font-size:8.6pt;line-height:1.36}
+  .bar,.ruler,.side,.top .man,.back,.end,.top::after,.diff{display:none!important}
+  .top,.paper,.rest,.jobs,.more{display:block;min-height:0;margin:0;padding:0;background:none;color:#000}
+  .top>div,.intro,.job ul,.more .job p,.rest dd{max-width:none}
+  h1{font-size:24pt}.role{margin-top:3pt;font-size:12pt}.intro{margin-top:4pt;color:#000;font-size:inherit}.reach{margin-top:3pt}.reach a{padding:0}
+  .paper h2,.more h2{font-size:12pt;margin:10pt 0 2pt;break-after:avoid}
+  .job,.more .job,.more .job:first-child{padding:4pt 0;color:#000!important}.job h3,.more .job h3{font-size:9.6pt;margin-top:0;break-after:avoid}.job ul{margin-top:2pt;gap:1pt}.job li{color:#000!important;padding-left:10pt;break-inside:avoid}.job li::before{width:4pt;height:0;border-top:1px solid #000}
+  .job time,.job .org,.rest dt,.rest li span{color:#444}
+  [data-k]{background:none!important;box-shadow:none!important;color:inherit!important;font-weight:inherit!important}
+  /* the chart becomes two lines of figures, in the order of the legend */
+  .gap{margin:3pt 0 0 10pt;padding:0;background:none;color:#000;break-inside:avoid;max-width:none}.gap figcaption,.gap .key{font-size:inherit;color:#000}.axis,.key i{display:none}.key span+span::before{content:"/ "}.gap .key{gap:0 4pt}
+  .row{display:flex;gap:8pt;margin:0}.row>span{width:7em}.track{display:flex;flex-direction:row-reverse;gap:4pt;height:auto;margin:0!important;background:none;container-type:normal}.track>*{position:static;width:auto;height:auto;margin:0;background:none!important}.track em{position:static;translate:none;color:#000;font-size:inherit;line-height:inherit}.them::before{content:"/ "}.row>strong{font-size:inherit;line-height:inherit}.row>strong small{display:inline;font-size:inherit;color:#000}
+  .rest dl{grid-template-columns:10em minmax(0,1fr);gap:1pt 10pt}.rest dd+dt{margin-top:0}.rest li+li{margin-top:2pt}.rest .more{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header class="bar"><div class="pill"><a class="me" href="{{home}}">Yu Zha</a></div>
+  {{menu}}
+  <nav class="pill" aria-label="{{langs}}">{{switch}}</nav></header>
+<main>
+<div class="top"><div class="man"><img src="{{root}}s1.webp" width="732" height="1483" alt="{{portrait}}"></div><div><h1>Yu Zha</h1><p class="role">{{role}}</p></div>
+<div><p class="intro">{{intro}}</p>
+<p class="reach"><a href="mailto:{{mail}}">{{mail}}</a><a href="https://www.linkedin.com/in/yuzha">LinkedIn</a><a href="https://github.com/davidzha712">GitHub</a></p></div></div>
+<div class="life">
+<nav class="ruler" aria-label="{{ruler}}"><div class="scale" id="scale">{{scale}}</div></nav>
+<div class="paper">
+<section id="work"><h2>{{hwork}}</h2><div class="jobs"><div class="list">{{work}}</div></div></section>
+<section class="more" id="intern"><h2>{{hintern}}</h2><div>{{intern}}</div></section>
+<section class="more" id="edu"><h2>{{hedu}}</h2><div>{{edu}}</div></section>
+</div></div>
+<div class="rest">
+<section class="more"><h2>{{hpapers}}</h2><ul>{{papers}}</ul></section>
+<section class="more" id="skills"><h2>{{hskills}}</h2><dl>{{skills}}</dl></section>
+<section class="more"><h2>{{hcerts}}</h2><ul>{{certs}}</ul></section>
+<section class="more"><h2>{{hlangs}}</h2><dl>{{langlist}}</dl></section>
+</div>
+<section class="end" id="contact"><p class="back"><button class="print" type="button" hidden>{{print}}</button><a href="{{home}}#cases">{{cta}}</a><a href="../notes/">{{all}}</a></p><h2 class="vh">{{n3}}</h2><a href="mailto:{{mail}}">{{mail}}</a><p class="leg"><a href="{{root}}impressum/">{{leg}}</a></p></section>
+</main>
+<script>
+(()=>{
+const $=(s,r=document)=>[...r.querySelectorAll(s)],root=document.documentElement,life=document.querySelector('.life'),scale=document.getElementById('scale');
+root.classList.add('js');
+const jobs=$('.job[data-from]'),spans=new Map($('.span').map(a=>[a.hash.slice(1),a])),A={{start}},B={{end}},num=s=>+s.slice(0,4)+(+s.slice(5)-1)/12;
+/* playhead: the date you are reading */
+const head=document.createElement('div');head.className='head';head.innerHTML='<b></b>';head.setAttribute('aria-hidden','true');scale.append(head);
+let cur,wait;
+const read=()=>{wait=0;const y=innerHeight*.45;let best=jobs[0],d=1e9;for(const j of jobs){const r=j.getBoundingClientRect(),x=y<r.top?r.top-y:y>r.bottom?y-r.bottom:0;if(x<d){d=x;best=j}}
+  const r=best.getBoundingClientRect(),p=Math.min(1,Math.max(0,(y-r.top)/r.height)),f=num(best.dataset.from),t=num(best.dataset.to),v=Math.min(t-.02,t-(t-f)*p),x=(v-A)/(B-A)*100;
+  head.style.setProperty('--t',x.toFixed(2));const narrow=innerWidth<=860;head.classList.toggle('left',x<(narrow?55:18));head.firstChild.textContent=Math.floor(v)+(narrow?' '+best.dataset.l:'');
+  if(best!==cur){cur&&spans.get(cur.id)?.classList.remove('now');spans.get(best.id)?.classList.add('now');cur=best}};
+addEventListener('scroll',()=>{wait||(wait=requestAnimationFrame(read))},{passive:true});addEventListener('resize',read);read();
+/* skills light up the work they were used in */
+const keys=[...new Set($('#work [data-k]').map(e=>e.dataset.k))],uses=k=>jobs.filter(j=>$('[data-k]',j).some(e=>e.dataset.k===k));
+keys.sort((a,b)=>uses(b).length-uses(a).length);
+const side=document.createElement('div');side.className='side';side.innerHTML='<p role="status"></p><ul></ul>';const say=side.firstChild,idle={{idle}},used={{used}};say.textContent=idle;
+const pick=k=>{life.classList.toggle('lit',!!k);$('.hit').forEach(e=>e.classList.remove('hit'));$('button',side).forEach(b=>b.setAttribute('aria-pressed',b.textContent===k));if(!k){say.textContent=idle;return}
+  const u=uses(k);u.forEach(j=>{j.classList.add('hit');spans.get(j.id)?.classList.add('hit')});$('[data-k]').forEach(e=>{if(e.dataset.k===k){e.classList.add('hit');e.closest('li')?.classList.add('hit')}});
+  say.textContent=used.replace('{k}',k).replace('{n}',u.length).replace('{y}',u.map(j=>j.dataset.from.slice(0,4)).sort().join(', '))};
+for(const k of keys){const li=document.createElement('li'),b=document.createElement('button');b.type='button';b.textContent=k;b.setAttribute('aria-pressed','false');b.onclick=()=>pick(b.getAttribute('aria-pressed')==='true'?null:k);li.append(b);side.lastChild.append(li)}
+addEventListener('keydown',e=>{e.key==='Escape'&&pick(null)});
+document.querySelector('.jobs').prepend(side);
+const paper=document.querySelector('.print');paper.hidden=false;paper.onclick=()=>window.print();
+})();
+</script>
+</body></html>

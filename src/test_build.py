@@ -76,12 +76,29 @@ class Build(unittest.TestCase):
             self.assertEqual(t.count("<section>"), self.read("about/index.html").count("<section>"))
             self.assertIn(f"{build.SITE}{path}about/<", self.read("sitemap.xml"))
 
+    def test_cv(self):
+        """Same facts in every language: the ruler points at real entries, and each skill is used in the same jobs."""
+        seen = set()
+        for path in LANGS.values():
+            t = self.read(path + "cv/index.html")
+            spans = re.findall(r'class="span \w+" href="#(\w+)" style="--a:([\d.]+);--b:([\d.]+)"', t)
+            for key, a, b in spans:
+                self.assertIn(f'<article class="job" id="{key}" data-from=', t); self.assertTrue(0 <= float(a) < float(b) <= 100, key)
+            jobs = {}
+            for key, body in re.findall(r'<article class="job" id="(\w+)"(.*?)</article>', t, re.S):
+                for k in re.findall(r'data-k="([^"]+)"', body): jobs.setdefault(k, []).append(key)
+            seen.add((tuple(spans), tuple(sorted(map(tuple, jobs.values()))), t.count("<li>")))
+            said = [re.sub("<[^>]+>", "", x) for x in re.findall(r'<em class="num">(.*?)</em>', t)]
+            self.assertEqual(len(said), 4); self.assertEqual(len({x.split(":")[0] for x in said}), 2)
+            self.assertNotIn("[[", t); self.assertNotIn("noindex", t); self.assertIn(f"{build.SITE}{path}cv/<", self.read("sitemap.xml"))
+        self.assertEqual(len(seen), 1)
+
     def test_every_page_reaches_every_section(self):
         for path in LANGS.values():
-            for page in ("", "notes/", "about/", "work/dolmo/"):
+            for page in ("", "notes/", "about/", "cv/", "work/dolmo/"):
                 nav = re.search(r'<nav class="menu".*?</nav>', self.read(path + page + "index.html"), re.S)[0]
                 self.assertIn('popovertarget="menu"', nav)
-                links = re.findall(r'href="([^"]*)"', nav); self.assertEqual(len(links), 5)
+                links = re.findall(r'href="([^"]*)"', nav); self.assertEqual(len(links), 6)
                 for u in links:
                     file, _, anchor = u.partition("#"); target = (self.root / path / page / file).resolve()
                     text = (target / "index.html").read_text(); self.assertTrue(not anchor or f'id="{anchor}"' in text, u)
