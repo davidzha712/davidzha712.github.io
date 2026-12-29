@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lebenslauf, Yu Zha</title>
+<meta name="description" content="Der Werdegang von Yu Zha auf einer Zeitleiste: KI-Plattformen, Data Warehouses sowie Forschung in NLP und Computer Vision seit 2014.">
+<link rel="canonical" href="https://davidzha712.github.io/de/cv/">
+<link rel="alternate" hreflang="en" href="https://davidzha712.github.io/cv/">
+<link rel="alternate" hreflang="de" href="https://davidzha712.github.io/de/cv/">
+<link rel="alternate" hreflang="zh-Hans" href="https://davidzha712.github.io/zh/cv/">
+<link rel="alternate" hreflang="x-default" href="https://davidzha712.github.io/cv/">
+<meta property="og:type" content="profile"><meta property="og:title" content="Lebenslauf, Yu Zha"><meta property="og:description" content="Der Werdegang von Yu Zha auf einer Zeitleiste: KI-Plattformen, Data Warehouses sowie Forschung in NLP und Computer Vision seit 2014."><meta property="og:url" content="https://davidzha712.github.io/de/cv/"><meta property="og:image" content="https://davidzha712.github.io/og.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfilePage", "url": "https://davidzha712.github.io/de/cv/", "inLanguage": "de", "mainEntity": {"@type": "Person", "@id": "https://davidzha712.github.io/#me", "name": "Yu Zha", "url": "https://davidzha712.github.io/", "sameAs": ["https://www.linkedin.com/in/yuzha", "https://github.com/davidzha712"], "jobTitle": "Senior AI/BI Architect", "description": "Der Werdegang von Yu Zha auf einer Zeitleiste: KI-Plattformen, Data Warehouses sowie Forschung in NLP und Computer Vision seit 2014.", "knowsLanguage": ["zh", "en", "de"]}}</script>
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:Mona;src:url(../../v/mona.woff2) format("woff2");font-weight:200 900;font-stretch:75% 125%;font-display:swap}
+@font-face{font-family:HeiSub;src:url(../../v/noto-sc.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--line:rgb(255 255 255/.18);--hot:#ff6a33;--pad:clamp(20px,3.4vw,64px);--out:cubic-bezier(.16,1,.3,1);--rule:#bcbcb8;--dim:#55554f;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:170px}
+body{margin:0;background:#000;color:#fff;font:400 1.09rem/1.62 Mona,"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}ul,ol{list-style:none}a{color:inherit;text-underline-offset:.2em}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+h1,h2,h3{font-family:Mona,HeiSub,"PingFang SC","Noto Sans SC",sans-serif;font-weight:700;line-height:1.22;text-wrap:balance}
+time,.num{font-variant-numeric:tabular-nums}
+.bar{position:absolute;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px var(--pad)}
+.pill{display:flex;gap:4px;padding:4px;border-radius:99px;border:1px solid var(--line);background:#0e0e0e;font-size:.9rem;line-height:1.55}
+.pill a{padding:8px 15px;border-radius:99px;color:#d6d6d6;text-decoration:none}.pill a:hover{background:rgb(255 255 255/.12);color:#fff}.pill .me{font-weight:600;font-size:1rem;color:#fff}.pill [aria-current]{background:#fff;color:#000}
+.top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px clamp(24px,5vw,100px);align-items:end;padding:clamp(40px,6vw,96px) var(--pad) clamp(36px,4vw,64px)}
+h1{font-size:clamp(3.4rem,1rem + 9vw,9.4rem);font-weight:560;font-stretch:112%;letter-spacing:-.045em;line-height:.9}
+.role{margin-top:clamp(16px,1.6vw,26px);font-size:clamp(1.15rem,1rem + .5vw,1.5rem);font-weight:600}
+.intro{max-width:38em;color:#d2d2d2;font-size:clamp(1.09rem,1rem + .3vw,1.28rem);text-wrap:pretty}
+.reach{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:18px}.reach a{padding:6px 0}
+/* time ruler: every position is a real date */
+.life{position:relative}
+.ruler{overflow-x:clip;position:sticky;top:0;z-index:5;background:#000;padding:14px var(--pad) 12px;border-block:1px solid var(--line)}
+.scale{position:relative;height:88px}
+.tick{position:absolute;top:0;bottom:0;left:calc(var(--a)*1%);border-left:1px solid rgb(255 255 255/.16);padding-left:6px;font-size:.82rem;line-height:1.2;color:#b4b4b4}
+.span{position:absolute;left:calc(var(--a)*1%);width:calc((var(--b) - var(--a))*1%);min-width:7px;height:27px;border-radius:6px;background:#3a3a3a;color:#fff;font-size:.84rem;line-height:27px;padding-left:9px;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transform-origin:0;transition:background .25s,color .25s}
+.span.work{top:24px}.span.edu{top:56px}.span.tiny{padding:0;text-indent:9px}
+.span:hover{background:#5a5a5a}.span:focus-visible{outline-color:#fff}
+.span.now{background:#ececea;color:#000}.lit .span{background:#2a2a2a;color:#9d9d9d}.lit .span.hit{background:var(--hot);color:#140500;font-weight:600}
+.head{position:absolute;top:0;bottom:0;left:0;width:100%;pointer-events:none;transform:translateX(calc(var(--t,100)*1%))}
+.head::before{content:"";position:absolute;left:-1px;top:0;bottom:0;width:2px;background:var(--hot)}
+.head b{position:absolute;right:calc(100% + 7px);top:-3px;padding:1px 9px;border-radius:99px;background:var(--hot);color:#140500;font-size:.84rem;line-height:1.5;white-space:nowrap}
+.head.left b{right:auto;left:7px}
+/* paper */
+.paper{background:#ececea;color:#0b0b0b;margin:0 14px;border-radius:0 0 40px 40px;padding:clamp(44px,5vw,88px) calc(var(--pad) - 14px) clamp(56px,6vw,110px);color-scheme:light}
+.paper h2{font-size:clamp(2rem,1.2rem + 2.4vw,3.5rem);line-height:1.1}
+.jobs{display:grid;grid-template-columns:minmax(0,3.4fr) minmax(0,8.6fr);gap:clamp(24px,4vw,72px);margin-top:clamp(24px,3vw,48px)}
+.jobs .list{grid-column:2}
+.side{align-self:start;position:sticky;top:160px}
+.side p{color:var(--dim);font-size:1rem;line-height:1.5;min-height:3em}
+.side ul{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.side button{font:500 .94rem/1.3 inherit;font-family:inherit;min-height:38px;padding:6px 13px;border:1px solid #9b9b95;border-radius:99px;background:none;color:#0b0b0b;cursor:pointer;transition:background .2s,color .2s,scale .16s var(--out)}
+.side button:active{scale:.97}.side [aria-pressed=true]{background:#0b0b0b;border-color:#0b0b0b;color:#fff}
+@media (hover:hover){.side button:hover{border-color:#000;background:#dcdcd8}.side [aria-pressed=true]:hover{background:#333}}
+.job{border-top:1px solid var(--rule);padding:clamp(24px,2.6vw,40px) 0;transition:opacity .3s}
+.job time{color:var(--dim)}.job h3{font-size:clamp(1.35rem,1.1rem + .9vw,1.95rem);margin-top:4px}.job .org{color:var(--dim)}
+.job ul{margin-top:16px;display:grid;gap:11px;max-width:43em}
+.job li{position:relative;padding-left:20px;transition:opacity .3s}.job li::before{content:"";position:absolute;left:0;top:.72em;width:8px;height:2px;background:#0b0b0b}
+[data-k]{border-radius:4px;transition:background .25s,box-shadow .25s}
+.lit .job:not(.hit),.lit .job.hit li:not(.hit){opacity:.38}
+[data-k].hit{background:var(--hot);box-shadow:0 0 0 3px var(--hot);color:#140500;font-weight:600}
+/* measured difference on one shared scale */
+.gap{margin:28px 0 0;max-width:46em;border-radius:22px;background:#0b0b0b;color:#fff;padding:clamp(20px,2.2vw,32px)}
+.gap figcaption{font-weight:600;font-size:1.1rem}.gap .key{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:.95rem;color:#d0d0d0;margin-top:4px}
+.key i{display:inline-block;width:11px;height:11px;border-radius:50%;background:#a9a9a4;margin-right:8px}.key i.on{background:var(--hot)}
+.row{display:grid;grid-template-columns:6.6em minmax(0,1fr) 6.4em;gap:14px;align-items:center;margin-top:24px}
+.row>strong{font-size:1.35rem;font-stretch:112%;line-height:1.15;text-align:right}.row>strong small{display:block;font-size:.84rem;font-weight:400;color:#c4c4c4}
+.track{position:relative;height:58px;container-type:inline-size;background:linear-gradient(#555,#555) 0 50%/100% 1px no-repeat}
+.track>*{position:absolute;top:50%}
+.them,.us{left:calc(var(--p)*1%);width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#a9a9a4}
+.track .us{background:var(--hot)}.diff{left:calc(var(--p)*1%);width:calc(var(--g)*1%);height:4px;margin-top:-2px;background:var(--hot);transform-origin:0}
+.track em{position:absolute;font-style:normal;font-size:.94rem;line-height:1;left:50%;translate:-50% 0;white-space:nowrap}.them em{top:23px;color:#d0d0d0}.us em{bottom:23px;font-weight:600}
+.axis{display:flex;justify-content:space-between;font-size:.82rem;color:#b9b9b9;margin:6px calc(6.4em*.95 + 26px) 0 calc(6.6em*1.33 + 14px)}
+.more{display:grid;grid-template-columns:minmax(0,3.4fr) minmax(0,8.6fr);gap:18px clamp(24px,4vw,72px);margin-top:clamp(48px,5.4vw,92px)}
+.more h2{font-size:clamp(1.55rem,1.1rem + 1.3vw,2.3rem)}
+.more .job:first-child{border-top:0;padding-top:4px}.more .job{padding:20px 0}.more .job h3{font-size:1.2rem}.more .job p{max-width:43em}
+.rest{padding:clamp(56px,6vw,110px) var(--pad)}.rest .more:first-child{margin-top:0}
+.rest dl{display:grid;grid-template-columns:9em minmax(0,1fr);gap:14px 24px}.rest dt{color:#b4b4b4}.rest dd{max-width:44em;text-wrap:pretty}
+.rest li+li{margin-top:16px}.rest li span{color:#c4c4c4;display:block}
+.end{border-top:1px solid var(--line);padding:clamp(40px,5vw,84px) var(--pad)}.back [hidden]{display:none}.leg{margin-top:28px;font-size:.95rem}.end>a{display:inline-block;margin-top:36px;font-size:clamp(1.2rem,.75rem + 3.6vw,3.6rem);font-weight:560;font-stretch:112%;letter-spacing:-.03em;line-height:1.1}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (prefers-reduced-motion:no-preference){
+  html{scroll-behavior:smooth}
+  .head{transition:transform .45s var(--out)}
+  /* the career draws itself once, in the order it happened */
+  .span{animation:draw .8s var(--out) both;animation-delay:calc(var(--a)*13ms)}
+  .js .head{animation:show .4s 1.7s both}
+  @supports ((animation-timeline:view()) and (animation-range:0% 100%)){
+    .diff,.us{animation:draw linear both;animation-timeline:--gap;animation-range:entry 70% cover 48%}.us{animation-name:slide}.gap{view-timeline:--gap}
+  }
+}
+@keyframes draw{from{transform:scaleX(0)}}@keyframes show{from{opacity:0}}@keyframes slide{from{transform:translateX(calc(var(--g)*-1cqw))}}
+@media (max-width:860px){
+  html{scroll-padding-top:124px}
+  .top,.jobs,.more{grid-template-columns:minmax(0,1fr)}
+  .ruler{padding-block:10px 8px}.scale{height:74px}.span{height:22px;line-height:22px;font-size:.76rem;padding-left:6px}.span.work{top:22px}.span.edu{top:48px}.tick{font-size:.76rem;padding-left:4px}.tick.odd{display:none}
+  .jobs .list{grid-column:auto}.side{position:static}.side button{min-height:44px;padding-inline:15px}
+  .paper{margin:0;border-radius:0 0 28px 28px;padding-inline:var(--pad)}
+  .row{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}.row .track{grid-column:1/-1;grid-row:2;margin-inline:14px}.axis{margin-inline:14px}
+  .rest dl{grid-template-columns:minmax(0,1fr);gap:2px}.rest dd+dt{margin-top:14px}
+}
+/* navigation shared by all pages: a row on wide screens, a native popover behind one button on narrow ones */
+.menu{display:flex}.menu button{font:inherit;font-size:14.5px;color:#fff;padding:11px 17px;cursor:pointer;display:none}
+.links[popover]{position:static;inset:auto;margin:0;width:auto;height:auto;overflow:visible;color:inherit;display:flex}
+@media (max-width:1020px){
+  /* browsers without popover: the links stay visible in a second row */
+  .bar{flex-wrap:wrap}.menu{order:3;flex:1 0 100%;min-width:0}.links[popover]{overflow-x:auto}
+  @supports selector(:popover-open){
+  .bar{flex-wrap:nowrap}.menu{order:0;flex:none}
+  .menu button{display:block}
+  .links[popover]{display:none}
+  .links[popover]:popover-open{display:grid;position:fixed;inset:72px var(--pad) auto;padding:10px;border-radius:22px;background:rgb(14 14 14/.97);max-height:calc(100dvh - 92px);overflow:auto}
+  .links[popover]:popover-open a{padding:13px 16px;font-size:17px}
+  }
+}
+.bar a,.menu button{white-space:nowrap}
+@media (max-width:480px){.bar{gap:6px}.bar .pill a{padding-inline:9px}.bar .links a{padding-inline:16px}.menu button{padding-inline:12px}}
+/* phones: content that scrolls under the bar is blurred instead of showing between the buttons */
+@media (max-width:820px){.bar::before{content:"";position:absolute;inset:0 0 -12px;z-index:-1;pointer-events:none;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);-webkit-mask:linear-gradient(#000 70%,transparent);mask:linear-gradient(#000 70%,transparent)}}
+.bar::before{content:none!important}
+/* the portrait from the home page, so both pages open the same way */
+.top{position:relative;grid-template-columns:minmax(0,1fr);gap:22px;align-content:end;min-height:min(92svh,820px);overflow:clip}
+.top>div{position:relative;z-index:1;max-width:min(54vw,860px)}
+.top .man{position:absolute;z-index:0;right:6vw;bottom:0;height:min(80svh,720px);aspect-ratio:732/1000;max-width:none;overflow:hidden;-webkit-mask:linear-gradient(#000 60%,transparent 97%);mask:linear-gradient(#000 60%,transparent 97%)}
+.man img{display:block;width:100%;height:auto}
+.back{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}.back :is(a,button){font:inherit;color:inherit;background:none;cursor:pointer;display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border:1px solid rgb(255 255 255/.35);border-radius:99px;font-weight:550;text-decoration:none}.back :is(a,button):hover{border-color:#fff;background:rgb(255 255 255/.1)}
+@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+@media (max-width:860px){
+  .top{min-height:0;padding-top:min(44svh,380px)}.top>div{max-width:none}
+  .top .man{right:auto;left:50%;translate:-50% 0;top:84px;bottom:auto;height:auto;width:min(66vw,300px)}
+  .top::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent min(24svh,200px),#000 min(50svh,430px))}
+  /* the pill names the job you are reading, so the bars need no labels here */
+  .scale{height:84px}.tick{padding-top:68px}.span.work{top:24px}.span.edu{top:46px}.span{height:18px;font-size:0;border-radius:4px}
+  .head{bottom:16px}.head b{font-size:.84rem}
+  .side ul{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(var(--pad)*-1);padding:4px var(--pad) 10px;scrollbar-width:none}.side li{flex:none}.side p{min-height:3em}
+  h3{word-break:keep-all}
+}
+@media print{
+  @page{margin:12mm 14mm}
+  *{animation:none!important;transition:none!important}
+  body{background:#fff;color:#000;font-size:8.6pt;line-height:1.36}
+  .bar,.ruler,.side,.top .man,.back,.end,.top::after,.diff{display:none!important}
+  .top,.paper,.rest,.jobs,.more{display:block;min-height:0;margin:0;padding:0;background:none;color:#000}
+  .top>div,.intro,.job ul,.more .job p,.rest dd{max-width:none}
+  h1{font-size:24pt}.role{margin-top:3pt;font-size:12pt}.intro{margin-top:4pt;color:#000;font-size:inherit}.reach{margin-top:3pt}.reach a{padding:0}
+  .paper h2,.more h2{font-size:12pt;margin:10pt 0 2pt;break-after:avoid}
+  .job,.more .job,.more .job:first-child{padding:4pt 0;opacity:1!important}.job h3,.more .job h3{font-size:9.6pt;margin-top:0;break-after:avoid}.job ul{margin-top:2pt;gap:1pt}.job li{opacity:1!important;padding-left:10pt;break-inside:avoid}.job li::before{width:4pt;height:0;border-top:1px solid #000}
+  .job time,.job .org,.rest dt,.rest li span{color:#444}
+  [data-k]{background:none!important;box-shadow:none!important;color:inherit!important;font-weight:inherit!important}
+  /* the chart becomes two lines of figures, in the order of the legend */
+  .gap{margin:3pt 0 0 10pt;padding:0;background:none;color:#000;break-inside:avoid;max-width:none}.gap figcaption,.gap .key{font-size:inherit;color:#000}.axis,.key i{display:none}.key span+span::before{content:"/ "}.gap .key{gap:0 4pt}
+  .row{display:flex;gap:8pt;margin:0}.row>span{width:7em}.track{display:flex;flex-direction:row-reverse;gap:4pt;height:auto;margin:0!important;background:none;container-type:normal}.track>*{position:static;width:auto;height:auto;margin:0;background:none!important}.track em{position:static;translate:none;color:#000;font-size:inherit;line-height:inherit}.them::before{content:"/ "}.row>strong{font-size:inherit;line-height:inherit}.row>strong small{display:inline;font-size:inherit;color:#000}
+  .rest dl{grid-template-columns:10em minmax(0,1fr);gap:1pt 10pt}.rest dd+dt{margin-top:0}.rest li+li{margin-top:2pt}.rest .more{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header class="bar"><div class="pill"><a class="me" href="../../de/">Yu Zha</a></div>
+  <nav class="menu" aria-label="Hauptnavigation"><button class="pill" type="button" popovertarget="menu">Menü</button><div class="pill links" id="menu" popover onclick="event.target.closest('a')&&this.hidePopover()"><a href="../../de/#cases">Projekte</a><a href="../../de/#products">Produkte</a><a href="../../de/notes/">Texte</a><a href="../../de/about/">Über mich</a><a href="../../de/cv/" aria-current="page">Lebenslauf</a><a href="../../de/#contact">Kontakt</a></div></nav>
+  <nav class="pill" aria-label="Sprache"><a href="../../cv/" lang="en" aria-label="English">EN</a><a href="../../de/cv/" lang="de" aria-label="Deutsch" aria-current="page">DE</a><a href="../../zh/cv/" lang="zh" aria-label="中文">中文</a></nav></header>
+<main>
+<div class="top"><div class="man"><img src="../../s1.webp" width="732" height="1483" alt="Yu Zha in weitem schwarzem T-Shirt, Hände in den Taschen"></div><div><h1>Yu Zha</h1><p class="role">Senior AI/BI Architect</p></div>
+<div><p class="intro">Zum maschinellen Lernen kam ich 2014 über eine Vorlesung zur Bildverarbeitung. Danach brachte ich einer Tiefenkamera bei, Menschen an ihrem Gang zu erkennen. Daraus wurde ein IEEE-Paper. In Deutschland arbeitete ich mehrere Jahre an NLP und Computer Vision und baute anschließend KI- und Datenplattformen für Kunden. Heute betreibe ich eine unternehmensweite LLM-Plattform auf eigener Hardware und baue das zentrale Data Warehouse auf.</p>
+<p class="reach"><a href="mailto:davidzha712@gmail.com">davidzha712@gmail.com</a><a href="https://www.linkedin.com/in/yuzha">LinkedIn</a><a href="https://github.com/davidzha712">GitHub</a></p></div></div>
+<div class="life">
+<nav class="ruler" aria-label="Zu einem Jahr springen"><div class="scale" id="scale"><span class="tick num" style="--a:3.45">2013</span><span class="tick num odd" style="--a:10.34">2014</span><span class="tick num odd" style="--a:17.24">2015</span><span class="tick num" style="--a:24.14">2016</span><span class="tick num odd" style="--a:31.03">2017</span><span class="tick num odd" style="--a:37.93">2018</span><span class="tick num" style="--a:44.83">2019</span><span class="tick num odd" style="--a:51.72">2020</span><span class="tick num odd" style="--a:58.62">2021</span><span class="tick num" style="--a:65.52">2022</span><span class="tick num odd" style="--a:72.41">2023</span><span class="tick num odd" style="--a:79.31">2024</span><span class="tick num" style="--a:86.21">2025</span><span class="tick num odd" style="--a:93.1">2026</span><a class="span work" href="#j1" style="--a:93.1;--b:100.0" aria-label="Senior AI/BI Engineer">KI &amp; Daten</a><a class="span work" href="#j2" style="--a:87.93;--b:93.1" aria-label="Senior Forward Deployed Software Engineer (AI Development)">Beratung</a><a class="span work" href="#j3" style="--a:63.79;--b:87.93" aria-label="Machine Learning Researcher, Computer Vision und NLP Engineer">ML-Forschung</a><a class="span work" href="#j4" style="--a:28.74;--b:37.93" aria-label="IT-Techniker">IT</a><a class="span work" href="#j5" style="--a:14.94;--b:27.59" aria-label="Bildverarbeitung und maschinelles Lernen">Bild &amp; ML</a><a class="span edu" href="#e1" style="--a:55.17;--b:82.76" aria-label="M.Sc. Angewandte Informatik, Ruhr-Universität Bochum">Master</a><a class="span edu" href="#e3" style="--a:41.38;--b:55.17" aria-label="Deutschkurse bis C1, Ruhr-Universität Bochum">Deutsch</a><a class="span edu" href="#e4" style="--a:1.15;--b:27.59" aria-label="B.Sc. Internet of Things Engineering, Beijing University of Technology">Bachelor</a></div></nav>
+<div class="paper">
+<section id="work"><h2>Berufserfahrung und Projekte</h2><div class="jobs"><div class="list"><article class="job" id="j1" data-from="2026-01" data-to="2027-01" data-l="KI &amp; Daten"><time datetime="2026-01">Januar 2026 bis heute</time><h3>Senior AI/BI Engineer</h3><p class="org">E-Commerce-Gruppe in Berlin, in mehreren Ländern aktiv</p><ul><li>Verantwortlich für Aufbau und Betrieb der unternehmensweiten <span data-k="LLM-Plattform">LLM-Plattform</span> auf eigener Hardware: <span data-k="Kubernetes">Kubernetes</span>, <span data-k="GitOps">GitOps</span> und ein Gateway für Routing, Budgets und Hochverfügbarkeit.</li><li>Einführung eines internen KI-Assistenten für alle Abteilungen, mit Single Sign-on, rollenbasierten Rechten und eigener Wissensbasis je Abteilung (<span data-k="RAG">RAG</span>).</li><li>Aufbau des zentralen Data Warehouse mit Echtzeitschicht (<span data-k="dbt">dbt</span>, <span data-k="Airflow">Apache Airflow</span>) als einzige Datenquelle für Vertrieb, Marketing und Logistik.</li><li>Anbindung der <span data-k="Marketingdaten">Marketingdaten</span> aller Kanäle und Märkte, dazu <span data-k="Dashboards">Dashboards</span> für das Management und den laufenden Betrieb.</li><li>Täglicher automatischer Abgleich der <span data-k="Marketingdaten">Marketingdaten</span> mit den Zahlen der Werbeplattformen. In den geprüften vollen Monaten wichen die Werbeausgaben um 0,000 % ab, die Impressionen stimmten exakt überein.</li><li>Aufbau von Monitoring, Freigabeprüfungen vor dem Deployment und KI-Automatisierung, zum Beispiel <span data-k="Computer Vision">Computer Vision</span> zur Qualitätsprüfung von Produktbildern.</li></ul></article><article class="job" id="j2" data-from="2025-04" data-to="2026-01" data-l="Beratung"><time datetime="2025-04">April bis Dezember 2025</time><h3>Senior Forward Deployed Software Engineer (AI Development)</h3><p class="org">KI-Beratung bei Köln</p><ul><li>Planung und Entwicklung von Datenplattformen und KI-Systemen für Kunden, darunter ein Pricing-Agent, <span data-k="RAG">RAG</span>-Systeme, Chatbots und Informationsextraktion, auf <span data-k="Google Cloud">Google Cloud</span>, <span data-k="Azure">Microsoft Azure</span> und <span data-k="IBM Cloud">IBM Cloud</span>.</li><li>Entwicklung eines offline laufenden, datenschutzfreundlichen Systems für Fragen an Dokumente, mit <span data-k="lokale LLMs">lokalen LLMs</span> und semantischer Suche.</li><li>Aufbau einer Plattform zur Modellierung wiederkehrender Umsätze (<span data-k="Azure">Azure</span>, <span data-k="dbt">dbt</span>) mit Abrechnungslogik, Rabatten, Kundenlebenszyklus und Anomalieerkennung. Abstimmung der Anforderungen in Workshops.</li><li>Automatisierter Abgleich der Transaktionen mehrerer Zahlungsanbieter mit <span data-k="Airflow">Airflow</span>.</li><li>Aufbau von Plattformen für <span data-k="Marketingdaten">Marketingdaten</span> (BI), einschließlich ETL, Datenmodellen und <span data-k="Dashboards">Dashboards</span> für Daten aus GA4 und Google Ads.</li><li>Überwachung von Leistung und Qualität der KI-Systeme, Beratung der Kunden zu Architektur und Betrieb.</li></ul></article><article class="job" id="j3" data-from="2021-10" data-to="2025-04" data-l="ML-Forschung"><time datetime="2021-10">Oktober 2021 bis März 2025</time><h3>Machine Learning Researcher, Computer Vision und NLP Engineer</h3><p class="org">Bauunternehmensgruppe in Deutschland</p><ul><li>Entwicklung eines Systems für <span data-k="multimodales NLP">multimodales NLP</span>, das E-Mails anhand von Text und Anhängen klassifiziert (<span data-k="maschinelles Lernen">maschinelles Lernen</span>, <span data-k="Computer Vision">Computer Vision</span>).</li><li>Verantwortung für das gesamte System: Anforderungen, Backend-Algorithmen und internes Frontend.</li><li>Entwicklung eines <span data-k="OCR">OCR</span>-Systems für unstrukturierte Dokumente mit bedarfsgerechtem Parsing.</li></ul><figure class="gap"><figcaption>Genauigkeit der E-Mail-Klassifikation, gemessen im Paper</figcaption><p class="key"><span><i class="on"></i>Unser Modell</span><span><i></i>Kommerzielles Produkt</span></p><div class="row"><span>Hauptklassen</span><div class="track" style="--g:18.5"><span class="diff" style="--p:49.0"></span><span class="them" style="--p:49.0"><em class="num">79,8 %</em></span><span class="us" style="--p:67.5"><em class="num">83,5 %</em></span></div><strong class="num">+3,7<small> Punkte</small></strong></div><div class="row"><span>Unterklassen</span><div class="track" style="--g:52.0"><span class="diff" style="--p:26.0"></span><span class="them" style="--p:26.0"><em class="num">75,2 %</em></span><span class="us" style="--p:78.0"><em class="num">85,6 %</em></span></div><strong class="num">+10,4<small> Punkte</small></strong></div><div class="axis num" aria-hidden="true"><span>70 %</span><span>80 %</span><span>90 %</span></div></figure></article><article class="job" id="j4" data-from="2016-09" data-to="2018-01" data-l="IT"><time datetime="2016-09">September 2016 bis Dezember 2017</time><h3>IT-Techniker</h3><p class="org">Internationaler Softwareanbieter für Datenintegration, Peking</p><ul><li>Betrieb des Rechenzentrums: <span data-k="Linux">Linux</span>- und Windows-Server, Active Directory, Cisco, VMware, VPN und DNS.</li></ul></article><article class="job" id="j5" data-from="2014-09" data-to="2016-07" data-l="Bild &amp; ML"><time datetime="2014-09">September 2014 bis Juni 2016</time><h3>Bildverarbeitung und maschinelles Lernen</h3><p class="org">Beijing University of Technology: Vorlesungen, Projekte und ein Paper im Bachelorstudium</p><ul><li>Am Anfang stand die Vorlesung zur digitalen Bildverarbeitung. Dort kam ich zum ersten Mal mit <span data-k="maschinelles Lernen">maschinellem Lernen</span> in Berührung.</li><li>Erkennung mehrerer Personen an ihrem Gang mit einer Kinect-Tiefenkamera: PCA für die Merkmale, eine SVM für die Klassifikation (<span data-k="maschinelles Lernen">maschinelles Lernen</span>, <span data-k="Computer Vision">Computer Vision</span>). Erkennungsrate in Innenräumen über 90 %, veröffentlicht auf der IEEE ICCC 2016.</li><li>Entwicklung eines interaktiven Systems für das Palastmuseum in Peking auf Basis von Tiefenbildsegmentierung (<span data-k="Computer Vision">Computer Vision</span>). Besucher steuern es durch Bewegung, ohne ein Gerät zu tragen. Teil des nationalen Innovationsprogramms für Studierende 2015.</li><li>Zwei nationale dritte Preise, beim iCAN-Innovationswettbewerb und bei einem Wettbewerb für Embedded Design.</li></ul></article></div></div></section>
+<section class="more" id="intern"><h2>Praktika</h2><div><article class="job" id="i1" data-from="2016-04" data-to="2016-06" data-l="Praktikum"><time datetime="2016-04">April bis Mai 2016</time><h3>Internationales E-Commerce-Unternehmen, Peking</h3><p>Leitung eines kleinen Teams zur Pflege von Produktdaten.</p></article><article class="job" id="i2" data-from="2015-08" data-to="2015-10" data-l="Praktikum"><time datetime="2015-08">August bis September 2015</time><h3>Unternehmen für Bilderkennung, Peking</h3><p>Leitung der Gruppe Bildverarbeitung: Bildverbesserung und Bildklassifikation (<span data-k="maschinelles Lernen">maschinelles Lernen</span>, <span data-k="Computer Vision">Computer Vision</span>).</p></article></div></section>
+<section class="more" id="edu"><h2>Ausbildung</h2><div><article class="job" id="e1" data-from="2020-07" data-to="2024-07" data-l="Master"><time datetime="2020-07">2020 bis 2024</time><h3>M.Sc. Angewandte Informatik, Ruhr-Universität Bochum</h3><p>Gesamtnote 1,9, Masterarbeit 1,7. Schwerpunkte unter anderem Deep Learning und NLP, unüberwachtes Lernen, Wissensgraphen, paralleles Rechnen und GPU-Programmierung.</p><p>Masterarbeit: <cite lang="en">Optimizing Construction Industry Email Classification Using Multimodal and Hierarchical Approaches</cite></p></article><article class="job" id="e2"><time datetime="2020">2020</time><h3>M.Sc. Informatik (ein Semester), TU Darmstadt</h3><p>Wechsel an die Ruhr-Universität Bochum wegen der Pandemie.</p></article><article class="job" id="e3" data-from="2018-07" data-to="2020-07" data-l="Deutsch"><time datetime="2018-07">2018 bis 2020</time><h3>Deutschkurse bis C1, Ruhr-Universität Bochum</h3></article><article class="job" id="e4" data-from="2012-09" data-to="2016-07" data-l="Bachelor"><time datetime="2012-09">2012 bis 2016</time><h3>B.Sc. Internet of Things Engineering, Beijing University of Technology</h3><p>Auszeichnung für eine herausragende Abschlussarbeit.</p></article></div></section>
+</div></div>
+<div class="rest">
+<section class="more"><h2>Veröffentlichungen</h2><ul><li><a href="https://itc.scix.net/pdfs/w78-2024-paper_112.pdf" lang="en">Optimizing Email Classification in the Construction Industry through a Multimodal NLP Approach</a><span>Zha, Y.; Ali, S.; Schumacher, S.; Schulte, M.; König, M. CIB W78 2024</span></li><li><a href="https://ieeexplore.ieee.org/document/7924722" lang="en">Multi-person gait recognition system based on Kinect</a><span>Zha, Y. IEEE ICCC 2016</span></li></ul></section>
+<section class="more" id="skills"><h2>Kenntnisse</h2><dl><dt>KI- und LLM-Plattformen</dt><dd>vLLM, Ollama, RAG, Embedding- und Reranker-Modelle, OCR, Computer Vision, multimodales NLP, Evaluation mit Promptfoo</dd><dt>Daten und BI</dt><dd>dbt, Apache Airflow, SQL, PostgreSQL, Snowflake, BigQuery, Metabase, Grafana</dd><dt>Cloud und Infrastruktur</dt><dd>Kubernetes, GitOps, Google Cloud, Microsoft Azure, IBM Cloud, Linux</dd><dt>Programmierung</dt><dd>Python, SQL, Kotlin, Java, Rust, JavaScript (SvelteKit)</dd></dl></section>
+<section class="more"><h2>Zertifikate</h2><ul><li>Neo4j &amp; Generative AI Certification<span>Neo4j GraphAcademy, November 2026</span></li><li>AI Agents Course, Certificate of Excellence<span>Hugging Face, November 2026</span></li><li>Building with the Claude API; Model Context Protocol: Advanced Topics<span>Anthropic, September 2026</span></li></ul></section>
+<section class="more"><h2>Sprachen und mehr</h2><dl><dt>Chinesisch</dt><dd>Muttersprache</dd><dt>Deutsch</dt><dd>C1</dd><dt>Englisch</dt><dd>C1</dd><dt>Führerschein</dt><dd>Klasse B</dd></dl></section>
+</div>
+<section class="end" id="contact"><p class="back"><button class="print" type="button" hidden>Drucken oder als PDF sichern</button><a href="../../de/#cases">Projekte ansehen</a><a href="../notes/">Alle Texte</a></p><h2 class="vh">Kontakt</h2><a href="mailto:davidzha712@gmail.com">davidzha712@gmail.com</a><p class="leg"><a href="../../impressum/">Impressum und Datenschutz</a></p></section>
+</main>
+<script>
+(()=>{
+const $=(s,r=document)=>[...r.querySelectorAll(s)],root=document.documentElement,life=document.querySelector('.life'),scale=document.getElementById('scale');
+root.classList.add('js');
+const jobs=$('.job[data-from]'),spans=new Map($('.span').map(a=>[a.hash.slice(1),a])),A=2012.5,B=2027,num=s=>+s.slice(0,4)+(+s.slice(5)-1)/12;
+/* playhead: the date you are reading */
+const head=document.createElement('div');head.className='head';head.innerHTML='<b></b>';head.setAttribute('aria-hidden','true');scale.append(head);
+let cur,wait;
+const read=()=>{wait=0;const y=innerHeight*.45;let best=jobs[0],d=1e9;for(const j of jobs){const r=j.getBoundingClientRect(),x=y<r.top?r.top-y:y>r.bottom?y-r.bottom:0;if(x<d){d=x;best=j}}
+  const r=best.getBoundingClientRect(),p=Math.min(1,Math.max(0,(y-r.top)/r.height)),f=num(best.dataset.from),t=num(best.dataset.to),v=Math.min(t-.02,t-(t-f)*p),x=(v-A)/(B-A)*100;
+  head.style.setProperty('--t',x.toFixed(2));const narrow=innerWidth<=860;head.classList.toggle('left',x<(narrow?55:18));head.firstChild.textContent=Math.floor(v)+(narrow?' '+best.dataset.l:'');
+  if(best!==cur){cur&&spans.get(cur.id)?.classList.remove('now');spans.get(best.id)?.classList.add('now');cur=best}};
+addEventListener('scroll',()=>{wait||(wait=requestAnimationFrame(read))},{passive:true});addEventListener('resize',read);read();
+/* skills light up the work they were used in */
+const keys=[...new Set($('#work [data-k]').map(e=>e.dataset.k))],uses=k=>jobs.filter(j=>$('[data-k]',j).some(e=>e.dataset.k===k));
+keys.sort((a,b)=>uses(b).length-uses(a).length);
+const side=document.createElement('div');side.className='side';side.innerHTML='<p role="status"></p><ul></ul>';const say=side.firstChild,idle="Wählen Sie eine Fähigkeit und sehen Sie, wo ich sie eingesetzt habe.",used="{k}: in {n} dieser Stationen eingesetzt, mit Beginn {y}.";say.textContent=idle;
+const pick=k=>{life.classList.toggle('lit',!!k);$('.hit').forEach(e=>e.classList.remove('hit'));$('button',side).forEach(b=>b.setAttribute('aria-pressed',b.textContent===k));if(!k){say.textContent=idle;return}
+  const u=uses(k);u.forEach(j=>{j.classList.add('hit');spans.get(j.id)?.classList.add('hit')});$('[data-k]').forEach(e=>{if(e.dataset.k===k){e.classList.add('hit');e.closest('li')?.classList.add('hit')}});
+  say.textContent=used.replace('{k}',k).replace('{n}',u.length).replace('{y}',u.map(j=>j.dataset.from.slice(0,4)).sort().join(', '))};
+for(const k of keys){const li=document.createElement('li'),b=document.createElement('button');b.type='button';b.textContent=k;b.setAttribute('aria-pressed','false');b.onclick=()=>pick(b.getAttribute('aria-pressed')==='true'?null:k);li.append(b);side.lastChild.append(li)}
+addEventListener('keydown',e=>{e.key==='Escape'&&pick(null)});
+document.querySelector('.jobs').prepend(side);
+const paper=document.querySelector('.print');paper.hidden=false;paper.onclick=()=>window.print();
+})();
+</script>
+</body></html>
