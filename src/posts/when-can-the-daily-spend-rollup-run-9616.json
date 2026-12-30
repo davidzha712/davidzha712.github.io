@@ -1,0 +1,134 @@
+{
+ "slug": "when-can-the-daily-spend-rollup-run-9616",
+ "url": "https://www.linkedin.com/feed/update/urn:li:activity:7543979763216879616/",
+ "date": "2026-12-30",
+ "en": {
+  "t": "When can the daily spend rollup run?",
+  "d": "A confirmed empty extract can emit a key; a missing hour holds the official rollup.",
+  "lanes": [
+   [
+    "",
+    [
+     "Confirmed complete extract"
+    ]
+   ],
+   [
+    "",
+    [
+     "Emit hourly partition"
+    ]
+   ],
+   [
+    "",
+    [
+     "Check expected hourly keys"
+    ]
+   ],
+   [
+    "",
+    [
+     "All present: rollup eligible",
+     "Any missing: hold rollup"
+    ]
+   ]
+  ],
+  "body": [
+   [
+    "",
+    [
+     "A daily ad-spend report can land on time with an hour missing.",
+     "I would require every expected hour to be accounted for before publishing the official total.",
+     "The Airflow 3.4.1 documentation has a useful example: it maps hourly asset partitions to a daily key and uses WaitForAll to hold the rollup until the expected partitions arrive. In a spend pipeline, I would emit an hourly partition only after the extract is confirmed complete. A confirmed empty extract counts as an arrival; a missing extract stays missing.",
+     "If the dashboard has a hard morning cutoff, I would run a clock-triggered preview instead of making readers wait for any number at all. The preview needs a visible provisional label and the missing hours. Otherwise, a late feed can look like a real drop in spend.",
+     "For a release test, withhold an expected hour and check that the official total stays unpublished. Then deliver that hour as a verified empty extract. The rollup should become eligible to run without anyone having to invent a zero row in the mart."
+    ]
+   ]
+  ]
+ },
+ "de": {
+  "t": "Wann kann die tägliche Ausgabenaggregation ausgeführt werden?",
+  "d": "Ein als leer bestätigter Extrakt kann einen Schlüssel erzeugen; eine fehlende Stunde hält die offizielle Aggregation zurück.",
+  "lanes": [
+   [
+    "",
+    [
+     "Als vollständig bestätigter Extrakt"
+    ]
+   ],
+   [
+    "",
+    [
+     "Stündliche Partition erzeugen"
+    ]
+   ],
+   [
+    "",
+    [
+     "Erwartete stündliche Schlüssel prüfen"
+    ]
+   ],
+   [
+    "",
+    [
+     "Alle vorhanden: Aggregation ausführbar",
+     "Fehlt eine: Aggregation zurückhalten"
+    ]
+   ]
+  ],
+  "body": [
+   [
+    "",
+    [
+     "Ein täglicher Werbeausgabenbericht kann pünktlich vorliegen, obwohl eine Stunde fehlt.",
+     "Ich würde verlangen, dass jede erwartete Stunde berücksichtigt wurde, bevor ich die offizielle Summe veröffentliche.",
+     "Die Dokumentation zu Airflow 3.4.1 enthält ein nützliches Beispiel: Sie bildet stündliche Asset-Partitionen auf einen Schlüssel für den Tag ab und verwendet WaitForAll, um die Aggregation zurückzuhalten, bis die erwarteten Partitionen eintreffen. In einer Ausgaben-Pipeline würde ich eine stündliche Partition erst erzeugen, nachdem der Extrakt als vollständig bestätigt wurde. Ein als leer bestätigter Extrakt zählt als Eintreffen; ein fehlender Extrakt bleibt fehlend.",
+     "Wenn das Dashboard einen festen Zeitpunkt am Morgen hat, würde ich stattdessen eine durch die Uhr ausgelöste Vorschau ausführen, damit die Leser nicht auf irgendeine Zahl warten müssen. Die Vorschau benötigt eine sichtbare Kennzeichnung als vorläufig sowie die fehlenden Stunden. Andernfalls kann ein verspäteter Feed wie ein tatsächlicher Rückgang der Ausgaben aussehen.",
+     "Für einen Release-Test würde ich eine erwartete Stunde zurückhalten und prüfen, dass die offizielle Summe unveröffentlicht bleibt. Anschließend würde ich diese Stunde als verifiziert leeren Extrakt bereitstellen. Die Aggregation sollte ausführbar werden, ohne dass jemand eine Nullzeile im Mart erfinden muss."
+    ]
+   ]
+  ]
+ },
+ "zh": {
+  "t": "每日支出汇总何时可以运行？",
+  "d": "已确认为空的提取可以生成一个键；缺少某个小时则暂缓正式汇总。",
+  "lanes": [
+   [
+    "",
+    [
+     "已确认提取完整"
+    ]
+   ],
+   [
+    "",
+    [
+     "生成小时分区"
+    ]
+   ],
+   [
+    "",
+    [
+     "检查预期小时键"
+    ]
+   ],
+   [
+    "",
+    [
+     "全部存在：可以运行汇总",
+     "任一缺失：暂缓汇总"
+    ]
+   ]
+  ],
+  "body": [
+   [
+    "",
+    [
+     "每日广告支出报告即使缺少一个小时，也可以按时产出。",
+     "我会要求所有预期小时都核对无误后，再发布正式总额。",
+     "Airflow 3.4.1 文档提供了一个有用的示例：它将小时级资产分区映射到一个日键，并使用 WaitForAll 暂缓汇总，直至预期分区到达。在支出管道中，我只会确认提取完整后才生成小时分区。已确认为空的提取也算作已到达；缺失的提取仍然是缺失。",
+     "如果仪表盘有固定的早晨截止时间，我会运行由时钟触发的预览，而不是让读者完全等不到任何数字。预览需要醒目的暂定标签和缺失小时列表。否则，延迟的数据源可能看起来像是支出真实下降。",
+     "在发布测试中，扣留一个预期小时，并检查正式总额是否仍不发布。随后将该小时作为已验证为空的提取交付。汇总应变为可运行状态，无需任何人在 mart 中编造一行零记录。"
+    ]
+   ]
+  ]
+ }
+}
