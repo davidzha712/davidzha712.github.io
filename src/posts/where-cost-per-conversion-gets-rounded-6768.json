@@ -1,0 +1,134 @@
+{
+ "slug": "where-cost-per-conversion-gets-rounded-6768",
+ "url": "https://www.linkedin.com/feed/update/urn:li:activity:7544321980066336768/",
+ "date": "2026-12-31",
+ "en": {
+  "t": "Where cost per conversion gets rounded",
+  "d": "Sum the inputs at the report grain, then divide with a declared rounding rule.",
+  "lanes": [
+   [
+    "",
+    [
+     "Decimal spend",
+     "Conversion counts"
+    ]
+   ],
+   [
+    "",
+    [
+     "Totals at report grain"
+    ]
+   ],
+   [
+    "",
+    [
+     "Divide with a rounding rule"
+    ]
+   ],
+   [
+    "",
+    [
+     "Dashboard ratio"
+    ]
+   ]
+  ],
+  "body": [
+   [
+    "",
+    [
+     "The spend total on a campaign dashboard can reconcile while cost per conversion changes after a library upgrade.",
+     "For a BI engineering lead reviewing that dashboard, I'd look at the division step: where is the rounding rule defined?",
+     "Apache Arrow's Rust project has a concrete example. Its issue tracker documents decimal division truncating toward zero at the result scale. A December pull request proposes rounding halfway cases away from zero instead. The inputs can stay the same while the quotient changes.",
+     "For a dashboard with campaign and account views, I would keep spend as a decimal and retain conversion counts at the same currency and attribution scope. Sum both at the requested grain, then divide with an explicit output scale and rounding mode. I would cache the finished ratio for a fixed-grain report if query latency mattered. Once readers can roll it up, though, averaging the cached ratios gives a small campaign the same weight as a large one.",
+     "For an upgrade check, I would use fixtures whose exact quotients land just below, on, and just above a rounding boundary. Run the same inputs before and after the upgrade, and compare each result with the declared rule rather than treating the old engine as the reference."
+    ]
+   ]
+  ]
+ },
+ "de": {
+  "t": "Wo die Kosten pro Conversion gerundet werden",
+  "d": "Summieren Sie die Eingabewerte auf der Berichtsgranularität und dividieren Sie sie anschließend nach einer festgelegten Rundungsregel.",
+  "lanes": [
+   [
+    "",
+    [
+     "Ausgaben als Dezimalzahl",
+     "Anzahl der Conversions"
+    ]
+   ],
+   [
+    "",
+    [
+     "Summen auf Berichtsgranularität"
+    ]
+   ],
+   [
+    "",
+    [
+     "Division mit Rundungsregel"
+    ]
+   ],
+   [
+    "",
+    [
+     "Dashboard-Verhältnis"
+    ]
+   ]
+  ],
+  "body": [
+   [
+    "",
+    [
+     "Die Ausgabensumme in einem Kampagnen-Dashboard kann stimmen, während sich die Kosten pro Conversion nach einer Aktualisierung der Bibliothek ändern.",
+     "Für einen BI-Engineering-Leiter, der dieses Dashboard prüft, würde ich den Divisionsschritt betrachten: Wo ist die Rundungsregel definiert?",
+     "Das Rust-Projekt von Apache Arrow enthält ein konkretes Beispiel. In dessen Issue-Tracker ist dokumentiert, dass die Dezimaldivision in Richtung null und auf die Ergebnisgenauigkeit abgeschnitten wird. Ein Pull Request vom Dezember schlägt stattdessen vor, Fälle, die genau zwischen zwei Werten liegen, von null weg zu runden. Die Eingabewerte können unverändert bleiben, während sich der Quotient ändert.",
+     "Für ein Dashboard mit Kampagnen- und Kontoansichten würde ich die Ausgaben als Dezimalzahl beibehalten und die Anzahl der Conversions im selben Währungs- und Attribution-Umfang führen. Beide auf der angeforderten Granularität summieren und anschließend mit einer expliziten Ausgabegenauigkeit und Rundungsart dividieren. Wenn die Abfragelatenz wichtig wäre, würde ich die fertige Kennzahl für einen Bericht mit fester Granularität zwischenspeichern. Sobald die Lesenden sie jedoch aggregieren können, gewichtet die Mittelung der zwischengespeicherten Kennzahlen eine kleine Kampagne genauso stark wie eine große.",
+     "Für eine Upgradeprüfung würde ich Testdaten verwenden, deren exakte Quotienten knapp unter, genau auf und knapp über einer Rundungsgrenze liegen. Dieselben Eingabewerte vor und nach dem Upgrade ausführen und jedes Ergebnis anhand der festgelegten Regel vergleichen, statt die alte Engine als Referenz zu behandeln."
+    ]
+   ]
+  ]
+ },
+ "zh": {
+  "t": "每次转化成本在哪里发生舍入",
+  "d": "按报表粒度汇总输入值，然后按照明确声明的舍入规则进行除法运算。",
+  "lanes": [
+   [
+    "",
+    [
+     "以十进制表示的支出金额",
+     "转化次数"
+    ]
+   ],
+   [
+    "",
+    [
+     "报表粒度下的汇总值"
+    ]
+   ],
+   [
+    "",
+    [
+     "按照舍入规则相除"
+    ]
+   ],
+   [
+    "",
+    [
+     "仪表板比率"
+    ]
+   ]
+  ],
+  "body": [
+   [
+    "",
+    [
+     "活动看板上的支出总额可以完成对账，但在库升级后，每次转化成本却会发生变化。",
+     "对于正在审阅该看板的 BI 工程负责人，我会检查除法步骤：舍入规则定义在哪里？",
+     "Apache Arrow 的 Rust 项目提供了一个具体示例。其问题跟踪器记录了十进制除法会按照结果标度向零截断。十二月的一份拉取请求提出，对恰好处于中间值的情况改为远离零舍入。输入值可以保持不变，而商却会发生变化。",
+     "对于同时包含活动和账户视图的看板，我会将支出金额保留为十进制数，并将转化次数保持在相同的币种和归因范围内。按请求的粒度汇总两者，然后明确指定输出标度和舍入模式后再相除。如果查询延迟很重要，我会针对固定粒度报表缓存最终比率。不过，一旦读者可以对其进行汇总，对缓存的比率取平均，就会使小型活动与大型活动具有相同权重。",
+     "为了检查升级带来的影响，我会使用精确商分别略低于、恰好等于以及略高于舍入边界的测试夹具。升级前后运行相同的输入，并将每个结果与声明的规则进行比较，而不是将旧引擎视为基准。"
+    ]
+   ]
+  ]
+ }
+}
