@@ -1,0 +1,134 @@
+{
+ "slug": "put-ticket-creation-after-agent-review-1936",
+ "url": "https://www.linkedin.com/feed/update/urn:li:activity:7544689571142311936/",
+ "date": "2027-01-01",
+ "en": {
+  "t": "Put ticket creation after agent review",
+  "d": "Resuming the review replays its node. Keep ticket creation on the approval path.",
+  "lanes": [
+   [
+    "",
+    [
+     "Ticket proposal"
+    ]
+   ],
+   [
+    "",
+    [
+     "Paused review"
+    ]
+   ],
+   [
+    "",
+    [
+     "Approval",
+     "Rejection"
+    ]
+   ],
+   [
+    "",
+    [
+     "Create ticket",
+     "End without a ticket"
+    ]
+   ]
+  ],
+  "body": [
+   [
+    "",
+    [
+     "Synthetic example: in an agent-assisted support app, a reviewer opens a proposed ticket and clicks Reject. The ticket should still be absent from the ticketing API. That's the behavior I'd ask a full-stack AI engineer to demonstrate.",
+     "LangGraph's interrupt docs explain why the placement of that API call matters: on resume, the runtime starts the paused node from the beginning. Code before interrupt() runs again. Put a create call there and a ticket can exist before the reviewer decides, with a second create attempt when the node resumes.",
+     "I would prepare the proposal, pause for review, and route approval to a separate create node. Rejection would end the run without calling the ticketing API. If reviewers need a shared draft before deciding, I'd instead consider an upsert keyed by the proposal ID, provided the ticketing API has a draft state that stays out of assignment and notifications. That adds a draft lifecycle to manage.",
+     "My acceptance test for the separate-node design: watch the ticketing API while the review is paused, then reject. There should be no create call in either state. Run the same proposal through approval in a fresh run and check that the create call happens after approval."
+    ]
+   ]
+  ]
+ },
+ "de": {
+  "t": "Ticket-Erstellung nach der Agentenprüfung",
+  "d": "Das Fortsetzen der Prüfung führt ihren Knoten erneut aus. Halten Sie die Ticket-Erstellung im Genehmigungspfad.",
+  "lanes": [
+   [
+    "",
+    [
+     "Ticket-Vorschlag"
+    ]
+   ],
+   [
+    "",
+    [
+     "Angehaltene Prüfung"
+    ]
+   ],
+   [
+    "",
+    [
+     "Genehmigung",
+     "Ablehnung"
+    ]
+   ],
+   [
+    "",
+    [
+     "Ticket erstellen",
+     "Ohne Ticket beenden"
+    ]
+   ]
+  ],
+  "body": [
+   [
+    "",
+    [
+     "Synthetisches Beispiel: In einer agentengestützten Support-App öffnet ein Prüfer einen vorgeschlagenen Ticket und klickt auf Reject. Das Ticket sollte dennoch nicht im Ticketing-API vorhanden sein. Dieses Verhalten würde ich einen Full-Stack-AI-Engineer demonstrieren lassen.",
+     "Die interrupt-Dokumentation von LangGraph erklärt, warum die Positionierung dieses API-Aufrufs wichtig ist: Beim Fortsetzen startet die Runtime den angehaltenen Knoten von Anfang an. Code vor interrupt() wird erneut ausgeführt. Setzen Sie einen create-Aufruf dorthin, kann ein Ticket existieren, bevor der Prüfer entscheidet, wobei ein zweiter create-Versuch erfolgt, wenn der Knoten fortgesetzt wird.",
+     "Ich würde den Vorschlag vorbereiten, die Prüfung anhalten und die Genehmigung an einen separaten create-Knoten weiterleiten. Bei einer Ablehnung würde der Lauf enden, ohne das Ticketing-API aufzurufen. Wenn Prüfer vor ihrer Entscheidung einen gemeinsamen Entwurf benötigen, würde ich stattdessen einen Upsert mit der Vorschlags-ID als Schlüssel in Betracht ziehen, sofern das Ticketing-API einen Entwurfsstatus hat, der von Zuweisungen und Benachrichtigungen ausgenommen bleibt. Das fügt einen Entwurfslebenszyklus hinzu, der verwaltet werden muss.",
+     "Mein Abnahmetest für das Design mit separatem Knoten: Beobachten Sie das Ticketing-API, während die Prüfung angehalten ist, und lehnen Sie danach ab. In keinem der beiden Zustände sollte ein create-Aufruf erfolgen. Führen Sie denselben Vorschlag in einem neuen Lauf durch die Genehmigung und prüfen Sie, dass der create-Aufruf nach der Genehmigung erfolgt."
+    ]
+   ]
+  ]
+ },
+ "zh": {
+  "t": "将工单创建放在智能体审查之后",
+  "d": "恢复审查时会重放该节点。工单创建应保留在审批路径中。",
+  "lanes": [
+   [
+    "",
+    [
+     "工单提案"
+    ]
+   ],
+   [
+    "",
+    [
+     "暂停审查"
+    ]
+   ],
+   [
+    "",
+    [
+     "批准",
+     "拒绝"
+    ]
+   ],
+   [
+    "",
+    [
+     "创建工单",
+     "结束运行且不创建工单"
+    ]
+   ]
+  ],
+  "body": [
+   [
+    "",
+    [
+     "合成示例：在一个由智能体辅助的支持应用中，审查者打开一个拟创建的工单并点击拒绝。此时，该工单仍不应出现在工单 API 中。这正是我会要求全栈 AI 工程师演示的行为。",
+     "LangGraph 的 interrupt 文档解释了为什么该 API 调用的位置很重要：恢复时，运行时会从头开始执行已暂停的节点。interrupt() 之前的代码会再次运行。如果把 create 调用放在那里，工单可能会在审查者作出决定之前就已存在，并且节点恢复时还会进行第二次 create 尝试。",
+     "我会先准备提案，暂停以供审查，并将批准路由到一个单独的 create 节点。拒绝将使运行结束，且不调用工单 API。如果审查者在作出决定前需要共享草稿，我会改为考虑以 proposal ID 为键的 upsert，前提是工单 API 具有不会触发分配和通知的 draft 状态。这会引入一套需要管理的草稿生命周期。",
+     "对于独立节点设计，我的验收测试如下：审查暂停期间监控工单 API，然后拒绝。在任一状态下都不应发生 create 调用。在一次全新运行中让同一个提案通过批准，并检查 create 调用是否在批准之后发生。"
+    ]
+   ]
+  ]
+ }
+}
